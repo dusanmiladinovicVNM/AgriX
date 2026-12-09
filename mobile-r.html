@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AgriX Mobile — otkup na terenu, prevoz i uprava na telefonu</title>
+<meta name="description" content="AgriX Mobile: sve iz Desktop-a, plus Mobile Otkupac, Mobile Vozač, sinhronizacija u realnom vremenu i Otkup uživo. Otkup se čuva na telefonu i kad nema signala.">
+<meta property="og:title" content="AgriX Mobile — otkup se unosi tamo gde nastaje">
+<meta property="og:description" content="Otkupna mesta, vozači i uprava na telefonu, nad istim podacima kao centrala.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://agrix.rs/img/AgriX-Logo-Final_Novi.png">
+<meta name="theme-color" content="#1E2D14">
+<link rel="icon" type="image/png" href="img/AgriX-Logo-Final_Novi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agrix.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XH29X0DRCG');
+</script>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Glavna navigacija">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index-r.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="desktop-r.html">Desktop</a></li>
+      <li><a href="mobile-r.html" aria-current="page">Mobile</a></li>
+      <li><a href="index-r.html#tok">Kako radi</a></li>
+      <li><a href="index-r.html#uvodjenje">Uvođenje</a></li>
+      <li><a href="o-nama-r.html">O nama</a></li>
+      <li><a href="index-r.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__lede">
+      <span class="eyebrow">AgriX Mobile</span>
+      <h1 class="display h1">Otkup se unosi tamo gde <em>nastaje</em></h1>
+      <p class="lead">Mobile paket sadrži sve iz Desktop-a i dodaje telefone na otkupnim mestima i u prevozu. Otkupac, vozač i uprava rade nad istim podacima kao centrala — bez prepisivanja papira na kraju dana.</p>
+      <div class="hero__actions">
+        <a href="index-r.html#kontakt" class="btn btn--primary">Zakažite demonstraciju <span class="i" data-ag-icon="arrow"></span></a>
+        <a href="index-r.html#paketi" class="btn btn--secondary">Uporedite pakete</a>
+      </div>
+      <ul class="hero__facts">
+        <li><span class="i" data-ag-icon="phone"></span>Android i iPhone</li>
+        <li><span class="i" data-ag-icon="wifi-off"></span>Otkup se čuva i bez signala</li>
+        <li><span class="i" data-ag-icon="sync"></span>Sinhronizacija sa centralom</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trio">
+    <div class="trio__item">
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#vozac-1" title="Mobile Vozač — status i planovi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+      <span class="trio__cap"><span class="i" data-ag-icon="truck"></span>Mobile Vozač</span>
+    </div>
+    <div class="trio__item trio__item--main">
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#otkup-2" title="Mobile Otkupac — unos otkupa" scrolling="no" tabindex="-1"></iframe></div></div>
+      <span class="trio__cap"><span class="i" data-ag-icon="cart"></span>Mobile Otkupac</span>
+    </div>
+    <div class="trio__item">
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#mgmt-1" title="Mobile MGMT — pregled sezone" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+      <span class="trio__cap"><span class="i" data-ag-icon="chart"></span>Mobile MGMT</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OTKUPAC ═══ -->
+<section class="section section--white" id="otkupac">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Mobile Otkupac</span>
+      <h2 class="display h2">Od QR kartice do otpremnice, na <em>jednom</em> telefonu.</h2>
+      <p class="lead">Otkupac radi u svojoj smeni, na svom otkupnom mestu. Sve što unese odmah postaje podatak centrale.</p>
+    </div>
+    <div class="vsteps">
+      <div class="vstep reveal">
+        <div class="vstep__text">
+          <div class="vstep__num">1</div>
+          <h3>Kooperant sa <em>QR kartice</em>.</h3>
+          <p>Otkupac skenira QR karticu kooperanta ili ga bira iz liste svog otkupnog mesta. Nema kucanja imena i nema zamene kooperanata sa sličnim imenom.</p>
+        </div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#otkup-1" title="Novi otkup — skeniranje kooperanta" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+      </div>
+      <div class="vstep reveal">
+        <div class="vstep__text">
+          <div class="vstep__num">2</div>
+          <h3>Roba, klasa, kilogrami i <em>ambalaža</em>.</h3>
+          <p>Vrsta i sorta, klasa, bruto i neto i broj gajbica. Cenu predlaže cenovnik iz centrale, a vrednost se računa sama.</p>
+        </div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#otkup-2" title="Novi otkup — roba i klasa" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+      </div>
+      <div class="vstep reveal">
+        <div class="vstep__text">
+          <div class="vstep__num">3</div>
+          <h3>Otkupni list za <em>kooperanta</em>.</h3>
+          <p>Posle čuvanja otkupni list je spreman za štampu ili kao PDF. Kooperant potpisuje, a zapis odlazi centrali.</p>
+        </div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#otkup-3" title="Otkup sačuvan — otkupni list" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+      </div>
+      <div class="vstep reveal">
+        <div class="vstep__text">
+          <div class="vstep__num">4</div>
+          <h3>Otprema: šta ide u <em>kamion</em>.</h3>
+          <p>Otkupac bira otkupne listove koji idu vozaču i predaje ih. Otpremnica nastaje na telefonu, a centrala vidi šta je krenulo i šta još čeka.</p>
+        </div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#otkup-5" title="Otprema — izbor otkupnih listova" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OFFLINE / SYNC ═══ -->
+<section class="section section--forest on-dark">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow eyebrow--gold">Teren nije kancelarija</span>
+      <h2 class="display h2">Signal pada. Otkup se <em>ne zaustavlja</em>.</h2>
+    </div>
+    <div class="band reveal">
+      <div class="band__item"><span class="band__ic"><span class="i" data-ag-icon="wifi-off"></span></span><div><h3>Rad bez signala</h3><p>Otkup se čuva na telefonu i šalje centrali kada se veza vrati. Otkupac na ekranu vidi šta još čeka slanje.</p></div></div>
+      <div class="band__item"><span class="band__ic"><span class="i" data-ag-icon="sync"></span></span><div><h3>Sinhronizacija u realnom vremenu</h3><p>Kad veza postoji, otkup sa terena stiže u centralu odmah, a kooperanti, roba i cenovnik iz centrale stižu na telefon.</p></div></div>
+      <div class="band__item"><span class="band__ic"><span class="i" data-ag-icon="lock"></span></span><div><h3>Svaki telefon, svoja uloga</h3><p>Otkupac, vozač i uprava imaju svoje prijave. Svako vidi svoje otkupno mesto, svoj kamion ili svoj pregled.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOZAČ ═══ -->
+<section class="section" id="vozac">
+  <div class="container">
+    <div class="vsteps">
+      <div class="vstep reveal">
+        <div class="vstep__text">
+          <span class="eyebrow">Mobile Vozač</span>
+          <h3>Prevoz koji centrala <em>vidi</em>.</h3>
+          <p>Vozač vidi svoje planove, preuzima robu sa otkupnog mesta i dodirom javlja status: slobodan, na utovaru, u putu, istovar. Zbirne i izvršeni transporti su na istom ekranu.</p>
+          <ul class="checks">
+            <li><span class="i" data-ag-icon="check"></span>Moji planovi: odakle, kuda i koliko</li>
+            <li><span class="i" data-ag-icon="check"></span>Status koji vide dispečer i hladnjača</li>
+            <li><span class="i" data-ag-icon="check"></span>Zbirne i predati transporti</li>
+          </ul>
+        </div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#vozac-1" title="Mobile Vozač — status i planovi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+      </div>
+      <div class="vstep reveal">
+        <div class="vstep__text">
+          <span class="eyebrow">Mobile MGMT</span>
+          <h3>Uprava vidi sezonu <em>dok traje</em>.</h3>
+          <p>Otkup danas, za sedam dana i za sezonu, po stanici, kooperantu i kupcu. Uz Mobile paket i <strong>Otkup uživo</strong>: najnoviji otkupi sa svih stanica, na vrhu liste, čim su uneti.</p>
+          <ul class="checks">
+            <li><span class="i" data-ag-icon="check"></span>Pregled otkupa i prosečne cene</li>
+            <li><span class="i" data-ag-icon="check"></span>Partneri sa saldom i istorijom</li>
+            <li><span class="i" data-ag-icon="check"></span>Izdavanje agrohemije kooperantima</li>
+          </ul>
+        </div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html#mgmt-1" title="Mobile MGMT — pregled sezone" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+      </div>
+    </div>
+    <div class="note reveal"><span class="i" data-ag-icon="truck"></span><p><strong>Dispatch (dodatni modul, samo uz Mobile):</strong> dispečer na jednom ekranu vidi koliko robe čeka na stanicama, koji kamioni su slobodni i šta traže hladnjače, i pravi plan prevoza koji vozač dobija na telefon.</p></div>
+  </div>
+</section>
+
+<!-- ═══ GAZDINSTVO ═══ -->
+<section class="section section--warm" id="gazdinstvo">
+  <div class="container">
+    <div class="roles">
+      <div>
+        <div class="section__head reveal">
+          <span class="tag tag--posebno" style="margin-bottom:1rem">Poseban proizvod</span>
+          <h2 class="display h2">AgriX <em>Gazdinstvo</em> — aplikacija za kooperante.</h2>
+          <p class="lead">Kooperant ima svoj nalog, povezan sa vašim otkupom. Vidi svoju karticu prema firmi i vodi svoje parcele i radove. Manje poziva centrali sa pitanjem „koliko mi je ostalo".</p>
+        </div>
+        <ul class="checks reveal">
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Kartica prema firmi:</strong> predata roba, izdata agrohemija, isplate i saldo</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Parcele na mapi</strong> sa kulturom i površinom</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Radovi i tretmani</strong> po parceli, sa praćenjem karence</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Knjiga polja:</strong> troškovi, lager preparata i bilans sezone</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Lični QR kod</strong> za brži otkup na otkupnom mestu</span></li>
+        </ul>
+        <p class="small muted reveal" style="margin-top:1.2rem">Gazdinstvo se ugovara posebno; uslove za vaše kooperante dogovaramo uz ponudu.</p>
+      </div>
+      <div class="roles__device reveal">
+        <div class="vstep__phones">
+          <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-koop.html#koop-5" title="AgriX Gazdinstvo — kartica prema firmi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+          <div class="phone phone--sm"><div class="phone__screen" data-fit="380"><iframe src="screens-koop.html#koop-4" title="AgriX Gazdinstvo — knjiga polja" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OPREMA ═══ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Šta je potrebno</span>
+      <h2 class="display h2">Telefoni, ne posebni <em>uređaji</em>.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="phone"></span></span><h3>Telefon po ulozi</h3><p>Android ili iPhone sa savremenim pretraživačem. Aplikacija se otvara iz pretraživača i dodaje na početni ekran.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="print"></span></span><h3>Štampa na otkupnom mestu</h3><p>Štampač za otkupne listove dogovaramo prema vašem procesu. Otkupni list postoji i kao PDF.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="monitor"></span></span><h3>Centrala sa Desktop-om</h3><p>Mobile paket uključuje Desktop: centrala i dalje radi fakture, izveštaje i sledljivost na računaru.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2 class="display h3">Pogledajte otkup sa telefona do <em>fakture</em>.</h2>
+        <p>Na demonstraciji prolazimo ceo put: otkupno mesto, vozač, centrala i pregled uprave.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="index-r.html#kontakt" class="btn btn--gold">Zakažite demonstraciju</a>
+        <a href="desktop-r.html" class="btn btn--ghost">Pogledajte Desktop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Agri<span>X</span></div>
+        <p class="footer__tag">Softver za otkup i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
+      </div>
+      <div>
+        <h4>Proizvod</h4>
+        <ul><li><a href="desktop-r.html">AgriX Desktop</a></li><li><a href="mobile-r.html">AgriX Mobile</a></li><li><a href="mobile-r.html#gazdinstvo">AgriX Gazdinstvo</a></li><li><a href="index-r.html#moduli">Dodatni moduli</a></li><li><a href="bezbednost-r.html">Bezbednost</a></li></ul>
+      </div>
+      <div>
+        <h4>Firma</h4>
+        <ul><li><a href="o-nama-r.html">O nama</a></li><li><a href="index-r.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+      </div>
+      <div>
+        <h4>Pravno</h4>
+        <ul><li><a href="privatnost.html">Politika privatnosti</a></li><li><a href="cookies.html">Politika kolačića</a></li><li><a href="uslovi.html">Uslovi korišćenja</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__bottom"><span>© <span id="year">2026</span> AgriX</span><span>agrix.rs</span></div>
+  </div>
+</footer>
+
+<script src="js/agrix-icons.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -839,6 +839,24 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 .scr{position:absolute;top:0;left:0;width:380px;height:800px;transform-origin:top left;display:none}
 .scr.active{display:block}
 .scr .screen{width:380px !important;height:800px !important;border-radius:0 !important;box-shadow:none !important}
+/* ===== dodato 12/2026: Mobile Vozac + Mobile MGMT ekrani (sajt) ===== */
+.pregled-hero__title em { color: var(--gold); font-style: italic; font-weight: 600; }
+.vz-status { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; position: relative; }
+.vz-status span { border: 1px solid rgba(247,244,238,0.22); border-radius: 10px; padding: 9px 2px 8px; font-size: 10.5px; font-weight: 600; text-align: center; color: rgba(247,244,238,0.8); }
+.vz-status span::before { content: ''; display: block; width: 7px; height: 7px; border-radius: 50%; background: rgba(247,244,238,0.45); margin: 0 auto 5px; }
+.vz-status span.is-on { background: var(--gold); border-color: var(--gold); color: var(--forest); }
+.vz-status span.is-on::before { background: var(--forest); }
+.mg-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.mg-card__head { display: flex; justify-content: space-between; align-items: baseline; }
+.mg-card__title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--forest); }
+.mg-card__link { font-size: 11px; font-weight: 600; color: var(--forest); }
+.mg-card__sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.mg-chart { display: flex; align-items: flex-end; gap: 6px; height: 74px; margin-top: 10px; }
+.mg-chart i { flex: 1; border-radius: 4px 4px 0 0; background: var(--accent-pale); }
+.mg-chart i.is-hi { background: var(--accent); }
+.mg-chart__x { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--text-light); margin-top: 4px; }
+.rec__live { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.rec__live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(94,161,53,0.18); }
 </style></head><body>
 <div class="scr" id="otkup-1"><!-- Stanje 1 Prazna · čeka QR -->
 <div class="screen">
@@ -1477,6 +1495,214 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
               <button class="btn btn--secondary">Nazad</button>
               <button class="btn btn--accent">Potvrdi i potpiši →</button>
             </div>
+          </div>
+</div>
+
+<div class="scr" id="vozac-1"><!-- Mobile Vozac · moj status i planovi -->
+<div class="screen">
+            <div class="statusbar">
+              <span>10:32</span>
+              <span class="indicators">●●●●● <strong>4G</strong> ▮</span>
+            </div>
+
+            <div class="pregled-hero">
+              <div class="pregled-hero__row">
+                <span class="app-hd__role">Vozač · Kamion 2</span>
+                <div class="app-hd__avatar">DM</div>
+              </div>
+              <h1 class="pregled-hero__title">Moj <em>status</em></h1>
+              <div class="pregled-hero__sub">Vidi ga dispečer i hladnjača</div>
+              <div class="vz-status"><span>Slobodan</span><span>Na utovaru</span><span class="is-on">U putu</span><span>Istovar</span></div>
+            </div>
+
+            <div class="app-body">
+              <div class="list-head">
+                <span class="list-head__title">Moji planovi</span>
+                <span class="list-head__count">2</span>
+              </div>
+              <div class="rec">
+                <div class="rec__top">
+                  <div>
+                    <div class="rec__koop">OM Zapad → Hladnjača</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">3 kooperanta · otpremnica preuzeta QR-om</div>
+                  </div>
+                  <div class="rec__time">09:58</div>
+                </div>
+                <div class="rec__main">
+                  <div class="rec__kg">2.087<span class="u">kg</span></div>
+                  <div class="rec__det">174 × <strong>12/1</strong><br>Otpremnica <strong>OT-2847-201</strong></div>
+                </div>
+                <div class="rec__bottom">
+                  <span class="rec__badge rec__badge--ok">U putu</span>
+                  <div class="rec__val">3 bloka</div>
+                </div>
+              </div>
+
+              <div class="rec">
+                <div class="rec__top">
+                  <div>
+                    <div class="rec__koop">OM Brdo → Hladnjača</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Plan za 14:00</div>
+                  </div>
+                  <div class="rec__time">14:00</div>
+                </div>
+                <div class="rec__main">
+                  <div class="rec__kg">1.420<span class="u">kg</span></div>
+                  <div class="rec__det">118 × <strong>12/1</strong><br>Čeka predaju otkupca</div>
+                </div>
+                <div class="rec__bottom">
+                  <span class="rec__badge rec__badge--warn">Na utovaru</span>
+                  <div class="rec__val">2 bloka</div>
+                </div>
+              </div>
+
+              <div class="list-head">
+                <span class="list-head__title">Izvršeni transporti</span>
+                <span class="list-head__count">1</span>
+              </div>
+              <div class="rec">
+                <div class="rec__top">
+                  <div>
+                    <div class="rec__koop">Zbirna ZO-2847-183</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">OM Zapad + OM Brdo</div>
+                  </div>
+                  <div class="rec__time">07:40</div>
+                </div>
+                <div class="rec__main">
+                  <div class="rec__kg">3.327<span class="u">kg</span></div>
+                  <div class="rec__det">276 × <strong>12/1</strong><br>Istovareno u hladnjači</div>
+                </div>
+                <div class="rec__bottom">
+                  <span class="rec__badge rec__badge--ok">Predato</span>
+                  <div class="rec__val">5 blokova</div>
+                </div>
+              </div>
+
+            </div>
+
+            <nav class="bottom-nav">
+              <a class="bottom-nav__item is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10v10H3zM13 10h5l3 3v3h-8"/><path d="M9 18h5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                Transport
+              </a>
+              <a class="bottom-nav__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+                Zbirne
+              </a>
+              <a class="bottom-nav__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+                Profil
+              </a>
+            </nav>
+          </div>
+</div>
+
+<div class="scr" id="mgmt-1"><!-- Mobile MGMT · pregled za upravu -->
+<div class="screen">
+            <div class="statusbar">
+              <span>14:18</span>
+              <span class="indicators">●●●●● <strong>4G</strong> ▮</span>
+            </div>
+
+            <div class="pregled-hero">
+              <div class="pregled-hero__row">
+                <span class="app-hd__role">Mobile MGMT · Uprava</span>
+                <div class="app-hd__avatar">UP</div>
+              </div>
+              <h1 class="pregled-hero__title">Pregled <em>sezone</em></h1>
+              <div class="pregled-hero__sub">Poslednjih 7 dana · ažurirano 14:18</div>
+
+              <div class="stats-row">
+                <div class="stat stat--big">
+                  <div class="stat__val stat__val--big">38.460<span class="u">kg</span></div>
+                  <div class="stat__lbl">Otkup · 7 dana</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__val">126</div>
+                  <div class="stat__lbl">Kooperanata</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__val">77<span class="u">rsd</span></div>
+                  <div class="stat__lbl">Prosečno/kg</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pills">
+              <button class="pill">Danas</button>
+              <button class="pill is-active">7 dana</button>
+              <button class="pill">Sezona</button>
+              <button class="pill">Po stanici</button>
+            </div>
+
+            <div class="app-body">
+              <div class="mg-card">
+                <div class="mg-card__head"><span class="mg-card__title">Otkup u toku</span><span class="mg-card__link">Otvori otkup</span></div>
+                <div class="mg-card__sub">kg po danu</div>
+                <div class="mg-chart"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:71%"></i><i style="height:60%"></i><i style="height:83%"></i><i class="is-hi" style="height:100%"></i></div>
+                <div class="mg-chart__x"><span>čet</span><span>pet</span><span>sub</span><span>ned</span><span>pon</span><span>uto</span><span>sre</span></div>
+              </div>
+
+              <div class="list-head">
+                <span class="list-head__title">Otkup uživo</span>
+                <span class="rec__live">uživo</span>
+              </div>
+              <div class="rec">
+                <div class="rec__top">
+                  <div>
+                    <div class="rec__koop">OM Zapad</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Višnja · Klasa I · otkupac Marko P.</div>
+                  </div>
+                  <div class="rec__time">14:16</div>
+                </div>
+                <div class="rec__main">
+                  <div class="rec__kg">412<span class="u">kg</span></div>
+                  <div class="rec__det">48 × <strong>12/1</strong><br>Kooperant: <strong>Petar J.</strong></div>
+                </div>
+                <div class="rec__bottom">
+                  <span class="rec__badge rec__badge--ok">Primljeno</span>
+                  <div class="rec__val">31.680 RSD</div>
+                </div>
+              </div>
+
+              <div class="rec">
+                <div class="rec__top">
+                  <div>
+                    <div class="rec__koop">OM Brdo</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Šljiva Stenley · Klasa I</div>
+                  </div>
+                  <div class="rec__time">14:09</div>
+                </div>
+                <div class="rec__main">
+                  <div class="rec__kg">286<span class="u">kg</span></div>
+                  <div class="rec__det">24 × <strong>12/1</strong><br>Kooperant: <strong>Milica S.</strong></div>
+                </div>
+                <div class="rec__bottom">
+                  <span class="rec__badge rec__badge--ok">Primljeno</span>
+                  <div class="rec__val">22.020 RSD</div>
+                </div>
+              </div>
+
+            </div>
+
+            <nav class="bottom-nav">
+              <a class="bottom-nav__item is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-6M11 17V7M16 17v-4M20 17v-9"/></svg>
+                Dashboard
+              </a>
+              <a class="bottom-nav__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+                Otkupi
+              </a>
+              <a class="bottom-nav__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+                Partneri
+              </a>
+              <a class="bottom-nav__item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="19" cy="12" r="1.75"/></svg>
+                Više
+              </a>
+            </nav>
           </div>
 </div>
 
