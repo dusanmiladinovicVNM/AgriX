@@ -178,6 +178,20 @@
     form.addEventListener('input', function (e) { if (e.target.value) e.target.removeAttribute('aria-invalid'); });
   }
 
+  /* video toka rada: okvir se ucitava tek na klik (bez tereta pri otvaranju strane) */
+  document.querySelectorAll('[data-video]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'vid__iframe';
+      f.src = btn.getAttribute('data-video');
+      f.title = btn.getAttribute('data-title') || 'Video';
+      f.setAttribute('allow', 'fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      btn.parentNode.replaceChild(f, btn);
+      f.addEventListener('load', function () { try { f.contentWindow.focus(); } catch (e) { /* drugi domen */ } });
+    });
+  });
+
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
 })();
