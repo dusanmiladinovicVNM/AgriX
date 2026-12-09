@@ -162,7 +162,7 @@ button { font: inherit; cursor: pointer; }
 .hero__lede { position: relative; text-align: center; max-width: 860px; margin: 0 auto; }
 .hero__lede .lead { margin: 1.3rem auto 0; max-width: 660px; font-size: 1.1rem; }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
-.hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; margin-top: 1.6rem; list-style: none; font-size: .86rem; color: var(--text-secondary); }
+.hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.2rem; margin-top: 1.6rem; list-style: none; font-size: .86rem; color: var(--text-secondary); }
 .hero__facts li { display: inline-flex; align-items: center; gap: .45rem; }
 .hero__facts .i { --is: 16px; color: var(--accent); }
 .hero--page { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
