@@ -217,6 +217,7 @@ button { font: inherit; cursor: pointer; }
 .dw-fit { width: 100%; overflow: hidden; border-radius: 12px; }
 .dw-fit { box-shadow: var(--shadow-device); }
 .dw-fit > .dw { transform-origin: 0 0; box-shadow: none; border: 0; }
+.dw-fit > .desk-frame { display: block; width: 1600px; height: 900px; border: 0; transform-origin: 0 0; background: #F7F4EE; }
 .form__input[aria-invalid="true"] { border-color: var(--pill-err-fg); box-shadow: 0 0 0 3px rgba(160,82,45,0.12); }
 .dw { width: 880px; background: var(--white); border-radius: 12px; box-shadow: var(--shadow-device); border: 1px solid rgba(20,32,13,0.12); overflow: hidden; font-family: var(--font-body); color: var(--text-primary); user-select: none; text-align: left; }
 .dw__chrome { height: 30px; background: #E9ECE6; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid #D9DDD4; }

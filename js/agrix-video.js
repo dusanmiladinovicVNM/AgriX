@@ -5,10 +5,23 @@
    Trenutak: [data-at="1.2"] [data-until="3"]  sekunde od pocetka najblize
             scene-roditelja; dobija .is-at u tom prozoru
    Brojac:  [data-count="od:do"] + data-at + data-dur (+ data-dec)
-   Kucanje: [data-type="tekst"] + data-at + data-dur
+   Kucanje: [data-type="tekst"] + data-at + data-dur (polje: value; select:
+            opcija sa tim tekstom kad kucanje zavrsi, do tada prva)
    Crtanje: <path data-draw> + data-at + data-dur (potpis)
    Akcije:  scene[i].acts = [{ at, tap: 'selektor' }]      (prst, telefon)
                             [{ at, move|click: 'selektor' }] (kursor, desktop)
+   Kamera:  scene[i].cam = [{ at, x, y, z, d }]  — u trenutku at kadar je
+            centriran na (x, y) elementa [data-vx-cam] (njegovi px), uvecan z
+            puta; prelaz traje d sekundi pre toga. Bez kljuca: ceo element.
+   Okviri:  <iframe data-vx-doc="ime"> — ekran iz snimka aplikacije. Selektor
+            'ime>>sel' gadja element u njemu; vreme ide od scene okvira.
+            AgxVideo.ready(root, fn) ceka da se svi okviri ucitaju.
+   Skrol:   [data-vx-scroll="t:y t:y ..."]  scrollTop po kljucevima
+   Brisanje: [data-vx-wipe] + data-at + data-dur  otkriva element s leva
+   Klasa:   [data-vx-cls="ime"] uz data-at  — ta klasa umesto samo .is-at
+   Kuke:    AgxVideo.hook(root, { 'ime' | 'selektor': { atribut: vrednost } })
+            pre pokretanja — vreme za markup koji pravi generator. 'ime' je
+            [data-h="ime"]; '+class' dodaje klasu, null brise atribut.
 
    Stanje se racuna iz vremena t, pa premotavanje uvek daje isti kadar.
    ===================================================================== */
@@ -27,6 +40,35 @@
   }
   function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
   function num(el, name, def) { var v = el.getAttribute(name); return v === null || v === '' ? def : parseFloat(v); }
+
+  /* Okviri (iframe) sa ekranima iz snimaka aplikacije. */
+  var FRAME_CSS =
+    '[data-at]:not(.vx-keep):not([data-count]):not([data-type]):not([data-vx-wipe]):not(.is-at),[data-until]:not(.vx-keep):not(.is-at){opacity:0!important;visibility:hidden!important}' +
+    '.vx-gone:not(.is-at){display:none!important}.vx-hide{display:none!important}' +
+    '.vx-hl.is-at{outline:3px solid rgba(200,168,75,.9)!important;outline-offset:3px;border-radius:12px}' +
+    '.vx-focus.is-at{border-color:#5EA135!important;box-shadow:0 0 0 3px rgba(94,161,53,.3)!important}';
+  function frames(root) { return [].slice.call(root.querySelectorAll('iframe[data-vx-doc]')); }
+  function find(root, sel) {
+    var m = /^([\w-]+)>>(.+)$/.exec(sel);
+    if (m) {
+      var f = root.querySelector('iframe[data-vx-doc="' + m[1] + '"]'), d = f && f.contentDocument;
+      return d ? [].slice.call(d.querySelectorAll(m[2])) : [];
+    }
+    var out = [].slice.call(root.querySelectorAll(sel));
+    frames(root).forEach(function (f) { if (f.contentDocument) out = out.concat([].slice.call(f.contentDocument.querySelectorAll(sel))); });
+    return out;
+  }
+  function host(el) {
+    var w = el.ownerDocument && el.ownerDocument.defaultView;
+    return el.ownerDocument !== document && w && w.frameElement ? w.frameElement : null;
+  }
+  function setText(el, s) {
+    if (el.tagName === 'SELECT') {
+      var o = [].filter.call(el.options, function (x) { return x.text === s; })[0];
+      el.selectedIndex = o ? o.index : 0;
+    } else if (/^(INPUT|TEXTAREA)$/.test(el.tagName)) el.value = s;
+    else el.textContent = s;
+  }
 
   /* Deterministican "QR" (nije citljiv kod — samo izgled). */
   function paintQr(el) {
@@ -58,6 +100,13 @@
     this.t = 0; this.playing = false; this.scale = 1;
 
     [].forEach.call(root.querySelectorAll('[data-qr]'), paintQr);
+    frames(root).forEach(function (f) {
+      var d = f.contentDocument;
+      if (d && d.head && !d.getElementById('vx-frame-css')) {
+        var st = d.createElement('style'); st.id = 'vx-frame-css'; st.textContent = FRAME_CSS; d.head.appendChild(st);
+      }
+    });
+    function all(sel) { return find(root, sel); }
 
     function span(el) {
       var ids = el.getAttribute('data-vx-in').split(/\s+/), a = Infinity, b = -Infinity;
@@ -67,29 +116,44 @@
     this.nodes = [].map.call(root.querySelectorAll('[data-vx-in]'), function (el) {
       var s = span(el); return { el: el, a: s.a, b: s.b, on: null };
     });
-    function base(el) { var p = el.closest('[data-vx-in]'); return p ? span(p) : { a: 0, b: self.duration }; }
+    function base(el) {
+      var p = el.closest('[data-vx-in]'), f;
+      if (!p && (f = host(el))) p = f.closest('[data-vx-in]');
+      return p ? span(p) : { a: 0, b: self.duration };
+    }
     this.marks = [].map.call(root.querySelectorAll('[data-vx-mark]'), function (el) {
       var ids = el.getAttribute('data-vx-mark').split(/\s+/);
       return { el: el, ss: ids.map(function (id) { return map[id]; }).filter(Boolean), cls: el.getAttribute('data-vx-cls') || 'is-active', on: null };
     });
-    this.ats = [].map.call(root.querySelectorAll('[data-at],[data-until]'), function (el) {
-      if (el.hasAttribute('data-count') || el.hasAttribute('data-type') || el.hasAttribute('data-draw')) return null;
+    this.ats = all('[data-at],[data-until]').map(function (el) {
+      if (el.hasAttribute('data-count') || el.hasAttribute('data-type') || el.hasAttribute('data-draw') || el.hasAttribute('data-vx-wipe')) return null;
       var b = base(el);
-      return { el: el, a: b.a + num(el, 'data-at', 0), b: el.hasAttribute('data-until') ? b.a + num(el, 'data-until', 0) : b.b, on: null };
+      return { el: el, a: b.a + num(el, 'data-at', 0), b: el.hasAttribute('data-until') ? b.a + num(el, 'data-until', 0) : b.b, cls: el.getAttribute('data-vx-cls'), on: null };
     }).filter(Boolean);
-    this.counts = [].map.call(root.querySelectorAll('[data-count]'), function (el) {
+    this.counts = all('[data-count]').map(function (el) {
       var b = base(el), p = el.getAttribute('data-count').split(':');
       return { el: el, a: b.a + num(el, 'data-at', 0), d: num(el, 'data-dur', 1), f: parseFloat(p[0]), to: parseFloat(p[1]), dec: num(el, 'data-dec', 0), last: null };
     });
-    this.types = [].map.call(root.querySelectorAll('[data-type]'), function (el) {
+    this.types = all('[data-type]').map(function (el) {
       var b = base(el);
       return { el: el, a: b.a + num(el, 'data-at', 0), d: num(el, 'data-dur', 0.6), s: el.getAttribute('data-type'), last: null };
     });
-    this.draws = [].map.call(root.querySelectorAll('[data-draw]'), function (el) {
+    this.draws = all('[data-draw]').map(function (el) {
       var b = base(el), len = el.getTotalLength ? el.getTotalLength() : 1000;
       el.style.strokeDasharray = len;
       return { el: el, a: b.a + num(el, 'data-at', 0), d: num(el, 'data-dur', 1), len: len };
     });
+    this.scrolls = all('[data-vx-scroll]').map(function (el) {
+      var k = el.getAttribute('data-vx-scroll').trim().split(/\s+/).map(function (p) {
+        p = p.split(':'); return { t: parseFloat(p[0]), y: parseFloat(p[1]) };
+      });
+      return { el: el, a: base(el).a, k: k, last: null };
+    });
+    this.wipes = all('[data-vx-wipe]').map(function (el) {
+      var b = base(el);
+      return { el: el, a: b.a + num(el, 'data-at', 0), d: num(el, 'data-dur', 1), last: null };
+    });
+    this.all = all;
 
     /* akcije: prst (tap) i kursor (move/click) */
     this.taps = []; this.keys = [];
@@ -107,6 +171,15 @@
     });
     this.keys.sort(function (x, y) { return x.T - y.T; });
     this.cursor = root.querySelector('[data-vx-cursor]');
+
+    this.cam = root.querySelector('[data-vx-cam]');
+    this.camKeys = [];
+    scenes.forEach(function (s) {
+      (s.cam || []).forEach(function (c) {
+        self.camKeys.push({ T: s.start + c.at, x: c.x, y: c.y, z: c.z || 1, d: c.d || 0.9 });
+      });
+    });
+    this.camKeys.sort(function (x, y) { return x.T - y.T; });
 
     this.buildBar();
     this.fit();
@@ -139,14 +212,37 @@
   };
 
   Video.prototype.pos = function (sel) {
-    var el = typeof sel === 'string' ? this.stage.querySelector(sel) : sel;
+    var el = typeof sel === 'string' ? this.all(sel)[0] : sel;
     if (!el) return null;
-    var r = el.getBoundingClientRect(), st = this.stage.getBoundingClientRect();
-    return { x: (r.left + r.width / 2 - st.left) / this.scale, y: (r.top + r.height / 2 - st.top) / this.scale };
+    var r = el.getBoundingClientRect(), st = this.stage.getBoundingClientRect(), f = host(el);
+    if (!r.width && !r.height) return null;
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (f) { var fr = f.getBoundingClientRect(), k = fr.width / (f.offsetWidth || 1); x = fr.left + x * k; y = fr.top + y * k; }
+    return { x: (x - st.left) / this.scale, y: (y - st.top) / this.scale };
+  };
+
+  Video.prototype.renderCam = function (t) {
+    var c = this.cam;
+    if (!c) return;
+    var cw = c.offsetWidth, ch = c.offsetHeight, fw = c.parentNode.clientWidth, fh = c.parentNode.clientHeight;
+    if (!cw || !fw) return;
+    var k = this.camKeys, home = { x: cw / 2, y: ch / 2, z: 1 }, i = -1;
+    while (i + 1 < k.length && k[i + 1].T <= t) i++;
+    var from = i >= 0 ? k[i] : home, next = k[i + 1], p = from;
+    if (next) {
+      var q = ease(clamp((t - (next.T - next.d)) / next.d, 0, 1));
+      if (q > 0) p = { x: from.x + (next.x - from.x) * q, y: from.y + (next.y - from.y) * q, z: from.z + (next.z - from.z) * q };
+    }
+    var S = Math.min(fw / cw, fh / ch) * p.z;
+    function axis(f, len, v) { var full = len * S; return full <= f ? (f - full) / 2 : clamp(f / 2 - v * S, f - full, 0); }
+    var tx = axis(fw, cw, p.x), ty = axis(fh, ch, p.y);
+    var tr = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + S.toFixed(4) + ')';
+    if (tr !== this.lastCam) { this.lastCam = tr; c.style.transform = tr; }
   };
 
   Video.prototype.render = function (force) {
     var t = this.t, end = this.duration, i, n, on;
+    this.renderCam(t);
     for (i = 0; i < this.nodes.length; i++) {
       n = this.nodes[i]; on = t >= n.a && (t < n.b || (n.b >= end && t >= end));
       if (on !== n.on || force) { n.on = on; n.el.classList.toggle('is-on', on); }
@@ -158,22 +254,38 @@
     }
     for (i = 0; i < this.ats.length; i++) {
       n = this.ats[i]; on = t >= n.a && (t < n.b || (n.b >= end && t >= end));
-      if (on !== n.on || force) { n.on = on; n.el.classList.toggle('is-at', on); }
+      if (on !== n.on || force) { n.on = on; n.el.classList.toggle('is-at', on); if (n.cls) n.el.classList.toggle(n.cls, on); }
     }
     for (i = 0; i < this.counts.length; i++) {
       n = this.counts[i];
       var v = n.f + (n.to - n.f) * ease(clamp((t - n.a) / n.d, 0, 1)), txt = fmt(v, n.dec);
-      if (txt !== n.last) { n.last = txt; n.el.textContent = txt; }
+      if (txt !== n.last) { n.last = txt; setText(n.el, txt); }
     }
     for (i = 0; i < this.types.length; i++) {
       n = this.types[i];
       var p = clamp((t - n.a) / n.d, 0, 1), k = Math.round(n.s.length * p), s = n.s.slice(0, k);
-      if (s !== n.last) { n.last = s; n.el.textContent = s; }
+      if (s !== n.last) { n.last = s; setText(n.el, s); }
       n.el.classList.toggle('is-typing', p > 0 && p < 1);
     }
     for (i = 0; i < this.draws.length; i++) {
       n = this.draws[i];
       n.el.style.strokeDashoffset = n.len * (1 - clamp((t - n.a) / n.d, 0, 1));
+    }
+    for (i = 0; i < this.scrolls.length; i++) {
+      n = this.scrolls[i];
+      var tt = t - n.a, ks = n.k, y = ks[0].y;
+      for (var j2 = 1; j2 < ks.length; j2++) {
+        if (tt >= ks[j2].t) { y = ks[j2].y; continue; }
+        if (tt > ks[j2 - 1].t) y = ks[j2 - 1].y + (ks[j2].y - ks[j2 - 1].y) * ease((tt - ks[j2 - 1].t) / (ks[j2].t - ks[j2 - 1].t));
+        break;
+      }
+      y = Math.round(y);
+      if (y !== n.last || force) { n.last = y; n.el.scrollTop = y; }
+    }
+    for (i = 0; i < this.wipes.length; i++) {
+      n = this.wipes[i];
+      var cl = 'inset(0 ' + (100 - 100 * clamp((t - n.a) / n.d, 0, 1)).toFixed(1) + '% 0 0)';
+      if (cl !== n.last) { n.last = cl; n.el.style.clipPath = cl; }
     }
     for (i = 0; i < this.taps.length; i++) {
       n = this.taps[i]; var q = (t - n.T) / 0.75;
@@ -201,8 +313,10 @@
     if (!vis) return;
     var i = -1;
     while (i + 1 < k.length && k[i + 1].T <= t) i++;
-    var from = i >= 0 ? this.pos(k[i].sel) : null, next = k[i + 1], to = next ? this.pos(next.sel) : null, p = from;
-    if (!from) from = { x: W * 0.62, y: H * 0.9 };
+    var self = this;
+    function kp(key) { var q = self.pos(key.sel); if (q) key.p = q; return q || key.p || null; }
+    var next = k[i + 1], to = next ? kp(next) : null, from = i >= 0 ? kp(k[i]) : null, p;
+    if (!from) from = to || { x: W * 0.62, y: H * 0.9 };
     if (next && to) {
       var prevT = i >= 0 ? k[i].T : scene.start, dur = Math.min(0.75, Math.max(0.2, next.T - prevT - 0.15));
       var q = clamp((t - (next.T - dur)) / dur, 0, 1);
@@ -304,4 +418,26 @@
   };
 
   window.AgxVideo = function (root, scenes) { return new Video(root, scenes); };
+  window.AgxVideo.ready = function (root, cb) {
+    var fs = frames(root), left = fs.length;
+    if (!left) { cb(); return; }
+    fs.forEach(function (f) {
+      var fired = false;
+      function done() { if (fired) return; fired = true; if (--left === 0) cb(); }
+      var d = f.contentDocument;
+      if (d && d.readyState === 'complete' && d.URL !== 'about:blank') done(); else f.addEventListener('load', done);
+    });
+  };
+  window.AgxVideo.hook = function (root, map) {
+    Object.keys(map).forEach(function (key) {
+      var sel = /^[\w-]+$/.test(key) ? '[data-h="' + key + '"]' : key, els = find(root, sel), at = map[key];
+      if (!els.length && window.console) console.warn('vx hook: nema ' + key);
+      els.forEach(function (el) {
+        Object.keys(at).forEach(function (a) {
+          if (a === '+class') at[a].split(/\s+/).forEach(function (c) { if (c) el.classList.add(c); });
+          else if (at[a] === null) el.removeAttribute(a); else el.setAttribute(a, at[a]);
+        });
+      });
+    });
+  };
 })();

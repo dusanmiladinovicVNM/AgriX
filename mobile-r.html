@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/agrix.css?v=3">
+<link rel="stylesheet" href="css/agrix.css?v=4">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
@@ -68,15 +68,15 @@
   </div>
   <div class="trio">
     <div class="trio__item">
-      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=vozac-1" title="Mobile Vozač — status i planovi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/vozac-status.html" title="Mobile Vozač — status i planovi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
       <span class="trio__cap"><span class="i" data-ag-icon="truck"></span>Mobile Vozač</span>
     </div>
     <div class="trio__item trio__item--main">
-      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=otkup-2" title="Mobile Otkupac — unos otkupa" scrolling="no" tabindex="-1"></iframe></div></div>
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/otkup-roba.html" title="Mobile Otkupac — unos otkupa" scrolling="no" tabindex="-1"></iframe></div></div>
       <span class="trio__cap"><span class="i" data-ag-icon="cart"></span>Mobile Otkupac</span>
     </div>
     <div class="trio__item">
-      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=mgmt-1" title="Mobile MGMT — pregled sezone" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/mgmt-dash.html" title="Mobile MGMT — pregled sezone" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
       <span class="trio__cap"><span class="i" data-ag-icon="chart"></span>Mobile MGMT</span>
     </div>
   </div>
@@ -116,17 +116,17 @@
         <div class="vstep__text">
           <div class="vstep__num">1</div>
           <h3>Kooperant sa <em>QR kartice</em>.</h3>
-          <p>Otkupac skenira QR karticu kooperanta ili ga bira iz liste svog otkupnog mesta. Nema kucanja imena i nema zamene kooperanata sa sličnim imenom.</p>
+          <p>Otkupac skenira QR karticu kooperanta ili ga bira iz liste svog otkupnog mesta, pa parcelu ako firma prati parcele. Nema kucanja imena i nema zamene kooperanata sa sličnim imenom.</p>
         </div>
-        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=otkup-1" title="Novi otkup — skeniranje kooperanta" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/otkup-koop.html" title="Novi otkup — skeniranje kooperanta" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
       </div>
       <div class="vstep reveal">
         <div class="vstep__text">
           <div class="vstep__num">2</div>
-          <h3>Roba, klasa, kilogrami i <em>ambalaža</em>.</h3>
-          <p>Vrsta i sorta, klasa, bruto i neto i broj gajbica. Cenu predlaže cenovnik iz centrale, a vrednost se računa sama.</p>
+          <h3>Kilogrami i gajbe, <em>ostalo je već tu</em>.</h3>
+          <p>Vrsta, sorta, klasa i cena već su upisane: podrazumevanu kulturu i cenovnik određuje centrala. Otkupac unosi kilograme i broj gajbica, a vrednost se računa sama.</p>
         </div>
-        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=otkup-2" title="Novi otkup — roba i klasa" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/otkup-roba.html" title="Novi otkup — roba i klasa" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
       </div>
       <div class="vstep reveal">
         <div class="vstep__text">
@@ -134,7 +134,7 @@
           <h3>Otkupni list za <em>kooperanta</em>.</h3>
           <p>Posle čuvanja otkupni list je spreman za štampu ili kao PDF. Kooperant potpisuje, a zapis odlazi centrali.</p>
         </div>
-        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=otkup-3" title="Otkup sačuvan — otkupni list" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/otkup-potpis.html" title="Otkup sačuvan — otkupni list" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
       </div>
       <div class="vstep reveal">
         <div class="vstep__text">
@@ -142,7 +142,7 @@
           <h3>Otprema: šta ide u <em>kamion</em>.</h3>
           <p>Otkupac bira otkupne listove koji idu vozaču i predaje ih. Otpremnica nastaje na telefonu, a centrala vidi šta je krenulo i šta još čeka.</p>
         </div>
-        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=otkup-5" title="Otprema — izbor otkupnih listova" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/otprema-blokovi.html" title="Otprema — izbor otkupnih listova" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
       </div>
     </div>
   </div>
@@ -178,7 +178,7 @@
             <li><span class="i" data-ag-icon="check"></span>Zbirne i predati transporti</li>
           </ul>
         </div>
-        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=vozac-1" title="Mobile Vozač — status i planovi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/vozac-status.html" title="Mobile Vozač — status i planovi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
       </div>
       <div class="vstep reveal">
         <div class="vstep__text">
@@ -191,7 +191,7 @@
             <li><span class="i" data-ag-icon="check"></span>Izdavanje agrohemije kooperantima</li>
           </ul>
         </div>
-        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-otkup.html?s=mgmt-1" title="Mobile MGMT — pregled sezone" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
+        <div class="vstep__phones"><div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/mgmt-dash.html" title="Mobile MGMT — pregled sezone" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div></div>
       </div>
     </div>
     <div class="note reveal"><span class="i" data-ag-icon="truck"></span><p><strong>Dispatch (dodatni modul, samo uz Mobile):</strong> dispečer na jednom ekranu vidi koliko robe čeka na stanicama, koji kamioni su slobodni i šta traže hladnjače, i pravi plan prevoza koji vozač dobija na telefon.</p></div>
@@ -219,8 +219,8 @@
       </div>
       <div class="roles__device reveal">
         <div class="vstep__phones">
-          <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="screens-koop.html?s=koop-5" title="AgriX Gazdinstvo — kartica prema firmi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
-          <div class="phone phone--sm"><div class="phone__screen" data-fit="380"><iframe src="screens-koop.html?s=koop-4" title="AgriX Gazdinstvo — knjiga polja" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+          <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-kartica.html" title="AgriX Gazdinstvo — kartica prema firmi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+          <div class="phone phone--sm"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-knjiga.html" title="AgriX Gazdinstvo — knjiga polja" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
         </div>
       </div>
     </div>

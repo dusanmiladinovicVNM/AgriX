@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=380">
+<meta name="robots" content="noindex, nofollow">
+<title>AgriX Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/pwa-app.css?v=1">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=1">
+</head>
+<body class="pwa-host">
+<div class="pwa-dev" data-app="otkup-sacuvan"><div class="pwa has-otkup-bottom-nav" data-version="1.0.0-C001" data-scroll="1010">
+<div class="header">
+    <div class="header-left">
+        <div class="header-brand">
+            <img id="headerBrandLogo" src="../img/AgriX-Otkup-Logo-Final.png" alt="AgriX Otkup" class="header-brand-logo">
+            <span class="header-sub" id="headerInfo">Otkupac: OM Brdo</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <span class="sync-badge sync-pending" id="syncBadge">ČEKA: 7</span>
+        <button data-action="show-qr-profile" class="header-btn" type="button" aria-label="Prikaži moj QR">
+            <span data-ag-icon="qr" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg></span>
+        </button>
+        <button data-action="logout" class="header-btn" type="button" aria-label="Odjavi se">
+            <span data-ag-icon="arrow-left" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
+        </button>
+    </div>
+</div>
+<div class="tab-bar" id="tabBar">
+</div>
+<div class="tab-content active" id="tab-otkup" data-otkup-ui-bound="1">
+    <div class="app-hd">
+        <div class="app-hd__row">
+            <div class="app-hd__role" id="otkupRoleEyebrow">OTKUP · OM BRDO</div>
+        </div>
+        <div class="app-hd__title">Novi <em>otkup</em></div>
+        <div class="app-hd__sub" id="otkupHeaderDate">utorak, 14. jul 2026.</div>
+    </div>
+    <div class="app-body">
+        <section class="card mb-14 role-otkupac" id="issuingShiftCard" aria-labelledby="issuingShiftTitle">
+            <div class="step__head">
+                <div class="step__title" id="issuingShiftTitle">Radna smena</div>
+            </div>
+            <div class="field__hint" id="issuingShiftStatus" role="status" aria-live="polite">Smena otvorena · 14.07.2026.</div>
+            <div class="otk-more-actions mt-14">
+                <button type="button" class="btn-v2 btn-v2--secondary" id="issuingShiftClose" style="">Završi izdavanje</button>
+            </div>
+        </section>
+        <div class="step" id="otkupStep1Kooperant">
+            <div class="step__head">
+                <div class="step__num">1</div>
+                <div class="step__title">Skenirajte kooperanta</div>
+            </div>
+            <div class="card">
+                <button class="scan-cta" type="button" data-action="start-qr-scan">
+                    <div class="scan-cta__icon">
+                        <span data-ag-icon="qr" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg></span>
+                    </div>
+                    <div class="scan-cta__text">
+                        <div class="scan-cta__title">QR kod kooperanta</div>
+                        <div class="scan-cta__sub">ili izaberite ručno iz liste</div>
+                    </div>
+                    <div class="scan-cta__chev">→</div>
+                </button>
+                <div class="field mt-12">
+                    <label for="fldKooperantManual" class="field__label">Ručni izbor</label>
+                    <select id="fldKooperantManual" class="field__select"><option value="" selected="">-- Izaberi --</option><option value="KOOP-0142">Milan Petrović (KOOP-0142)</option><option value="KOOP-0087">Jelena Nikolić (KOOP-0087)</option><option value="KOOP-0215">Dragan Ilić (KOOP-0215)</option><option value="KOOP-0063">Snežana Marković (KOOP-0063)</option><option value="KOOP-0178">Zoran Jovanović (KOOP-0178)</option><option value="KOOP-0121">Ivana Stanković (KOOP-0121)</option><option value="KOOP-0094">Goran Milić (KOOP-0094)</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="step is-disabled" id="otkupStep2ParcelaVozac">
+            <div class="step__head">
+                <div class="step__num">2</div>
+                <div class="step__title">Parcela</div>
+                <div class="step__hint">opciono</div>
+            </div>
+            <div class="card">
+            </div>
+        </div>
+        <div class="step is-disabled" id="otkupStep3Roba">
+            <div class="step__head">
+                <div class="step__num is-done">3</div>
+                <div class="step__title">Roba i klasa</div>
+            </div>
+            <div class="card">
+                <div class="field">
+                    <label for="fldVrsta" class="field__label">Vrsta voća</label>
+                    <select id="fldVrsta" class="field__select"><option value="">-- Izaberi --</option><option value="Malina" selected="">Malina</option><option value="Kupina">Kupina</option><option value="Višnja">Višnja</option></select>
+                </div>
+                <div class="field" id="sortaGroup">
+                    <label for="fldSorta" class="field__label">Sorta</label>
+                    <select id="fldSorta" class="field__select"><option value="">-- Izaberi --</option><option value="Vilamet" selected="">Vilamet</option><option value="Polka">Polka</option></select>
+                </div>
+                <div class="field mb-0" id="fieldKlasa">
+                    <div class="field__label">Klasa</div>
+                    <div class="class-picker" id="klasaPicker">
+                        <button type="button" class="class-pick is-sel" data-klasa="I">
+                            <div class="class-pick__c">I</div>
+                            <div class="class-pick__l">Ekstra</div>
+                        </button>
+                        <button type="button" class="class-pick" data-klasa="II">
+                            <div class="class-pick__c">II</div>
+                            <div class="class-pick__l">Standard</div>
+                        </button>
+                        <button type="button" class="class-pick" data-klasa="I+II">
+                            <div class="class-pick__c">I + II</div>
+                            <div class="class-pick__l">Obe klase</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="step is-disabled" id="otkupStep4CenaAmbalaza">
+            <div class="step__head">
+                <div class="step__num">4</div>
+                <div class="step__title">Količina i ambalaža</div>
+            </div>
+            <div class="card">
+                <div class="field">
+                    <label for="fldKolicina" class="field__label" id="lblKolicina" data-rezim="neto">Količina (kg)</label>
+                    <input type="number" id="fldKolicina" class="field__input field__input--big" inputmode="numeric" placeholder="0" value="" data-rezim="">
+                </div>
+                <div class="field__row">
+                    <div class="field">
+                        <label for="fldCena" class="field__label" id="lblCena">Cena RSD/kg</label>
+                        <input type="number" id="fldCena" class="field__input" inputmode="decimal" placeholder="0,00" value="420">
+                    </div>
+                    <div class="field">
+                        <label for="fldAmbalaza" class="field__label" id="lblAmbalaza">Komada</label>
+                        <input type="number" id="fldAmbalaza" class="field__input" inputmode="numeric" placeholder="0" value="">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="fldAmbIzdata" class="field__label">Izdate prazne gajbe (komada)</label>
+                    <input type="number" id="fldAmbIzdata" class="field__input" inputmode="numeric" min="0" step="1" placeholder="0" value="">
+                </div>
+                <div class="field mb-0">
+                    <div class="field__label">Tip ambalaže</div>
+                    <div class="pkg-picker" id="tipAmbalazePicker"><button type="button" class="pkg-pick is-sel" data-tip="Plastična gajbica"><div class="pkg-pick__v">Plastična gajbica</div></button><button type="button" class="pkg-pick" data-tip="Drvena gajbica"><div class="pkg-pick__v">Drvena gajbica</div></button></div>
+                    <div class="field__hint" id="tipAmbalazeHint">Podrazumevano za Malina Vilamet: Plastična gajbica. Trenutno izabrano: Plastična gajbica.</div>
+                </div>
+            </div>
+        </div>
+        <div class="step is-disabled" id="otkupStep5Napredno">
+            <div class="step__head">
+                <div class="step__num">5</div>
+                <div class="step__title">Napomena</div>
+                <div class="step__hint">opciono</div>
+            </div>
+            <div class="card">
+                <div class="field mb-0">
+                    <input type="text" id="fldNapomena" class="field__input" placeholder="Opciono..." value="">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sticky-bar" id="otkupStickyBar">
+        <button class="btn-v2 btn-v2--secondary" type="button" data-action="reset-otkup-form">Otkaži</button>
+        <button class="btn-v2 btn-v2--primary is-disabled" type="button" data-action="save-otkup" id="btnSaveOtkup">
+            <span id="btnSaveOtkupLabel">Sačuvaj otkup</span>
+            <span class="btn-v2__hint" id="btnSaveOtkupHint" style="">(skenirajte prvo)</span>
+        </button>
+    </div>
+</div>
+<div class="bottom-nav role-otkupac visible" id="otkupBottomNav">
+    <button type="button" class="bottom-nav-btn active" data-action="role-nav-tab" data-tab="otkup">
+        <span class="bottom-nav-icon i" data-ag-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+        <span class="bottom-nav-label">Otkup</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="pregled">
+        <span class="bottom-nav-icon i" data-ag-icon="home" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9Z"></path></svg></span>
+        <span class="bottom-nav-label">Danas</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="otpremnice">
+        <span class="bottom-nav-icon i" data-ag-icon="truck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10v10H3zM13 10h5l3 3v3h-8"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg></span>
+        <span class="bottom-nav-label">Otprema</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="queue">
+        <span class="bottom-nav-icon i" data-ag-icon="more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.75"></circle><circle cx="12" cy="12" r="1.75"></circle><circle cx="19" cy="12" r="1.75"></circle></svg></span>
+        <span class="bottom-nav-label">Više</span>
+    </button>
+</div>
+<div id="otkupniListModal" class="ol-modal" data-bound="1" style="display: block;">
+        <div class="ol-shell">
+            <div class="ol-hd">
+                <div class="ol-hd__row">
+                    <div class="ol-hd__role">Otkupac · OM-1</div>
+                    <button type="button" class="ol-hd__close" data-action="close-otkupni-list-modal" aria-label="Zatvori">×</button>
+                </div>
+                <div class="ol-hd__success">
+                    <div class="ol-hd__check">✓</div>
+                    <div class="ol-hd__success-text">
+                        <div class="ol-hd__title">Otkup sačuvan</div>
+                        <div class="ol-hd__sub">Milan Petrović · 186 kg · Klasa I</div>
+                    </div>
+                </div>
+                <div class="ol-hd__date">14. jul 2026.</div>
+            </div>
+            <div class="ol-body">
+                <div class="card card--accent ol-summary">
+                    <div class="ol-summary__head">
+                        <div class="ol-summary__eyebrow">Otkupni list spreman</div>
+                        <div class="ol-summary__kg">
+                            <span class="ol-summary__kg-val">186</span><span class="ol-summary__kg-unit">kg</span>
+                        </div>
+                    </div>
+                    <div class="ol-summary__broj">1/140726-20</div>
+                </div>
+                <div class="ol-info-grid">
+                    <div class="ol-info">
+                        <div class="ol-info__label">Kooperant</div>
+                        <div class="ol-info__value">Milan Petrović</div>
+                    </div>
+                    <div class="ol-info">
+                        <div class="ol-info__label">Vrednost</div>
+                        <div class="ol-info__value">78.120 RSD</div>
+                    </div>
+                    <div class="ol-info">
+                        <div class="ol-info__label">Klasa</div>
+                        <div class="ol-info__value">I</div>
+                    </div>
+                    <div class="ol-info">
+                        <div class="ol-info__label">Ambalaža</div>
+                        <div class="ol-info__value">62 × Plastična gajbica</div>
+                    </div>
+                </div>
+                <details class="ol-receipt">
+                    <summary class="ol-receipt__summary">Detalji otkupnog lista</summary>
+                    <div class="ol-receipt__body">
+                        <div class="ol-receipt__seller">
+                            <strong></strong>
+                            <div>,  </div>
+                            <div>PIB:  · MB: </div>
+                            <div>TR: </div>
+                        </div>
+                        <div class="ol-receipt__koop">
+                            <strong>Milan Petrović</strong>
+                            <div>, Brdo</div>
+                            <div>JMBG: ________ · BPG: 7014231</div>
+                        </div>
+                        <table class="ol-receipt__table">
+                            <tbody><tr><td>Datum</td><td>14. jul 2026.</td></tr>
+                            <tr><td>Proizvod</td><td>Malina Vilamet</td></tr>
+                            <tr><td>Cena</td><td>420 RSD/kg</td></tr>
+                            <tr><td>Osnovica (bez PDV)</td><td>72.333,33 RSD</td></tr>
+                            <tr><td>PDV nadoknada (8%)</td><td>5.786,67 RSD</td></tr>
+                            <tr class="ol-receipt__total"><td>Za isplatu</td><td><strong>78.120 RSD</strong></td></tr>
+                            <tr><td>Izdate prazne gajbe</td><td>60 kom</td></tr>
+                            <tr><td>Parcela</td><td>PAR-0311</td></tr>
+                            <tr><td>Rok isplate</td><td>Po dogovoru</td></tr>
+                        </tbody></table>
+                    </div>
+                </details>
+                <div class="ol-signature">
+                           <div class="ol-signature__head">
+                               <div class="ol-signature__label">Potpis kooperanta</div>
+                               <button type="button" class="ol-signature__clear" data-action="otkupni-clear-signature">Obriši</button>
+                           </div>
+                           <div class="ol-signature__canvas cap-canvas" id="sigKooperantOL" style="width:320px;height:118px"></div>
+                       </div>
+                <div class="ol-signature ol-signature--missing">
+                           <div class="ol-signature__warn">⚠ Potpis otkupca nije unet u tabu Više</div>
+                       </div>
+            </div>
+            <div class="ol-actions">
+                <button type="button" class="btn-v2 btn-v2--primary" data-action="otkupni-confirm" data-client-record-id="CRID-683E7E8F904845BF9E9C2161D809E509">
+                    Potvrdi i sačuvaj
+                </button>
+                <div class="ol-actions__row">
+                    <button type="button" class="btn-v2 btn-v2--secondary" data-action="otkupni-print">
+                        Štampaj
+                    </button>
+                    <button type="button" class="btn-v2 btn-v2--secondary" data-action="otkupni-save-pdf" data-client-record-id="CRID-683E7E8F904845BF9E9C2161D809E509">
+                        Sačuvaj PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></div>
+<script src="../js/pwa-screen.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=380">
+<meta name="robots" content="noindex, nofollow">
+<title>AgriX Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/pwa-app.css?v=1">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=1">
+</head>
+<body class="pwa-host">
+<div class="pwa-dev" data-app="koop-knjiga"><div class="pwa has-koop-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
+<div class="header">
+    <div class="header-left">
+        <div class="header-brand">
+            <img id="headerBrandLogo" src="../img/AgriX-Gazdinstvo-Logo-Final.png" alt="AgriX Gazdinstvo" class="header-brand-logo">
+            <span class="header-sub" id="headerInfo">Kooperant: Milan Petrović</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <span class="sync-badge sync-online" id="syncBadge">ONLINE</span>
+        <button data-action="show-qr-profile" class="header-btn" type="button" aria-label="Prikaži moj QR">
+            <span data-ag-icon="qr" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg></span>
+        </button>
+        <button data-action="logout" class="header-btn" type="button" aria-label="Odjavi se">
+            <span data-ag-icon="arrow-left" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
+        </button>
+    </div>
+</div>
+<div class="tab-bar" id="tabBar">
+</div>
+<div class="tab-content active" id="tab-knjigapolja">
+    <section class="knjiga-screen">
+        <div class="knjiga-shell">
+            <div class="knjiga-hero">
+                <div class="knjiga-hero-top">
+                    <div>
+                        <div class="knjiga-eyebrow">Evidencija gazdinstva</div>
+                        <h1 class="knjiga-title">Knjiga polja</h1>
+                        <div class="knjiga-subline">Bilans, proizvodnja, troškovi i lager</div>
+                    </div>
+                    <button class="knjiga-primary-btn" type="button" data-action="knjiga-open-new-trosak">
+                        + Novi trošak
+                    </button>
+                </div>
+            </div>
+            <div class="knjiga-filters-card">
+                <div class="form-row knjiga-filters-row">
+                    <div class="form-group mb-0">
+                        <label for="kpParcelaSel">Parcela</label>
+                        <select id="kpParcelaSel"><option value="" selected="">-- Sve parcele --</option><option value="PAR-0311">1247/3 — Malina</option><option value="PAR-0312">1251 — Malina</option></select>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label for="kpSezona">Sezona</label>
+                        <select id="kpSezona">
+                            <option value="" selected="">Tekuća</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="knjiga-kpi-grid" id="knjigaKpiGrid">
+                <div class="knjiga-kpi-card">
+                    <div class="knjiga-kpi-label">Proizvodnja</div>
+                    <div class="knjiga-kpi-value kp-pos" id="knjigaKpiProizvodnja">+315.000</div>
+                </div>
+                <div class="knjiga-kpi-card">
+                    <div class="knjiga-kpi-label">Agrohemija</div>
+                    <div class="knjiga-kpi-value kp-neg" id="knjigaKpiAgrohemija">-3.920</div>
+                </div>
+                <div class="knjiga-kpi-card">
+                    <div class="knjiga-kpi-label">Troškovi</div>
+                    <div class="knjiga-kpi-value kp-neg" id="knjigaKpiTroskovi">-24.000</div>
+                </div>
+                <div class="knjiga-kpi-card">
+                    <div class="knjiga-kpi-label">Radni sati</div>
+                    <div class="knjiga-kpi-value" id="knjigaKpiRadniSati">12h 30min</div>
+                </div>
+                <div class="knjiga-kpi-card knjiga-kpi-card--result">
+                    <div class="knjiga-kpi-label">Rezultat</div>
+                    <div class="knjiga-kpi-value" id="knjigaKpiRezultat">+287.080</div>
+                </div>
+            </div>
+            <div class="knjiga-subnav">
+                <button class="knjiga-subnav-btn active" type="button" data-action="show-knjiga-section" data-section="pregled">
+                    Pregled parcela
+                </button>
+                <button class="knjiga-subnav-btn" type="button" data-action="show-knjiga-section" data-section="proizvodnja">
+                    Proizvodnja
+                </button>
+                <button class="knjiga-subnav-btn" type="button" data-action="show-knjiga-section" data-section="troskovi">
+                    Troškovi
+                </button>
+                <button class="knjiga-subnav-btn" type="button" data-action="show-knjiga-section" data-section="lager">
+                    Lager
+                </button>
+            </div>
+            <div class="knjiga-section active" id="knjiga-section-pregled">
+                <div class="knjiga-card">
+                    <div class="knjiga-card-head">
+                        <div>
+                            <div class="knjiga-card-title">Pregled parcela</div>
+                            <div class="knjiga-card-subtitle">Sažetak proizvodnje, troškova i rezultata po parceli</div>
+                        </div>
+                    </div>
+                    <div id="kpSummary">
+        <div class="kp-section-title">Sve parcele — pregled</div>
+        <table class="kp-summary-table">
+            <tbody><tr>
+                <th>Parcela</th>
+                <th style="text-align:right;">Proizv.</th>
+                <th style="text-align:right;">Agroh.</th>
+                <th style="text-align:right;">Trošk.</th>
+                <th style="text-align:right;">Rezultat</th>
+            </tr>
+            <tr>
+                <td>1247/3 Malina</td>
+                <td style="text-align:right;color:var(--success);">315.000</td>
+                <td style="text-align:right;color:var(--danger);">2.720</td>
+                <td style="text-align:right;color:var(--danger);">24.000</td>
+                <td style="text-align:right;font-weight:600;color:var(--success);">288.280</td>
+            </tr><tr>
+                <td>1251 Malina</td>
+                <td style="text-align:right;color:var(--success);">0</td>
+                <td style="text-align:right;color:var(--danger);">1.200</td>
+                <td style="text-align:right;color:var(--danger);">0</td>
+                <td style="text-align:right;font-weight:600;color:var(--danger);">-1.200</td>
+            </tr>
+            <tr class="kp-row-total">
+                <td>UKUPNO</td>
+                <td style="text-align:right;">315.000</td>
+                <td style="text-align:right;">3.920</td>
+                <td style="text-align:right;">24.000</td>
+                <td style="text-align:right;color:var(--success);">287.080</td>
+            </tr>
+        </tbody></table>
+    </div>
+                </div>
+            </div>
+                    </div>
+                </section>
+            </div>
+<div class="bottom-nav role-kooperant visible" id="koopBottomNav">
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="home">
+        <span class="bottom-nav-icon i" data-ag-icon="home" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9Z"></path></svg></span>
+        <span class="bottom-nav-label">Pregled</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="parcele">
+        <span class="bottom-nav-icon i" data-ag-icon="map" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"></path><path d="M9 4v14M15 6v14"></path></svg></span>
+        <span class="bottom-nav-label">Parcele</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="agromere">
+        <span class="bottom-nav-icon i" data-ag-icon="tractor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3l1-6h5l3 4h3v2"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="17" r="3"></circle></svg></span>
+        <span class="bottom-nav-label">Radovi</span>
+    </button>
+    <button type="button" class="bottom-nav-btn active" data-action="role-nav-tab" data-tab="knjigapolja">
+        <span class="bottom-nav-icon i" data-ag-icon="clipboard" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2"></rect><path d="M9 5a3 3 0 0 1 6 0M9 11h6M9 15h6"></path></svg></span>
+        <span class="bottom-nav-label">Knjiga</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="more">
+        <span class="bottom-nav-icon i" data-ag-icon="more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.75"></circle><circle cx="12" cy="12" r="1.75"></circle><circle cx="19" cy="12" r="1.75"></circle></svg></span>
+        <span class="bottom-nav-label">Više</span>
+    </button>
+</div>
+</div></div>
+<script src="../js/pwa-screen.js?v=1"></script>
+</body>
+</html>

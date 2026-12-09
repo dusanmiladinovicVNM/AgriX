@@ -1,0 +1,9 @@
+/* Okvir ekrana telefona za snimke prave aplikacije (app-r/, video).
+   .pwa-dev je "uredjaj" 380x800: transform ga cini blokom za position:fixed
+   elemente aplikacije (zaglavlje, donja traka), pa ostaju na ekranu.
+   .pwa je <body> aplikacije i kontejner za skrol (data-scroll). */
+html, body.pwa-host { margin: 0; padding: 0; background: #F7F4EE; }
+.pwa-dev { position: relative; width: 380px; height: 800px; overflow: hidden; transform: translateZ(0); --pvh: 8px; text-align: left; }
+.pwa-dev > .pwa { position: absolute; inset: 0; overflow: hidden; margin: 0; min-height: 0; }
+.pwa-dev .cap-canvas { display: block; }
+.pwa-dev *, .pwa-dev *::before, .pwa-dev *::after { transition: none !important; animation: none !important; }

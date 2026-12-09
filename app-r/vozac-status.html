@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=380">
+<meta name="robots" content="noindex, nofollow">
+<title>AgriX Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/pwa-app.css?v=1">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=1">
+</head>
+<body class="pwa-host">
+<div class="pwa-dev" data-app="vozac-status"><div class="pwa has-vozac-bottom-nav vfab-visible" data-version="1.0.0-C001" data-scroll="0">
+<div class="header">
+    <div class="header-left">
+        <div class="header-brand">
+            <img id="headerBrandLogo" src="../img/AgriX-Otkup-Logo-Final.png" alt="AgriX Otkup" class="header-brand-logo">
+            <span class="header-sub" id="headerInfo">Vozac: Nenad Stanković</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <span class="sync-badge sync-online" id="syncBadge">ONLINE</span>
+        <button data-action="show-qr-profile" class="header-btn" type="button" aria-label="Prikaži moj QR">
+            <span data-ag-icon="qr" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg></span>
+        </button>
+        <button data-action="logout" class="header-btn" type="button" aria-label="Odjavi se">
+            <span data-ag-icon="arrow-left" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
+        </button>
+    </div>
+</div>
+<div class="tab-bar" id="tabBar">
+    <button type="button" class="tab-btn role-vozac" data-route="tab" data-tab="transport">Transporti</button>
+    <button type="button" class="tab-btn role-vozac" data-route="tab" data-tab="zbirna">Zbirne</button>
+    <button type="button" class="tab-btn role-vozac" data-route="tab" data-tab="profil">Profil</button>
+</div>
+<div class="tab-content active" id="tab-transport">
+    <div class="vhero">
+        <div class="vhero__row">
+            <div>
+                <div class="vhero__sub">Vozač</div>
+                <div class="vhero__name" id="vozacHeroName">Nenad Stanković</div>
+                <div class="vhero__id" id="vozacHeroId">ID: VOZ-03</div>
+            </div>
+            <div class="vhero__logo">X</div>
+        </div>
+        <div class="vstatus">
+            <div class="vstatus__lbl">Moj status — vidi dispečer i hladnjača</div>
+            <div class="vstatus__seg" id="vozacStatusSeg">
+                <button class="vseg" data-action="vozac-set-status" data-status="slobodan" type="button">
+                    <div class="vseg__dot"></div>
+                    <div class="vseg__n">Slobodan</div>
+                </button>
+                <button class="vseg" data-action="vozac-set-status" data-status="utovar" type="button">
+                    <div class="vseg__dot"></div>
+                    <div class="vseg__n">Na utovaru</div>
+                </button>
+                <button class="vseg is-active" data-action="vozac-set-status" data-status="put" type="button">
+                    <div class="vseg__dot"></div>
+                    <div class="vseg__n">U putu</div>
+                </button>
+                <button class="vseg" data-action="vozac-set-status" data-status="istovar" type="button">
+                    <div class="vseg__dot"></div>
+                    <div class="vseg__n">Istovar</div>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="vbody pb-body">
+        <div class="sec-lbl">
+            <span class="sec-lbl__t">Moji planovi</span>
+            <span class="sec-lbl__c" id="vozacPlaniCount">0</span>
+        </div>
+        <div id="vozacPlaniList"><p style="text-align:center;color:var(--text-muted);padding:16px 0 4px;">Nema planiranih ruta za danas</p></div>
+        <div class="sec-lbl mt-6">
+            <span class="sec-lbl__t">Izvršeni transporti</span>
+            <span class="sec-lbl__c" id="transportCount">1</span>
+        </div>
+        <div id="transportList"><div class="tr tr--load">
+            <div class="tr__top">
+                <div>
+                    <div class="tr__dest">3/140726-3</div>
+                    <div class="tr__dest">Hladnjača Sever</div>
+                    <div class="tr__from">Malina Vilamet</div>
+                </div>
+                <div class="tr__time">14.07.2026.</div>
+            </div>
+            <div class="tr__main">
+                <div class="tr__kg">1.916<span class="u"> kg</span></div>
+                <div class="tr__det">Malina Vilamet · Amb: <strong>639</strong></div>
+            </div>
+            <div class="tr__bot">
+                <span class="tr__bdg tr__bdg--pending">Lokalno · čeka slanje</span>
+                <span class="tr__sync">⏳</span>
+            </div>
+        </div></div>
+    </div>
+</div>
+<button class="vfab role-vozac" id="vozacFab" data-action="vozac-fab-nova-zbirna" type="button" aria-label="Nova zbirna">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg>
+</button>
+<div class="bottom-nav role-vozac visible" id="vozacBottomNav">
+    <button class="bottom-nav-btn active" data-action="role-nav-tab" data-tab="transport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10v10H3zM13 10h5l3 3v3h-8"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+        <span class="bottom-nav-label">Transporti</span>
+    </button>
+    <button class="bottom-nav-btn" data-action="role-nav-tab" data-tab="zbirna" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6V3Z"></path><path d="M9 8h3M9 12h6M9 16h6"></path></svg>
+        <span class="bottom-nav-label">Zbirne</span>
+    </button>
+    <button class="bottom-nav-btn" data-action="role-nav-tab" data-tab="profil" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path></svg>
+        <span class="bottom-nav-label">Profil</span>
+    </button>
+</div>
+</div></div>
+<script src="../js/pwa-screen.js?v=1"></script>
+</body>
+</html>
