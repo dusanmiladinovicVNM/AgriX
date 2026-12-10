@@ -4,18 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>AgriX — softver za otkup i hladnjače | Desktop i Mobile</title>
-<meta name="description" content="AgriX je softver za otkup i hladnjače: otkupna mesta, kooperanti, prevoz, ambalaža, dokumenta, fakture i banka u jednom toku. AgriX Desktop za centralu, AgriX Mobile za teren.">
+<title>AgriX — softver za otkup voća i hladnjače | Desktop, Mobile, Gazdinstvo</title>
+<meta name="description" content="AgriX je softver za otkup voća i hladnjače: otkupna mesta, kooperanti, prevoz, ambalaža, agrohemija, dokumenta, fakture i sledljivost u jednom toku. Desktop za centralu, Mobile za teren, Gazdinstvo za kooperante.">
 <meta property="og:title" content="AgriX — kompletan operativni sistem za otkup i hladnjače">
-<meta property="og:description" content="Od otkupnog lista do fakture i izvoda u jednom toku. AgriX Desktop za centralu, AgriX Mobile za otkupna mesta, prevoz i upravu.">
+<meta property="og:description" content="Od otkupnog lista do fakture i izvoda u jednom toku. AgriX Desktop za centralu, AgriX Mobile za otkupna mesta, prevoz i upravu, AgriX Gazdinstvo za kooperante.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://agrix.rs/img/AgriX-Logo-Final_Novi.png">
 <meta name="theme-color" content="#1E2D14">
 <link rel="icon" type="image/png" href="img/AgriX-Logo-Final_Novi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKky2F7i6C.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/agrix.css?v=8">
+<link rel="stylesheet" href="css/agrix.css?v=9">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
@@ -24,6 +29,58 @@
   gtag('js', new Date());
   gtag('config', 'G-XH29X0DRCG');
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://agrix.rs/#org",
+      "name": "AgriX",
+      "url": "https://agrix.rs/",
+      "logo": "https://agrix.rs/img/AgriX-Logo-Final_Novi.png",
+      "email": "office@agrix.rs",
+      "telephone": "+381692892162"
+    },
+    {
+      "@type": "WebSite",
+      "name": "AgriX",
+      "url": "https://agrix.rs/",
+      "inLanguage": "sr-Latn",
+      "publisher": { "@id": "https://agrix.rs/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AgriX Desktop",
+      "url": "https://agrix.rs/desktop",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows",
+      "description": "Softver za centralu otkupa voća i hladnjače: dokumenta, kooperanti, ambalaža, agrohemija, fakture, izveštaji i sledljivost.",
+      "offers": { "@type": "Offer", "price": "499", "priceCurrency": "EUR", "description": "Godišnja licenca za jedno pravno lice, do 5 otkupnih stanica, bez PDV-a." },
+      "publisher": { "@id": "https://agrix.rs/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AgriX Mobile",
+      "url": "https://agrix.rs/mobile",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, Android, iOS",
+      "description": "Otkup na otkupnom mestu, prevoz i uprava na telefonu, uz sve iz AgriX Desktop-a. Rad bez signala i sinhronizacija sa centralom.",
+      "offers": { "@type": "Offer", "price": "999", "priceCurrency": "EUR", "description": "Godišnja licenca za jedno pravno lice, do 5 otkupnih stanica, bez PDV-a. Uključuje Desktop." },
+      "publisher": { "@id": "https://agrix.rs/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AgriX Gazdinstvo",
+      "url": "https://agrix.rs/gazdinstvo",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "description": "Aplikacija za kooperante: kartica prema otkupljivaču, parcele, radovi i tretmani, knjiga polja.",
+      "publisher": { "@id": "https://agrix.rs/#org" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -31,10 +88,10 @@
   <div class="nav__inner">
     <a class="nav__brand" href="index-r.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
     <ul class="nav__links" id="navLinks">
+      <li><a href="otkup-r.html">Otkup</a></li>
       <li><a href="desktop-r.html">Desktop</a></li>
       <li><a href="mobile-r.html">Mobile</a></li>
-      <li><a href="index-r.html#tok">Kako radi</a></li>
-      <li><a href="index-r.html#uvodjenje">Uvođenje</a></li>
+      <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
       <li><a href="index-r.html#paketi">Cene</a></li>
       <li><a href="o-nama-r.html">O nama</a></li>
       <li><a href="index-r.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
@@ -51,9 +108,9 @@
 <section class="hero">
   <div class="container">
     <div class="hero__lede">
-      <span class="eyebrow">Softver za otkup i hladnjače</span>
+      <span class="eyebrow">Softver za otkup voća i hladnjače</span>
       <h1 class="display h1">Kompletan operativni sistem za <em>otkup</em> i hladnjače</h1>
-      <p class="lead">Otkupna mesta, kooperanti, prevoz, ambalaža, dokumenta, fakture i banka u jednom toku. <strong>AgriX Desktop</strong> vodi centralu, <strong>AgriX Mobile</strong> prenosi posao na teren — podatak se unese jednom, tamo gde nastaje.</p>
+      <p class="lead">Otkupna mesta, kooperanti, prevoz, ambalaža, dokumenta, fakture i banka u jednom toku. <strong>AgriX Desktop</strong> vodi centralu, <strong>AgriX Mobile</strong> prenosi posao na teren, a <strong>AgriX Gazdinstvo</strong> povezuje kooperante — podatak se unese jednom, tamo gde nastaje.</p>
       <div class="hero__actions">
         <a href="#kontakt" class="btn btn--primary" data-cilj="Demonstracija">Zakažite demonstraciju <span class="i" data-ag-icon="arrow"></span></a>
         <a href="#kontakt" class="btn btn--secondary" data-cilj="Ponuda">Zatražite ponudu</a>
@@ -239,11 +296,11 @@
 <section class="section section--white" id="paketi">
   <div class="container">
     <div class="section__head section__head--center reveal">
-      <span class="eyebrow">Dva paketa</span>
-      <h2 class="display h2">Desktop je kompletan. Mobile mu dodaje <em>teren</em>.</h2>
-      <p class="lead">Nisu dva programa. Mobile paket sadrži sve iz Desktop-a i dodaje rad na otkupnim mestima i u prevozu — isti šifarnici, isti dokumenti, isti brojevi.</p>
+      <span class="eyebrow">Tri proizvoda</span>
+      <h2 class="display h2">Centrala, teren i <em>kooperanti</em>.</h2>
+      <p class="lead">Desktop je kompletan program za centralu. Mobile paket sadrži sve iz Desktop-a i dodaje rad na otkupnim mestima i u prevozu — isti šifarnici, isti dokumenti, isti brojevi. Gazdinstvo je aplikacija za vaše kooperante, povezana sa otkupom.</p>
     </div>
-    <div class="paths">
+    <div class="paths paths--3">
       <article class="path reveal">
         <div class="path__head"><span class="path__ic"><span class="i" data-ag-icon="monitor"></span></span><span class="tag tag--desktop">Za centralu</span></div>
         <div class="path__for">Firme koje otkup vode iz kancelarije</div>
@@ -254,7 +311,7 @@
           <li><span class="i" data-ag-icon="check"></span><span>Otkupni list, otpremnica, zbirna i prijemnica, sa štampom i PDF-om</span></li>
           <li><span class="i" data-ag-icon="check"></span><span>Kooperanti, otkupna mesta i kupci sa karticom i saldom</span></li>
           <li><span class="i" data-ag-icon="check"></span><span>Ambalaža po kooperantu, otkupnom mestu i kupcu</span></li>
-          <li><span class="i" data-ag-icon="check"></span><span>Agrohemija: izdavanje kooperantima i zaduženje na kartici</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Agrohemija: korpa, preporučena doza po površini i zaduženje na kartici</span></li>
           <li><span class="i" data-ag-icon="check"></span><span>Fakturisanje, storno sa tragom, izveštaji i sledljivost</span></li>
         </ul>
         <div class="path__foot"><div class="path__foot-inner"><span class="path__req">Računar sa Windows-om i Microsoft Excel-om</span><a class="link-arrow" href="desktop-r.html">Sve o Desktop-u <span class="i" data-ag-icon="arrow"></span></a></div></div>
@@ -275,7 +332,23 @@
         </ul>
         <div class="path__foot"><div class="path__foot-inner"><span class="path__req">Android i iPhone, kroz pretraživač telefona</span><a class="link-arrow" href="mobile-r.html">Sve o Mobile-u <span class="i" data-ag-icon="arrow"></span></a></div></div>
       </article>
+      <article class="path path--gazd reveal">
+        <div class="path__head"><span class="path__ic"><span class="i" data-ag-icon="sprout"></span></span><span class="tag tag--posebno">Za kooperante</span></div>
+        <div class="path__for">Kooperanti koji predaju robu vašem otkupu</div>
+        <h3 class="path__name">AgriX <em>Gazdinstvo</em></h3>
+        <div class="path__price"><span class="path__amount path__amount--txt">Uz ponudu</span><span class="path__per">ugovara se posebno ·<br>uslovi za vaše kooperante</span></div>
+        <p class="path__desc">Aplikacija za kooperante, povezana sa vašim otkupom. Kooperant vidi svoje stanje prema firmi i vodi parcele i radove, bez poziva centrali sa pitanjem „koliko mi je ostalo".</p>
+        <ul class="path__list">
+          <li><span class="i" data-ag-icon="check"></span><span>Kartica prema firmi: predata roba, izdata agrohemija, isplate i saldo</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Parcele na mapi, radovi i tretmani sa praćenjem karence</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Knjiga polja: troškovi, lager preparata i bilans sezone</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Planirani radovi i aktuelna cena otkupa po robi</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Lični QR kod za brži otkup na otkupnom mestu</span></li>
+        </ul>
+        <div class="path__foot"><div class="path__foot-inner"><span class="path__req">Telefon kooperanta</span><a class="link-arrow" href="gazdinstvo.html">Sve o Gazdinstvu <span class="i" data-ag-icon="arrow"></span></a></div></div>
+      </article>
     </div>
+    <p class="paths__more reveal"><a class="link-arrow" href="otkup-r.html">AgriX Otkup na jednoj strani: Desktop i Mobile uporedo <span class="i" data-ag-icon="arrow"></span></a></p>
     <div class="note reveal"><span class="i" data-ag-icon="info"></span><p><strong>Kako se licencira:</strong> godišnja licenca za jedno pravno lice, do pet otkupnih stanica u ceni paketa; cene u evrima, bez PDV-a. Dodatni moduli (Hladnjača i proizvodnja, SEF, Banka, Dispatch) i broj otkupnih stanica utiču na konačnu ponudu, koju dobijate posle razgovora o vašem procesu.</p></div>
   </div>
 </section>
@@ -369,7 +442,7 @@
             <li><span class="i" data-ag-icon="check"></span>Parcele na mapi i radovi po parceli</li>
             <li><span class="i" data-ag-icon="check"></span>Lični QR kod za brži otkup</li>
           </ul>
-          <p class="small"><a class="link-arrow" href="mobile-r.html#gazdinstvo">O aplikaciji AgriX Gazdinstvo <span class="i" data-ag-icon="arrow"></span></a></p>
+          <p class="small"><a class="link-arrow" href="gazdinstvo.html">O aplikaciji AgriX Gazdinstvo <span class="i" data-ag-icon="arrow"></span></a></p>
         </div>
       </div>
 
@@ -498,11 +571,11 @@
       </details>
       <details>
         <summary>Da li postoji aplikacija za kooperante?</summary>
-        <p>Da — AgriX Gazdinstvo. To je poseban proizvod: kooperant ima svoj nalog, vidi svoju karticu prema vašoj firmi i vodi parcele i radove. Više na stranici <a href="mobile-r.html#gazdinstvo">Mobile</a>.</p>
+        <p>Da — AgriX Gazdinstvo. To je poseban proizvod: kooperant ima svoj nalog, vidi svoju karticu prema vašoj firmi i vodi parcele i radove. Više na stranici <a href="gazdinstvo.html">AgriX Gazdinstvo</a>.</p>
       </details>
       <details>
         <summary>A GlobalGAP?</summary>
-        <p>AgriX čuva podatke koji su osnova za pripremu: parcele, radove, primenu sredstava i sledljivost otkupa. Posebna priprema za GlobalGAP je <strong>na upit, uz potvrdu obima — nije deo standardne ponude</strong> i ne garantuje sertifikaciju.</p>
+        <p>AgriX čuva podatke koji su osnova za pripremu: parcele, radove, primenu sredstava i sledljivost otkupa. Posebna priprema za GlobalGAP je <strong>na upit, uz potvrdu obima — nije deo standardne ponude</strong> i ne garantuje sertifikaciju. Više na stranici <a href="ggap.html">GlobalGAP priprema</a>.</p>
       </details>
     </div>
   </div>
@@ -594,15 +667,15 @@
     <div class="footer__grid">
       <div>
         <div class="footer__brand">Agri<span>X</span></div>
-        <p class="footer__tag">Softver za otkup i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
+        <p class="footer__tag">Softver za otkup voća i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
       </div>
       <div>
         <h4>Proizvod</h4>
-        <ul><li><a href="desktop-r.html">AgriX Desktop</a></li><li><a href="mobile-r.html">AgriX Mobile</a></li><li><a href="mobile-r.html#gazdinstvo">AgriX Gazdinstvo</a></li><li><a href="index-r.html#moduli">Dodatni moduli</a></li><li><a href="bezbednost-r.html">Bezbednost</a></li></ul>
+        <ul><li><a href="otkup-r.html">AgriX Otkup</a></li><li><a href="desktop-r.html">AgriX Desktop</a></li><li><a href="mobile-r.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html">AgriX Gazdinstvo</a></li><li><a href="index-r.html#moduli">Dodatni moduli</a></li><li><a href="index-r.html#tok">Kako radi</a></li><li><a href="ggap.html">GlobalGAP priprema</a></li><li><a href="bezbednost-r.html">Bezbednost</a></li></ul>
       </div>
       <div>
         <h4>Firma</h4>
-        <ul><li><a href="o-nama-r.html">O nama</a></li><li><a href="index-r.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+        <ul><li><a href="o-nama-r.html">O nama</a></li><li><a href="index-r.html#uvodjenje">Uvođenje</a></li><li><a href="index-r.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
       </div>
       <div>
         <h4>Pravno</h4>
