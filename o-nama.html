@@ -1,197 +1,126 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr-Latn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgriX — O nama | Od OtkupApp-a do AgriX platforme</title>
-  <meta name="description" content="Saznajte kako je AgriX nastao iz OtkupApp-a, kroz pet godina razvoja sa stvarnim klijentima iz otkupa voća, i prerastao u online platformu za otkup, gazdinstvo i GlobalGAP.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O nama — AgriX</title>
+<meta name="description" content="AgriX je nastao iz OtkupApp-a, alata za otkup voća unapređivanog sedam sezona u praksi. Danas: AgriX Desktop, AgriX Mobile i AgriX Gazdinstvo.">
+<meta property="og:title" content="O nama — AgriX">
+<meta property="og:description" content="AgriX je nastao iz OtkupApp-a, alata za otkup voća unapređivanog sedam sezona u praksi. Danas: AgriX Desktop, AgriX Mobile i AgriX Gazdinstvo.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://agrix.rs/o-nama">
+<meta property="og:url" content="https://agrix.rs/o-nama">
+<meta property="og:image" content="https://agrix.rs/img/AgriX-Logo-Final_Novi.png">
+<meta name="theme-color" content="#1E2D14">
+<link rel="icon" type="image/png" href="img/AgriX-Logo-Final_Novi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKky2F7i6C.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agrix.css?v=10">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-XH29X0DRCG');
 </script>
+</head>
 <body>
 
-  <!-- NAV -->
-<nav class="nav" id="nav"><div class="nav__inner">
-  <a class="nav__brand nav__brand--logo" href="index.html" aria-label="AgriX početna">
-    <img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" class="nav__logo">
-  </a>
-  <ul class="nav__links" id="navLinks">
-    <li><a href="otkup.html">Otkup</a></li>
-    <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
-    <li><a href="ggap.html">GGAP</a></li>
-    <li><a class="active" href="o-nama.html">O nama</a></li>
-    <li><a href="index.html#kontakt" class="nav__cta">Kontakt</a></li>
+<nav class="nav" id="nav" aria-label="Glavna navigacija">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
+    <ul class="nav__links" id="navLinks">
+      <li class="nav__has-sub"><a href="otkup.html">Otkup<svg class="nav__caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+        <ul class="nav__sub">
+          <li><a href="desktop.html">Desktop</a></li>
+          <li><a href="mobile.html">Mobile</a></li>
+        </ul>
+      </li>
+      <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
+      <li><a href="otkup.html#paketi">Cene</a></li>
+      <li><a href="o-nama.html" aria-current="page">O nama</a></li>
+      <li><a href="index.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+<article class="prose">
+  <span class="eyebrow">O nama</span>
+  <h1>Od OtkupApp-a do <em>AgriX</em>-a</h1>
+  <p class="lead">AgriX nije nastao kao ideja sa strane. Nastao je iz rada na terenu: sedam sezona razvoja sistema za otkup voća u praksi, kroz svakodnevne probleme koje sezona donosi.</p>
+  <p>Pre AgriX-a postojao je OtkupApp — alat razvijan za firme iz otkupa voća i korišćen u njihovom svakodnevnom radu. Iz sezone u sezonu unapređivan je kroz stvarne operativne probleme: prijem robe, obračun, dokumenta, prevoz, ambalažu, kooperante i rad onda kada je pritisak najveći.</p>
+  <p>Taj sistem nije pravljen da izgleda moderno, nego da radi posao. Zato je svaka njegova funkcija nastala iz onoga što u otkupu zaista pravi gužvu, greške i gubitak vremena.</p>
+
+  <h2>Šta je AgriX danas</h2>
+  <p>Danas je AgriX zajednički proizvod za firme koje otkupljuju voće i snabdevaju hladnjače, kupce i preradu:</p>
+  <ul>
+    <li><strong>AgriX Desktop</strong> — centrala: dokumenta otkupa, kooperanti, ambalaža, fakture, izveštaji i sledljivost.</li>
+    <li><strong>AgriX Mobile</strong> — otkupna mesta, vozači i uprava na telefonu, nad istim podacima kao centrala.</li>
+    <li><strong>AgriX Gazdinstvo</strong> — aplikacija za kooperante: kartica prema firmi, parcele, radovi i knjiga polja.</li>
   </ul>
-  <button class="nav__mobile" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
-  </button>
-</div></nav>
 
-  <!-- HERO -->
-  <section class="hero hero--center hero--small">
-    <div class="hero__bg"></div>
-    <div class="hero__grid"></div>
-    <div class="hero__inner">
-      <div class="hero__badge"><span class="hero__badge-dot"></span>O nama</div>
-      <h1 class="hero__title" style="font-size:clamp(2.4rem,4.5vw,3.8rem)">Od OtkupApp-a do AgriX platforme.</h1>
-      <p class="hero__desc" style="max-width:760px">
-        AgriX nije nastao kao ideja sa strane. Nastao je iz stvarnog rada na terenu, kroz godine razvoja sistema za otkup voća i svakodnevne operativne izazove u sezoni.
-      </p>
-    </div>
-  </section>
+  <h2>Kako radimo</h2>
+  <ul>
+    <li>Jedan proizvod za sve klijente, bez posebne verzije za svaku firmu. Nove mogućnosti dobijaju svi.</li>
+    <li>Pred sezonu i tokom nje ne uvodimo nove funkcije u tok koji radi — samo ispravke i izmene koje smanjuju rizik.</li>
+    <li>Ono što ne znamo da radi, ne obećavamo. Na demonstraciji pokazujemo i gde AgriX ne pomaže.</li>
+  </ul>
 
-  <!-- STORY -->
-  <section class="section section--surface">
-    <div class="container--narrow">
-      <div class="story-block">
-        <p class="story-lead">
-          Pre nego što je postojao AgriX, postojao je <strong>OtkupApp</strong> — alat razvijan za dva konkretna klijenta iz otkupa voća.
-        </p>
+  <blockquote>AgriX nije nastao u prezentaciji. Nastao je u <em>sezoni</em>.</blockquote>
+</article>
 
-        <p>
-          Tokom pet godina, taj sistem je unapređivan iz sezone u sezonu, kroz stvarne operativne probleme: prijem robe, obračun, dokumentaciju, logistiku, kooperante i svakodnevni rad kada je pritisak najveći.
-        </p>
-
-        <p>
-          Taj prvi sistem nije nastao da izgleda moderno. Nastao je da <strong>radi posao</strong>.
-        </p>
-
-        <p>
-          Zato je svaka njegova funkcija građena iz prakse — iz onoga što zaista pravi gužvu, greške i gubitak vremena u otkupu.
-        </p>
-
-        <p>
-          Vremenom je postalo jasno da problem nije samo u otkupu. Isti izazovi postoje i u vođenju proizvodnje, evidenciji tretmana, praćenju inputa, knjizi polja, sledljivosti i pripremi za GlobalGAP.
-        </p>
-
-        <p>
-          Tako je iz OtkupApp-a nastao <strong>AgriX</strong>.
-        </p>
-
-        <p>
-          Danas je AgriX mnogo više od prvog alata iz kog je krenuo. To je online platforma koja povezuje:
-        </p>
-
-        <div class="story-points">
-          <div class="story-point">Otkup</div>
-          <div class="story-point">Vođenje gazdinstva</div>
-          <div class="story-point">GlobalGAP pripremu</div>
-          <div class="story-point">Kooperante</div>
-          <div class="story-point">Dokumentaciju</div>
-          <div class="story-point">Sledljivost</div>
-          <div class="story-point">Operativnu kontrolu rada</div>
-        </div>
-
-        <p>
-          Prelazak sa internog rešenja na <strong>online platformu</strong> bio je veliki korak. Ne samo tehnički, nego i razvojno: AgriX je prerastao iz alata pravljenog za konkretne korisnike u sistem koji može da koristi šire tržište.
-        </p>
-
-        <p class="story-quote">
-          Softver mora da bude napravljen iz stvarnog rada, a ne iz pretpostavki.
-        </p>
-
-        <p>
-          Zato AgriX i danas razvijamo sa istim principom sa kojim je sve počelo: da pravimo alat koji ljudima u poljoprivredi donosi više reda, manje grešaka i više kontrole tamo gde je posao stvarno složen.
-        </p>
-
-        <p class="story-end">
-          AgriX nije nastao u prezentaciji.<br>
-          Nastao je u sezoni.
-        </p>
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2 class="display h3">Pokažite nam kako danas <em>otkupljujete</em>.</h2>
+        <p>Prolazimo kroz vaš tok i pokazujemo gde AgriX pomaže, a gde ne.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="index.html#kontakt" class="btn btn--gold">Zakažite demonstraciju</a>
+        <a href="index.html" class="btn btn--ghost">Početna</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <!-- CTA -->
-  <section class="section">
-    <div class="container--narrow" style="text-align:center">
-      <div class="section__label" style="justify-content:center">AgriX</div>
-      <h2 class="section__title">Pogledajte kako AgriX funkcioniše u praksi.</h2>
-      <p class="section__desc" style="margin:0 auto">
-        Od alata razvijanog iz stvarnog rada do online platforme za otkup, proizvodnju i GlobalGAP pripremu.
-      </p>
-      <div class="hero__actions" style="justify-content:center; margin-top:2rem">
-        <a href="index.html" class="btn btn--primary">Nazad na početnu <span class="btn__arrow">→</span></a>
-        <a href="index.html#kontakt" class="btn btn--secondary">Zakažite prezentaciju</a>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Agri<span>X</span></div>
+        <p class="footer__tag">Softver za otkup voća i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
+      </div>
+      <div>
+        <h4>Proizvod</h4>
+        <ul><li><a href="otkup.html">AgriX Otkup</a></li><li><a href="desktop.html">AgriX Desktop</a></li><li><a href="mobile.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html">AgriX Gazdinstvo</a></li><li><a href="otkup.html#moduli">Dodatni moduli</a></li><li><a href="otkup.html#tok">Kako radi</a></li><li><a href="ggap.html">GlobalGAP priprema</a></li><li><a href="bezbednost.html">Bezbednost</a></li></ul>
+      </div>
+      <div>
+        <h4>Firma</h4>
+        <ul><li><a href="o-nama.html" aria-current="page">O nama</a></li><li><a href="otkup.html#uvodjenje">Uvođenje</a></li><li><a href="index.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+      </div>
+      <div>
+        <h4>Pravno</h4>
+        <ul><li><a href="privatnost.html">Politika privatnosti</a></li><li><a href="cookies.html">Politika kolačića</a></li><li><a href="uslovi.html">Uslovi korišćenja</a></li></ul>
       </div>
     </div>
-  </section>
-
- <footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand-col">
-      <span class="footer__brand">Agri<span class="green">X</span></span>
-      <div class="footer__products">
-        <span>AgriX Otkup</span>
-        <span>AgriX Gazdinstvo</span>
-        <span>AgriX GGAP</span>
-      </div>
-    </div>
-
-    <div class="footer__meta">
-      © 2026 · Digitalna infrastruktura za savremenu poljoprivredu
-    </div>
-
-    <div class="footer__legal">
-      <a href="privatnost.html">Politika privatnosti</a>
-      <a href="cookies.html">Politika kolačića</a>
-      <a href="uslovi.html">Uslovi korišćenja</a>
-    </div>
+    <div class="footer__bottom"><span>© <span id="year">2026</span> AgriX</span><span>agrix.rs</span></div>
   </div>
 </footer>
 
-
-<script>
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.story-block, .story-point, .cta-final, .section').forEach(el => observer.observe(el));
-
-const nav = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-window.addEventListener('scroll', () => {
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (nav && !nav.contains(e.target)) {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-}
-</script>
-
+<script src="js/agrix-icons.js"></script>
+<script src="js/site.js?v=4"></script>
 </body>
 </html>

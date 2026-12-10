@@ -1,793 +1,707 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr-Latn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AgriX Otkup — Softver za otkup voća, logistiku, sledljivost i dokumentaciju</title>
-<meta name="description" content="AgriX Otkup je softver za otkup voća koji povezuje teren, dispečera, kooperante, kupce, agrohemiju, sledljivost i dokumentaciju u jednom sistemu. Otkup, otprema, SEF i management pregledi bez duplih evidencija.">
+<meta name="description" content="AgriX Otkup je softver za otkup voća koji povezuje otkupna mesta, prevoz, kooperante, kupce, ambalažu, sledljivost i dokumentaciju u jednom sistemu. Desktop za centralu, Mobile za teren.">
+<meta property="og:title" content="AgriX Otkup — od otkupa voća na terenu do logistike i dokumentacije">
+<meta property="og:description" content="Otkupna mesta, prevoz, kooperanti, kupci, dokumentacija i sledljivost u jednom toku. Dva paketa: Desktop i Mobile.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://agrix.rs/otkup">
+<meta property="og:url" content="https://agrix.rs/otkup">
+<meta property="og:image" content="https://agrix.rs/img/AgriX-Logo-Final_Novi.png">
+<meta name="theme-color" content="#1E2D14">
+<link rel="icon" type="image/png" href="img/AgriX-Logo-Final_Novi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="otkup.css">
-
-<style>
-.offline-strip {
-  position: relative;
-  z-index: 2;
-  padding: 1.25rem 0 0;
-}
-.offline-strip__inner {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 1.1rem 1.35rem;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 1rem;
-  align-items: start;
-}
-.offline-strip__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-pale);
-  color: var(--forest);
-  font-size: 1rem;
-  font-weight: 700;
-}
-.offline-strip__eyebrow {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.35rem;
-}
-.offline-strip h2 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--forest);
-  margin-bottom: 0.3rem;
-}
-.offline-strip p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin: 0;
-}
-@media (max-width: 768px) {
-  .offline-strip { padding-top: 0.5rem; }
-  .offline-strip__inner {
-    grid-template-columns: 1fr;
-    text-align: left;
-    padding: 1rem;
-  }
-}
-
-.plan { opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s; }
-.plan.visible { opacity: 1; transform: translateY(0); }
-#paketi .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(260px, 1fr)) !important;
-  gap: 1.5rem !important;
-  margin-top: 3rem !important;
-  align-items: stretch;
-}
-#paketi .plan {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  padding: 2.35rem 2rem 2rem;
-  border-radius: 18px;
-  border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at top right, rgba(200,168,75,0.08), transparent 34%),
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(242,237,228,0.88));
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-#paketi .plan:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-xl);
-}
-#paketi .plan::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 84px;
-  background: linear-gradient(180deg, transparent, rgba(30,45,20,0.03));
-  pointer-events: none;
-}
-#paketi .plan--basic {
-  background:
-    radial-gradient(circle at top right, rgba(200,168,75,0.12), transparent 36%),
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,226,184,0.28));
-}
-#paketi .plan--featured {
-  transform: translateY(-8px);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 0 1px rgba(94,161,53,0.18), var(--shadow-xl);
-  background:
-    radial-gradient(circle at top right, rgba(94,161,53,0.16), transparent 34%),
-    linear-gradient(180deg, rgba(255,255,255,1), rgba(196,228,168,0.28));
-}
-#paketi .plan--featured:hover { transform: translateY(-12px); }
-#paketi .plan--premium {
-  background:
-    radial-gradient(circle at top right, rgba(30,45,20,0.08), transparent 36%),
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(235,229,216,0.9));
-}
-#paketi .plan__badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 0.45rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-sm);
-}
-#paketi .plan--basic .plan__badge { background: var(--gold); color: var(--forest); }
-#paketi .plan--featured .plan__badge { background: var(--accent); color: var(--white); }
-#paketi .plan--premium .plan__badge { background: var(--forest); color: var(--cream); }
-#paketi .plan__color { display: none; }
-#paketi .plan h3 {
-  margin-top: 1.4rem;
-  margin-bottom: 0.4rem;
-  font-size: 1.75rem;
-  line-height: 1.05;
-}
-#paketi .plan__for {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  min-height: 3rem;
-  margin-bottom: 0.75rem;
-}
-#paketi .plan__limit {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 0.42rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.75);
-  font-size: 0.78rem;
-  line-height: 1.35;
-  margin-bottom: 1.35rem;
-}
-#paketi .plan__price {
-  font-size: 2.2rem;
-  line-height: 1;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.35rem;
-  border-bottom: 1px solid var(--border);
-}
-#paketi .plan--featured .plan__price { color: var(--accent); }
-#paketi .plan__features {
-  gap: 0.8rem;
-  margin-bottom: 1.75rem;
-  flex: 1 1 auto;
-}
-#paketi .plan__features li {
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-#paketi .plan__features li::before {
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.08rem;
-  background: rgba(94,161,53,0.12);
-  color: var(--accent);
-  font-size: 0.78rem;
-  content: '✓';
-}
-#paketi .plan__cta {
-  position: relative;
-  z-index: 1;
-  padding: 0.95rem 1rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
-}
-#paketi .plan--featured .plan__cta {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--white);
-}
-#paketi .plan--featured .plan__cta:hover {
-  background: var(--forest);
-  border-color: var(--forest);
-}
-#paketi .plan--premium .plan__cta {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--cream);
-}
-#paketi .plan--premium .plan__cta:hover {
-  background: var(--forest-80);
-  border-color: var(--forest-80);
-}
-#paketi .pricing-note {
-  text-align:center;
-  margin-top:2.5rem;
-  max-width:720px;
-  margin-left:auto;
-  margin-right:auto;
-  padding:1.5rem 2rem;
-  background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(242,237,228,0.92));
-  border:1px solid var(--border-strong);
-  border-radius:16px;
-  box-shadow: var(--shadow-sm);
-}
-@media (max-width: 1024px) {
-  #paketi .pricing-grid { grid-template-columns: 1fr !important; max-width: 480px !important; margin-left: auto !important; margin-right: auto !important; }
-  #paketi .plan--featured { transform: translateY(0); }
-  #paketi .plan--featured:hover { transform: translateY(-5px); }
-}
-@media (max-width: 768px) {
-  #paketi .section__label { justify-content: flex-start !important; }
-  #paketi .section__title, #paketi p { text-align: left !important; }
-  #paketi .pricing-grid { max-width: none !important; grid-template-columns: 1fr !important; }
-  #paketi .plan { padding: 2.15rem 1.5rem 1.6rem; }
-  #paketi .plan h3 { font-size: 1.55rem; }
-  #paketi .plan__price { font-size: 1.95rem; }
-  #paketi .pricing-note { padding: 1.25rem 1.25rem; text-align:left; }
-}
-
-</style>
-
-</head>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKky2F7i6C.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agrix.css?v=10">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-XH29X0DRCG');
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AgriX Otkup",
+      "url": "https://agrix.rs/otkup",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, Android, iOS",
+      "description": "Softver za otkup voća: otkupna mesta, prevoz, kooperanti, kupci, ambalaža, dokumentacija, fakture i sledljivost u jednom toku. Dva paketa: AgriX Desktop za centralu i AgriX Mobile za teren.",
+      "offers": [
+        { "@type": "Offer", "name": "AgriX Desktop", "price": "499", "priceCurrency": "EUR", "description": "Godišnja licenca za jedno pravno lice, do 5 otkupnih stanica, bez PDV-a.", "url": "https://agrix.rs/desktop" },
+        { "@type": "Offer", "name": "AgriX Mobile", "price": "999", "priceCurrency": "EUR", "description": "Godišnja licenca za jedno pravno lice, do 5 otkupnih stanica, bez PDV-a. Uključuje Desktop.", "url": "https://agrix.rs/mobile" }
+      ],
+      "publisher": { "@type": "Organization", "name": "AgriX", "url": "https://agrix.rs/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AgriX", "item": "https://agrix.rs/" },
+        { "@type": "ListItem", "position": 2, "name": "AgriX Otkup", "item": "https://agrix.rs/otkup" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
 <body>
-<!-- NAV -->
-<nav class="nav" id="nav">
+
+<nav class="nav" id="nav" aria-label="Glavna navigacija">
   <div class="nav__inner">
-    <a class="nav__brand nav__brand--logo" href="index.html" aria-label="AgriX početna">
-      <img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" class="nav__logo">
-    </a>
-
+    <a class="nav__brand" href="index.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
     <ul class="nav__links" id="navLinks">
-      <li><a class="active" href="otkup.html">Otkup</a></li>
+      <li class="nav__has-sub"><a href="otkup.html" aria-current="page">Otkup<svg class="nav__caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+        <ul class="nav__sub">
+          <li><a href="desktop.html">Desktop</a></li>
+          <li><a href="mobile.html">Mobile</a></li>
+        </ul>
+      </li>
       <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
-      <li><a href="ggap.html">GGAP</a></li>
+      <li><a href="#paketi">Cene</a></li>
       <li><a href="o-nama.html">O nama</a></li>
-      <li><a href="index.html#kontakt" class="nav__cta">Kontakt</a></li>
+      <li><a href="index.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
     </ul>
-
-    <button class="nav__mobile" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
+    <button class="nav__toggle" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero hero--center">
-  <div class="hero__bg"></div><div class="hero__grid"></div>
-  <div class="hero__inner">
-    <div class="hero__badge"><span class="hero__badge-dot"></span>AgriX Otkup</div>
-    <h1 class="hero__title" style="font-size:clamp(2.4rem,4.5vw,3.8rem)">Od otkupa voća na terenu do logistike i dokumentacije.<br>U jednom sistemu.</h1>
-    <p class="hero__desc">AgriX Otkup je operativni sistem za otkup voća koji povezuje otkupca, dispečera, kooperante, kupce i management u jedinstven tok rada. Otkup, otprema, sledljivost, agrohemija, fakture i SEF vode se iz istog sistema.</p>
-    <div class="hero__actions">
-      <a href="#kontakt" class="btn btn--primary">Zakažite prezentaciju <span class="btn__arrow">→</span></a>
-      <a href="#kako-radi" class="btn btn--secondary">Kako funkcioniše</a>
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__lede">
+      <span class="eyebrow">AgriX Otkup · Desktop i Mobile</span>
+      <h1 class="display h1">Od otkupa voća na terenu do logistike i <em>dokumentacije</em>. U jednom sistemu.</h1>
+      <p class="lead">AgriX Otkup je softver za otkup voća namenjen hladnjačama, otkupnim firmama i organizatorima otkupa. Povezuje otkupna mesta, prevoz, kooperante, kupce, ambalažu, dokumentaciju, fakture i sledljivost u jednom toku. Dolazi u dva paketa: <strong>Desktop</strong> za centralu i <strong>Mobile</strong>, koji isti posao prenosi na teren.</p>
+      <div class="hero__actions">
+        <a href="index.html#kontakt" class="btn btn--primary" data-cilj="Demonstracija">Zakažite demonstraciju <span class="i" data-ag-icon="arrow"></span></a>
+        <a href="#paketi" class="btn btn--secondary">Uporedite pakete</a>
+      </div>
+      <ul class="hero__facts">
+        <li><span class="i" data-ag-icon="monitor"></span>Desktop za centralu</li>
+        <li><span class="i" data-ag-icon="phone"></span>Mobile za otkupna mesta i prevoz</li>
+        <li><span class="i" data-ag-icon="wifi-off"></span>Otkup se beleži i kad padne signal</li>
+        <li><span class="i" data-ag-icon="coin"></span>Od 499 € godišnje</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="stage__label stage__label--desk"><span class="i" data-ag-icon="monitor"></span>AgriX Desktop · centrala</span>
+    <div class="stage__desk">
+      <div class="dw-fit" data-fit="1600"><iframe class="desk-frame" src="app-r/desk.html" title="AgriX Desktop — primer ekrana. Stavke levog menija menjaju ekran." loading="lazy" scrolling="no"></iframe></div>
+    </div>
+    <div class="stage__phone">
+      <span class="stage__label stage__label--phone"><span class="i" data-ag-icon="phone"></span>Mobile Otkupac</span>
+      <div class="phone">
+        <div class="phone__screen" data-fit="380"><iframe src="app-r/otkup-koop.html" title="AgriX Mobile Otkupac — izbor kooperanta" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
+      </div>
+    </div>
+    <p class="stage__caption">Prikaz ekrana sa izmišljenim primerom podataka. Kliknite stavku u levom meniju Desktop-a.</p>
+  </div>
+</section>
+
+<!-- ═══ RAD NA TERENU ═══ -->
+<section class="section section--warm" id="teren">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Softver za otkup voća</span>
+      <h2 class="display h2">Otkup koji ne staje ni kada teren izgubi <em>signal</em>.</h2>
+      <p class="lead">AgriX Otkup nije samo evidencija otkupa voća. Povezuje unos na otkupnom mestu, prevoz, dokumentaciju, ambalažu, izdavanje agrohemije i pregled kupaca. Jedan tok rada i jedan izvor podataka, i kada je signal na terenu slab.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="wifi-off"></span></span><h3>Rad bez signala</h3><p>Mobile Otkupac čuva otkup na telefonu kad nema signala i šalje ga centrali čim se veza vrati. Otkupac na ekranu vidi šta još čeka slanje.</p><div class="feat__tags"><span class="tag tag--mobile">Mobile</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="sync"></span></span><h3>Sinhronizacija sa centralom</h3><p>Kad veza postoji, otkup sa terena stiže u centralu odmah, a kooperanti, roba i cenovnik iz centrale stižu na telefon.</p><div class="feat__tags"><span class="tag tag--mobile">Mobile</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="monitor"></span></span><h3>Centrala ne čeka na vezu</h3><p>Desktop radi na računaru u centrali, a podaci su na vašem računaru. Vezu koristi za razmenu sa telefonima i za nove verzije programa.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- OFFLINE TRUST STRIP -->
-<section class="offline-strip" aria-label="Pouzdan rad bez interneta">
+<!-- ═══ JEDAN SISTEM ═══ -->
+<section class="section section--white" id="sistem">
   <div class="container">
-    <div class="offline-strip__inner">
-      <div class="offline-strip__icon">↻</div>
+    <div class="section__head reveal">
+      <span class="eyebrow">Jedan sistem</span>
+      <h2 class="display h2">Teren, logistika i uprava u istoj <em>operaciji</em>.</h2>
+      <p class="lead">Šest oblasti koje firme za otkup danas vode u odvojenim sveskama, tabelama i pozivima. U AgriX-u rade nad istim dokumentima: šta se unese na otkupnom mestu, to vide i centrala, i vozač, i uprava.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="qr"></span></span><h3>Otkup na otkupnom mestu</h3><p>Otkupac skenira QR karticu kooperanta ili ga bira iz liste, pa parcelu ako firma prati parcele. Unosi kilograme i gajbe, a vrsta, sorta, klasa i cena već stižu iz centrale. U Desktop paketu isti otkupni list unosi operater u centrali.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="truck"></span></span><h3>Prevoz i otprema</h3><p>Otpremnica nastaje iz otkupnih listova, zbirna iz otpremnica. Vozač preuzima robu i dodirom javlja status: slobodan, na utovaru, u putu, istovar. Uz modul Dispatch dispečer planira prevoz: šta čeka na stanicama, koji kamion ide gde i šta traže hladnjače.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile</span><span class="tag tag--modul">Dispatch · uz Mobile</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="doc"></span></span><h3>Dokumentacija i obračun</h3><p>Otkupni list, otpremnica, zbirna, prijemnica i faktura, sa štampom i PDF-om. Faktura nastaje iz prijemnica koje čekaju fakturisanje. Ispravka ide kroz storno sa razlogom i tragom, a slanje faktura na SEF uz modul SEF.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile</span><span class="tag tag--modul">SEF</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="sprout"></span></span><h3>Kooperanti i agrohemija</h3><p>Svaki kooperant ima karticu i saldo: predata roba, izdata agrohemija, ambalaža i isplate. Agrohemija se izdaje kroz korpu, uz preporučenu dozu po površini parcela, i zadužuje na kartici kooperanta. Na telefonu se artikli dodaju i skeniranjem barkoda.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="bank"></span></span><h3>Kupci i naplata</h3><p>Kupac ima karticu sa fakturama, uplatama i saldom, a uplata se vezuje za fakturu na koju se odnosi. Uz modul Banka izvod se uvozi i povezuje sa fakturama i isplatama, a nalozi za isplatu kooperantima nastaju iz stanja kartice.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile</span><span class="tag tag--modul">Banka</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="chart"></span></span><h3>Pregledi za upravu</h3><p>Trinaest izveštaja nad istim dokumentima: saldo, otkupljena roba, kartica kooperanta, prosečna cena, manjak i ambalaža. Uz Mobile MGMT uprava na telefonu vidi otkup danas, za sedam dana i za sezonu, po stanici, kooperantu i kupcu.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile MGMT</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AGROHEMIJA I SLEDLJIVOST ═══ -->
+<section class="section section--warm" id="agrohemija-sledljivost">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Agrohemija i sledljivost</span>
+      <h2 class="display h2">Izdavanje agrohemije i sledljivost, bez paralelnih <em>tabela</em>.</h2>
+      <p class="lead">Dva posla koja se u otkupu najčešće vode sa strane. U AgriX-u rade nad istim kooperantima, parcelama i dokumentima kao i sam otkup.</p>
+    </div>
+    <div class="feat-grid feat-grid--2">
+      <div class="feat reveal">
+        <span class="feat__ic"><span class="i" data-ag-icon="sprout"></span></span>
+        <h3>Izdavanje agrohemije kroz korpu</h3>
+        <p>Kooperant se bira iz liste ili skenira sa QR kartice, a artikli se dodaju u korpu ručno ili, na telefonu, skeniranjem barkoda. Izdato se zadužuje na kartici kooperanta.</p>
+        <ul>
+          <li>Preporučena doza: doza po hektaru puta površina izabranih parcela kooperanta, preračunata u broj pakovanja</li>
+          <li>Korpa sa više artikala i ukupnim iznosom, izdata u jednom koraku</li>
+          <li>Stanje magacina agrohemije i pregled izdatog po kooperantu</li>
+          <li>Na telefonu: barkod artikla i otpremnica izdavanja</li>
+        </ul>
+        <div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">Mobile</span></div>
+      </div>
+      <div class="feat reveal">
+        <span class="feat__ic"><span class="i" data-ag-icon="trace"></span></span>
+        <h3>Izveštaj o sledljivosti</h3>
+        <p>Za bilo koji dokument iz lanca, od otkupnog lista do zbirne, prijemnice, palete ili fakture, ekran Sledljivost pokazuje tok robe unazad i unapred, sve do kooperanta i parcele.</p>
+        <ul>
+          <li>A4 dokument sledljivosti sa potpisom i pečatom, za kupca, hladnjaču ili proveru</li>
+          <li>Parcele porekla: kooperant, BPG, katastarski broj, kultura, površina, GlobalGAP i kilogrami</li>
+          <li>Red kompletnosti kaže ako u lancu nešto nedostaje</li>
+          <li>Istorija ispravki i storna za svaki dokument</li>
+        </ul>
+        <div class="feat__tags"><span class="tag tag--desktop">Desktop</span><span class="tag tag--mobile">i u Mobile paketu</span></div>
+      </div>
+    </div>
+    <p class="paths__more reveal"><a class="link-arrow" href="#tok">Pogledajte primer dokumenta sledljivosti <span class="i" data-ag-icon="arrow"></span></a></p>
+  </div>
+</section>
+
+<!-- ═══ TOK (ekosistem) ═══ -->
+<section class="section section--forest on-dark" id="tok">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <span class="eyebrow eyebrow--gold">Kako radi</span>
+      <h2 class="display h2">Svaki korak polazi od <em>prethodnog</em>.</h2>
+      <p class="lead">Otkupni list postaje osnova otpremnice, otpremnica ulazi u zbirnu, zbirna u prijemnicu i fakturu, a uplata se vezuje za dokument na koji se odnosi. Centrala ne usaglašava brojke telefonom.</p>
+    </div>
+    <p class="eco__note reveal"><span class="i" data-ag-icon="doc"></span>Kartice su pravi dokumenti koje program štampa, za izmišljenu firmu i kooperante. Klik otvara ceo dokument, a u njemu su obojeni brojevi koji prelaze iz dokumenta u dokument.</p>
+    <script type="application/json" id="lbOznake">{"otk": ["1/140726-8", "otkupni list", "#e3a008"], "otp": ["1/140726-3", "otpremnica", "#16a34a"], "zbr": ["1/140726-4", "zbirna", "#2563eb"], "prj": ["PR-1042", "prijemnica", "#ea580c"], "fak": ["13/2026", "faktura", "#9333ea"], "pal": ["91/2026", "paleta", "#0891b2"], "rev": ["R-0712-1", "revers", "#92400e"], "koop": ["Vesna Đorđević", "šifra KOOP-00141", "#db2777"]}</script>
+    <div class="eco__map eco__map--dok reveal">
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/kartica.png?v=5" data-lb="tok" data-lb-mark="rev:0.1237,0.4459,0.0625,0.0304|otk:0.1237,0.4836,0.0794,0.0377|koop:0.1225,0.2697,0.1869,0.0352" aria-label="01 Kooperant: otvori primer kartice kooperanta" data-lb-title="Kartica kooperanta" data-lb-cap="Sve što je kooperant primio, predao i naplatio, na jednom mestu: revers gajbica, otkupni list i isplata virmanom 20.07. po nalogu iz specifikacije, sa saldom novca i ambalaže.">
+          <img class="eco__thumb" src="img/dok/kartica-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="qr"></span></span><span class="eco__step">01</span></span>
+            <h3 class="eco__name">Kooperant</h3>
+            <p class="eco__hint">Prepoznaje se po QR kartici ili iz liste. Otkup se vezuje za njega i za parcelu.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Kartica kooperanta</span>
+          </span>
+        </a>
+      </article>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/otkupni-list.png?v=5" data-lb="tok" data-lb-mark="otk:0.5406,0.2296,0.1406,0.0559|koop:0.0244,0.3462,0.1394,0.0361" aria-label="02 Otkupni list: otvori primer otkupnog lista" data-lb-title="Otkupni list 1/140726-8" data-lb-cap="Štampa se na otkupnom mestu, u dva primerka. Cena sa PDV nadoknadom, iznos za isplatu i saldo gajbica računaju se sami.">
+          <img class="eco__thumb" src="img/dok/otkupni-list-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="doc"></span></span><span class="eco__step">02</span></span>
+            <h3 class="eco__name">Otkupni list</h3>
+            <p class="eco__hint">Na otkupnom mestu samo kooperant, kilogrami i gajbe. Kultura i cena stižu iz centrale, a kooperant dobija odštampan list.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Otkupni list</span>
+          </span>
+        </a>
+      </article>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/otpremnica.png?v=5" data-lb="tok" data-lb-mark="otp:0.5406,0.2293,0.1412,0.0565" aria-label="03 Otpremnica i prevoz: otvori primer otpremnice" data-lb-title="Otpremnica 1/140726-3" data-lb-cap="Nastaje iz otkupnih listova koji idu istim prevozom, pa se ništa ne prepisuje: roba, bruto, tara i neto, gajbe sa stanjem otkupnog mesta i vozač. Cena i obračun ostaju na otkupnom listu.">
+          <img class="eco__thumb" src="img/dok/otpremnica-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="truck"></span></span><span class="eco__step">03</span></span>
+            <h3 class="eco__name">Otpremnica i prevoz</h3>
+            <p class="eco__hint">Vozač preuzima robu i javlja status: na utovaru, u putu, istovar.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Otpremnica</span>
+          </span>
+        </a>
+      </article>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/zbirna.png?v=5" data-lb="tok" data-lb-mark="zbr:0.5887,0.2293,0.1425,0.0565" aria-label="04 Zbirna i prijemnica: otvori primere, tri dokumenta" data-lb-title="Zbirna otpremnica 1/140726-4" data-lb-cap="Zbirna vozača za kupca nastaje iz otpremnica istog prevoza, na istom papiru: roba, bruto, tara i neto i gajbe. Predaje vozač, prima kupac.">
+          <img class="eco__thumb" src="img/dok/zbirna-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="factory"></span></span><span class="eco__step">04</span></span>
+            <h3 class="eco__name">Zbirna i prijemnica</h3>
+            <p class="eco__hint">Otpremnice se slažu u zbirnu, a prijem kod kupca ili u hladnjači zatvara tok robe.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Zbirna · Prijemnica · Manjak po zbirnoj</span>
+          </span>
+        </a>
+        <a hidden href="img/dok/prijemnica.png?v=5" data-lb="tok" data-lb-mark="prj:0.5487,0.3001,0.1025,0.0547|zbr:0.5675,0.4236,0.09,0.0491" data-lb-thumb="img/dok/prijemnica-m.jpg?v=5" data-lb-title="Prijemnica PR-1042" data-lb-cap="Prijem u hladnjači po zbirnoj 1/140726-4: 640 kg i 214 gajbica, sa cenom i vrednošću za fakturu.">Prijemnica</a>
+        <a hidden href="img/dok/manjak-zbirne.png?v=5" data-lb="tok" data-lb-mark="zbr:0.0351,0.6513,0.1293,0.0646" data-lb-thumb="img/dok/manjak-zbirne-m.jpg?v=5" data-lb-title="Manjak po zbirnoj · vozač Nenad Stanković" data-lb-cap="Za svaku zbirnu vozača: koliko je kilograma krenulo, koliko je primljeno kod kupca i koliki je manjak.">Manjak po zbirnoj</a>
+      </article>
+      <div class="eco__core">
+        <div class="eco__core-mark">Agri<span>X</span></div>
+        <div class="eco__core-tag">jedan zapis<br>od otkupa do izvoda</div>
+      </div>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/revers.png?v=5" data-lb="tok" data-lb-mark="rev:0.5181,0.2324,0.1069,0.0465|koop:0.1225,0.3456,0.1363,0.0369" aria-label="05 Ambalaža i palete: otvori primere, dva dokumenta" data-lb-title="Revers R-0712-1" data-lb-cap="Izdavanje praznih gajbica kooperantu pre berbe. Saldo ambalaže dalje prati svaki otkupni list.">
+          <img class="eco__thumb" src="img/dok/revers-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="package"></span></span><span class="eco__step">05</span></span>
+            <h3 class="eco__name">Ambalaža i palete</h3>
+            <p class="eco__hint">Gajbice po kooperantu, otkupnom mestu i kupcu: izdato, vraćeno, revers.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Revers · Paletni list</span>
+          </span>
+        </a>
+        <a hidden href="img/dok/paletni-list.png?v=5" data-lb="tok" data-lb-mark="pal:0.1868,0.2829,0.0827,0.0351|otk:0.3729,0.6775,0.1087,0.0333|koop:0.1881,0.6811,0.1194,0.0261" data-lb-thumb="img/dok/paletni-list-m.jpg?v=5" data-lb-title="Paletni list 91/2026" data-lb-cap="Paleta nosi neto, ambalažu i bruto, i spisak otkupnih listova iz kojih roba može da potiče. Kooperant je ovde označen šifrom: KOOP-00141 je Vesna Đorđević.">Paletni list</a>
+      </article>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/faktura.png?v=5" data-lb="tok" data-lb-mark="fak:0.0938,0.3278,0.0775,0.0395|prj:0.0945,0.6733,0.0749,0.0302" aria-label="06 Faktura: otvori primer fakture" data-lb-title="Faktura 13/2026" data-lb-cap="Faktura nastaje iz prijemnice koja čeka fakturisanje, a ne iz prepisanih brojeva. Papir nosi isto što i e-faktura na SEF-u: osnovicu, PDV, datum prometa i podatke kupca.">
+          <img class="eco__thumb" src="img/dok/faktura-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="print"></span></span><span class="eco__step">06</span></span>
+            <h3 class="eco__name">Faktura</h3>
+            <p class="eco__hint">Nastaje iz prijemnica koje čekaju fakturisanje, a ne iz prepisanih brojeva.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Faktura</span>
+          </span>
+        </a>
+      </article>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/specifikacija-isplata.png?v=5" data-lb="tok" data-lb-mark="otk:0.1469,0.58,0.0775,0.0689|koop:0.2369,0.5822,0.1025,0.06" aria-label="07 Izvod i isplate: otvori primere, tri dokumenta" data-lb-title="Specifikacija isplata kooperantima" data-lb-cap="Pregled pre plaćanja, 20.07.: po svakom otkupnom listu ukupno, već isplaćeno, otvoreno i iznos za nalog. Virman od istog dana vidi se na kartici kooperanta.">
+          <img class="eco__thumb" src="img/dok/specifikacija-isplata-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="bank"></span></span><span class="eco__step">07</span></span>
+            <h3 class="eco__name">Izvod i isplate</h3>
+            <p class="eco__hint">Uplata se vezuje za fakturu, a isplata kooperantu za njegovu karticu.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Isplata · Doplata · Nalozi</span>
+          </span>
+        </a>
+        <a hidden href="img/dok/specifikacija-doplate.png?v=5" data-lb="tok" data-lb-mark="otk:0.18,0.4312,0.0669,0.036|koop:0.0813,0.2537,0.0912,0.032" data-lb-thumb="img/dok/specifikacija-doplate-m.jpg?v=5" data-lb-title="Specifikacija doplate 1/050826-001" data-lb-cap="Doplata posle sezone, po kilogramu za svaki otkupni blok kooperanta, sa PDV nadoknadom i iznosom za isplatu. Knjiži se na karticu kooperanta.">Specifikacija doplate</a>
+        <a hidden href="img/dok/nalozi-banka.png?v=5" data-lb="tok" data-lb-mark="otk:0.6188,0.5,0.0544,0.0938|otk:0.8256,0.5,0.055,0.0938|koop:0.3556,0.5039,0.0731,0.0781" data-lb-thumb="img/dok/nalozi-banka-m.jpg?v=5" data-lb-title="Nalozi za banku (CSV)" data-lb-cap="Fajl za uvoz u elektronsko bankarstvo, napravljen iz iste specifikacije: račun, iznos i poziv na broj otkupnog lista za svakog kooperanta. Ovde otvoren u Excelu.">Nalozi za banku</a>
+      </article>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/sledljivost.png?v=5" data-lb="tok" data-lb-mark="otk:0.5537,0.1526,0.0719,0.0322|otk:0.1481,0.2825,0.0788,0.0358|otk:0.1481,0.4291,0.0775,0.0286|otp:0.1481,0.4648,0.0775,0.0286|zbr:0.1481,0.4982,0.0781,0.0358|prj:0.1481,0.5364,0.0563,0.0286|fak:0.1481,0.5733,0.0575,0.0274|pal:0.1475,0.6091,0.0206,0.0274|koop:0.2913,0.4291,0.0838,0.0286|koop:0.6275,0.2861,0.0856,0.0286|koop:0.0225,0.7521,0.0844,0.0274" aria-label="08 Pregled i sledljivost: otvori primer sledljivosti" data-lb-title="Sledljivost otkupnog lista 1/140726-8" data-lb-cap="Od jednog otkupnog lista do otpremnice, zbirne, prijemnice, fakture i palete, sa parcelom porekla. Kooperant je i ovde šifra KOOP-00141.">
+          <img class="eco__thumb" src="img/dok/sledljivost-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="trace"></span></span><span class="eco__step">08</span></span>
+            <h3 class="eco__name">Pregled i sledljivost</h3>
+            <p class="eco__hint">Od fakture nazad do otkupnog lista i kooperanta. Uz Mobile, uprava vidi sezonu na telefonu.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Sledljivost</span>
+          </span>
+        </a>
+      </article>
+    </div>
+    <div class="eco__izv reveal">
+      <div class="eco__izv-head">
+        <h3 class="eco__izv-title">Izveštaji iz istog zapisa</h3>
+        <p class="eco__izv-sub">Zbirni pregled za sva otkupna mesta, vozače i kupce, i pojedinačni za jedno mesto, vozača, kupca ili kooperanta. Isti podaci kao dokumenti iznad, za period koji izaberete.</p>
+      </div>
+      <span class="eco__izv-label">Zbirni</span>
+      <div class="eco__izv-row">
+        <a class="eco__izv-item" href="img/dok/izv-zbirni-om.png?v=5" data-lb="izv" data-lb-title="Zbirni izveštaj · otkupna mesta" data-lb-cap="Sva otkupna mesta u periodu: kilogrami, vrednost i prosečna cena po mestu." aria-label="Zbirni izveštaj · otkupna mesta: otvori primer">
+          <img src="img/dok/izv-zbirni-om-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="home"></span><span class="eco__izv-name">Po otkupnim mestima</span></span>
+        </a>
+        <a class="eco__izv-item" href="img/dok/izv-zbirni-vozac.png?v=5" data-lb="izv" data-lb-title="Zbirni izveštaj · vozači" data-lb-cap="Svi vozači: gajbice koje su izašle i vratile se, i manjak između zbirne i prijemnice." aria-label="Zbirni izveštaj · vozači: otvori primer">
+          <img src="img/dok/izv-zbirni-vozac-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="truck"></span><span class="eco__izv-name">Po vozačima</span></span>
+        </a>
+        <a class="eco__izv-item" href="img/dok/izv-zbirni-kupac.png?v=5" data-lb="izv" data-lb-title="Zbirni izveštaj · kupci" data-lb-cap="Svi kupci: primljeni kilogrami, vrednost i prosečna cena po kupcu." aria-label="Zbirni izveštaj · kupci: otvori primer">
+          <img src="img/dok/izv-zbirni-kupac-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="factory"></span><span class="eco__izv-name">Po kupcima</span></span>
+        </a>
+      </div>
+      <span class="eco__izv-label">Pojedinačni</span>
+      <div class="eco__izv-row">
+        <a class="eco__izv-item" href="img/dok/izv-saldo-om.png?v=5" data-lb="izv" data-lb-title="Saldo · OM Zapad" data-lb-cap="Jedno otkupno mesto: po kooperantu kilogrami, vrednost, isplaćeno, saldo, ambalaža i doplata." aria-label="Saldo · OM Zapad: otvori primer">
+          <img src="img/dok/izv-saldo-om-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="home"></span><span class="eco__izv-name">Otkupno mesto · saldo</span></span>
+        </a>
+        <a class="eco__izv-item" href="img/dok/izv-ambalaza-vozac.png?v=5" data-lb="izv" data-lb-title="Ambalaža · vozač Nenad Stanković" data-lb-cap="Jedan vozač: gajbice preuzete na otkupnim mestima i predate kupcu, po dokumentu." aria-label="Ambalaža · vozač Nenad Stanković: otvori primer">
+          <img src="img/dok/izv-ambalaza-vozac-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="truck"></span><span class="eco__izv-name">Vozač · ambalaža</span></span>
+        </a>
+        <a class="eco__izv-item" href="img/dok/izv-roba-kupac.png?v=5" data-lb="izv" data-lb-title="Otkupljena roba · Hladnjača Sever d.o.o." data-lb-cap="Jedan kupac: prijemnice po zbirnim, sa kilogramima, cenom i vrednošću." aria-label="Otkupljena roba · Hladnjača Sever d.o.o.: otvori primer">
+          <img src="img/dok/izv-roba-kupac-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="factory"></span><span class="eco__izv-name">Kupac · roba</span></span>
+        </a>
+        <a class="eco__izv-item" href="img/dok/izv-kartica-kooperant.png?v=5" data-lb="izv" data-lb-title="Kartica · Vesna Đorđević" data-lb-cap="Jedan kooperant kao izveštaj: revers, otkup, isplata i doplata, sa saldom novca i ambalaže." aria-label="Kartica · Vesna Đorđević: otvori primer">
+          <img src="img/dok/izv-kartica-kooperant-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__izv-meta"><span class="i" data-ag-icon="user"></span><span class="eco__izv-name">Kooperant · kartica</span></span>
+        </a>
+      </div>
+    </div>
+    <p class="eco__foot reveal">Isti tok radi u <strong>Desktop</strong> paketu iz centrale, a u <strong>Mobile</strong> paketu prvi koraci nastaju na terenu.</p>
+  </div>
+</section>
+
+
+<!-- ═══ PAKETI ═══ -->
+<section class="section section--white" id="paketi">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <span class="eyebrow">Paketi</span>
+      <h2 class="display h2">Paketi za različite modele <em>otkupa</em>.</h2>
+      <p class="lead">Desktop je kompletan program za centralu. Mobile sadrži sve iz Desktop-a i dodaje telefone na otkupnim mestima, u prevozu i kod uprave: isti šifarnici, isti dokumenti, isti brojevi.</p>
+    </div>
+    <div class="paths">
+      <article class="path reveal">
+        <div class="path__head"><span class="path__ic"><span class="i" data-ag-icon="monitor"></span></span><span class="tag tag--desktop">Za centralu</span></div>
+        <div class="path__for">Firme koje otkup vode iz kancelarije</div>
+        <h3 class="path__name">AgriX <em>Desktop</em></h3>
+        <div class="path__price"><span class="path__amount">499&nbsp;€</span><span class="path__per">godišnje · jedno pravno lice,<br>do 5 stanica · bez PDV-a</span></div>
+        <p class="path__desc">Celo poslovanje otkupa na računaru u centrali: dokumenta, kooperanti, ambalaža, fakture i izveštaji. Samostalno i kompletno rešenje, bez terenske aplikacije.</p>
+        <ul class="path__list">
+          <li><span class="i" data-ag-icon="check"></span><span>Otkupni list, otpremnica, zbirna i prijemnica, sa štampom i PDF-om</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Kooperanti, otkupna mesta i kupci sa karticom i saldom</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Ambalaža po kooperantu, otkupnom mestu i kupcu</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Agrohemija: korpa, preporučena doza po površini i zaduženje na kartici</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Fakturisanje, storno sa tragom, izveštaji i sledljivost</span></li>
+        </ul>
+        <div class="path__foot"><div class="path__foot-inner"><span class="path__req">Računar sa Windows-om i Microsoft Excel-om</span><a class="link-arrow" href="desktop.html">Sve o Desktop-u <span class="i" data-ag-icon="arrow"></span></a></div></div>
+      </article>
+      <article class="path path--mobile reveal">
+        <div class="path__head"><span class="path__ic"><span class="i" data-ag-icon="phone"></span></span><span class="path__plus">Sve iz Desktop-a, plus</span></div>
+        <div class="path__for">Firme sa više otkupnih mesta i prevozom</div>
+        <h3 class="path__name">AgriX <em>Mobile</em></h3>
+        <div class="path__price"><span class="path__amount">999&nbsp;€</span><span class="path__per">godišnje · jedno pravno lice,<br>do 5 stanica · <strong>uključuje Desktop</strong></span></div>
+        <p class="path__desc">Otkup se unosi na otkupnom mestu, a ne prepisuje u centrali. Vozači, otkupci i uprava rade nad istim podacima kao i Desktop.</p>
+        <ul class="path__list">
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Mobile Otkupac:</strong> otkup sa QR kartice kooperanta, štampa lista, otprema</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Mobile Vozač:</strong> preuzimanje robe, status prevoza, zbirne</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Sinhronizacija u realnom vremenu</strong> između terena i centrale</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Otkup uživo:</strong> najnoviji otkupi sa svih stanica, na vrhu liste</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Mobile MGMT:</strong> uprava na telefonu vidi otkup, kooperante, kupce, fakture i magacin, dok nastaju</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Otkup se čuva na telefonu kad nema signala i šalje kad se veza vrati</span></li>
+        </ul>
+        <div class="path__foot"><div class="path__foot-inner"><span class="path__req">Android i iPhone, kroz pretraživač telefona</span><a class="link-arrow" href="mobile.html">Sve o Mobile-u <span class="i" data-ag-icon="arrow"></span></a></div></div>
+      </article>
+    </div>
+    <h3 class="cmp-title reveal">Detaljno poređenje</h3>
+    <div class="cmp-wrap reveal">
+      <table class="cmp">
+        <caption class="sr-only">Poređenje paketa AgriX Desktop i AgriX Mobile</caption>
+        <thead>
+          <tr><th scope="col">Šta dobijate</th><th scope="col">AgriX <em>Desktop</em></th><th scope="col" class="cmp__mob">AgriX <em>Mobile</em></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Godišnja licenca, jedno pravno lice, bez PDV-a</th><td class="cmp__val">499 €</td><td class="cmp__val">999 €</td></tr>
+          <tr><th scope="row">Otkupne stanice u ceni paketa</th><td>do 5</td><td>do 5</td></tr>
+          <tr><th scope="row">Otkupni list, otpremnica, zbirna, prijemnica i faktura, sa štampom i PDF-om</th><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Kooperanti, otkupna mesta i kupci sa karticom i saldom</th><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Ambalaža po kooperantu, otkupnom mestu i kupcu</th><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Izdavanje agrohemije kroz korpu, sa preporučenom dozom po površini parcela</th><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Skeniranje barkoda artikla i QR kartice kooperanta telefonom</th><td class="cmp__no">—</td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Izveštaj o sledljivosti do parcele, A4 sa potpisom i pečatom</th><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Storno sa tragom i trinaest izveštaja</th><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Mobile Otkupac: otkup sa QR kartice na otkupnom mestu</th><td class="cmp__no">—</td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Rad bez signala i sinhronizacija sa centralom</th><td class="cmp__no">—</td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Mobile Vozač: preuzimanje robe, status prevoza, zbirne</th><td class="cmp__no">—</td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Mobile MGMT i Otkup uživo za upravu</th><td class="cmp__no">—</td><td><span class="i" data-ag-icon="check" data-ag-icon-label="da"></span></td></tr>
+          <tr><th scope="row">Moduli Hladnjača i proizvodnja, SEF i Banka</th><td>uz ponudu</td><td>uz ponudu</td></tr>
+          <tr><th scope="row">Modul Dispatch za planiranje prevoza</th><td class="cmp__no">—</td><td>uz ponudu</td></tr>
+          <tr><th scope="row">Oprema</th><td>računar sa Windows-om i Excel-om</td><td>uz to telefoni, Android ili iPhone</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal"><span class="i" data-ag-icon="info"></span><p><strong>Kako se licencira:</strong> godišnja licenca za jedno pravno lice, do pet otkupnih stanica u ceni paketa; cene u evrima, bez PDV-a. Dodatni moduli i broj otkupnih stanica utiču na konačnu ponudu, koju dobijate posle razgovora o vašem procesu.</p></div>
+    <div class="cmp-actions reveal">
+      <a href="desktop.html" class="btn btn--secondary">Sve o Desktop-u <span class="i" data-ag-icon="arrow"></span></a>
+      <a href="mobile.html" class="btn btn--secondary">Sve o Mobile-u <span class="i" data-ag-icon="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DODATNI MODULI ═══ -->
+<section class="section section--warm" id="moduli">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Dodatni moduli</span>
+      <h2 class="display h2">Proširite sistem kad posao <em>naraste</em>.</h2>
+      <p class="lead">Moduli se dodaju na Desktop ili Mobile paket, nad istim podacima. Dispatch radi samo uz Mobile, jer mu trebaju vozači i otkupna mesta na terenu.</p>
+    </div>
+    <div class="feat-grid feat-grid--4">
+      <div class="feat reveal">
+        <div class="feat__top"><span class="feat__ic"><span class="i" data-ag-icon="factory"></span></span><span class="tag tag--modul">Desktop i Mobile</span></div>
+        <h3><span class="h-serif">Hladnjača i proizvodnja</span></h3>
+        <p>Prijem robe u hladnjaču i proizvodnja do gotovog proizvoda, u istom toku kao otkup.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__top"><span class="feat__ic"><span class="i" data-ag-icon="print"></span></span><span class="tag tag--modul">Desktop i Mobile</span></div>
+        <h3><span class="h-serif">SEF</span></h3>
+        <p>Slanje izlaznih faktura na Sistem e-faktura i praćenje njihovog statusa uz svaku fakturu u AgriX-u.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__top"><span class="feat__ic"><span class="i" data-ag-icon="bank"></span></span><span class="tag tag--modul">Desktop i Mobile</span></div>
+        <h3><span class="h-serif">Banka</span></h3>
+        <p>Uvoz bankovnog izvoda i povezivanje stavki sa fakturama i isplatama. Platni nalozi za kooperante iz stanja kartice.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__top"><span class="feat__ic"><span class="i" data-ag-icon="truck"></span></span><span class="tag tag--mobile">Samo uz Mobile</span></div>
+        <h3><span class="h-serif">Dispatch</span></h3>
+        <p>Dispečer planira prevoz: koliko robe čeka na stanicama, koji kamion ide gde i šta traže hladnjače.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ULOGE ═══ -->
+<section class="section section--white" id="uloge">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Uloge</span>
+      <h2 class="display h2">Jedan sistem za više uloga u istom <em>lancu</em>.</h2>
+      <p class="lead">Svako ima svoju prijavu i vidi svoj deo posla: otkupac svoje otkupno mesto, vozač svoj kamion, kooperant svoje stanje, a centrala ceo tok.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="monitor"></span></span><h3>Kancelarija</h3><p>Unosi i proverava dokumenta, fakturiše, isplaćuje kooperante, prati ambalažu i štampa izveštaje.</p><div class="feat__tags"><span class="tag tag--desktop">Desktop</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="qr"></span></span><h3>Otkupac</h3><p>Radi u svojoj smeni, na svom otkupnom mestu: otkup sa QR kartice, otkupni list za kooperanta i otprema za vozača.</p><div class="feat__tags"><span class="tag tag--mobile">Mobile Otkupac</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="truck"></span></span><h3>Vozač</h3><p>Vidi svoje planove, preuzima robu sa otkupnog mesta i javlja status prevoza. Zbirne i izvršeni transporti su na istom ekranu.</p><div class="feat__tags"><span class="tag tag--mobile">Mobile Vozač</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="layers"></span></span><h3>Dispečer</h3><p>Na jednom ekranu vidi koliko robe čeka na stanicama, koji kamioni su slobodni i šta traže hladnjače, i pravi plan prevoza koji vozač dobija na telefon.</p><div class="feat__tags"><span class="tag tag--modul">Dispatch · uz Mobile</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="chart"></span></span><h3>Uprava</h3><p>Vidi otkup, kooperante, kupce, fakture i magacin dok nastaju, zbirno ili pojedinačno, i najnovije otkupe sa svih stanica.</p><div class="feat__tags"><span class="tag tag--mobile">Mobile MGMT</span></div></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="user"></span></span><h3>Kooperant</h3><p>Ima svoj nalog povezan sa vašim otkupom: vidi karticu prema firmi i vodi svoje parcele i radove.</p><div class="feat__tags"><span class="tag tag--posebno">AgriX Gazdinstvo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRINCIPI ═══ -->
+<section class="section section--forest on-dark">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow eyebrow--gold">Zašto AgriX</span>
+      <h2 class="display h2">Tri pravila po kojima je <em>građen</em>.</h2>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="pillar__n">01</div>
+        <h3>Podatak se unosi jednom, tamo gde nastaje.</h3>
+        <p>Otkupac unosi otkup, vozač preuzima otpremnicu, centrala pravi fakturu iz onoga što je već upisano. Niko ne prekucava tuđ papir.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar__n">02</div>
+        <h3>Ispravka ostavlja trag.</h3>
+        <p>Dokument se ne briše nego stornira, uz razlog i vezu na ono što je ispravljeno. Kad dođe do spora, zna se šta je bilo.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar__n">03</div>
+        <h3>Roba, ambalaža i novac idu zajedno.</h3>
+        <p>Isti dokument nosi kilograme, gajbice i dinare. Saldo kooperanta, stanje ambalaže i dug kupca ne vode se u tri odvojene tabele.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GAZDINSTVO ═══ -->
+<section class="section section--warm" id="gazdinstvo">
+  <div class="container">
+    <div class="roles">
       <div>
-        <div class="offline-strip__eyebrow">Rad na terenu</div>
-        <h2>Pouzdan rad i kada nema interneta.</h2>
-        <p>AgriX Otkup radi i u uslovima slabog ili nestabilnog signala. Podaci se unose na terenu, a sistem ih sinhronizuje automatski čim se uređaj ponovo poveže na mrežu.</p>
+        <div class="section__head reveal">
+          <span class="eyebrow">Ekosistem</span>
+          <h2 class="display h2">Povezan rad sa kooperantima kroz AgriX <em>Gazdinstvo</em>.</h2>
+          <p class="lead">Kada je AgriX Otkup povezan sa aplikacijom AgriX Gazdinstvo, kooperant na svom telefonu vidi svoje stanje prema firmi, bez poziva centrali sa pitanjem „koliko mi je ostalo".</p>
+        </div>
+        <ul class="checks reveal">
+          <li><span class="i" data-ag-icon="check"></span>Kartica prema firmi: predata roba, izdata agrohemija, isplate i saldo</li>
+          <li><span class="i" data-ag-icon="check"></span>Parcele na mapi sa kulturom i površinom</li>
+          <li><span class="i" data-ag-icon="check"></span>Radovi i tretmani po parceli, sa praćenjem karence</li>
+          <li><span class="i" data-ag-icon="check"></span>Planirani radovi: predlog narednih radova po kulturi, mesecu i vremenskim uslovima</li>
+          <li><span class="i" data-ag-icon="check"></span>Aktuelna cena otkupa po robi, iz cenovnika njegovog otkupnog mesta</li>
+          <li><span class="i" data-ag-icon="check"></span>Lični QR kod za brži otkup na otkupnom mestu</li>
+        </ul>
+        <p class="small muted reveal" style="margin-top:1.2rem">AgriX Gazdinstvo je poseban proizvod i ugovara se posebno; uslove za vaše kooperante dogovaramo uz ponudu. <a class="link-arrow" href="gazdinstvo.html">Sve o AgriX Gazdinstvu <span class="i" data-ag-icon="arrow"></span></a></p>
+      </div>
+      <div class="roles__device reveal">
+        <div class="phone">
+          <div class="phone__screen" data-fit="380"><iframe src="app-r/koop-kartica.html" title="AgriX Gazdinstvo — kartica kooperanta" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- UVOD -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Softver za otkup voća</div>
-  <h2 class="section__title" style="max-width:580px">Otkup koji ne staje ni kada teren izgubi signal.</h2>
-  <p class="section__desc" style="max-width:640px">AgriX Otkup nije samo softver za evidentiranje otkupa voća. To je sistem koji povezuje unos na terenu, logistiku, dokumentaciju, izdavanje agrohemije, pregled kupaca i operativnu kontrolu firme. Jedan tok rada. Jedan izvor podataka. Jedan pregled nad celim procesom — i kada je signal slab ili nestabilan.</p>
-</div></section>
-
-<!-- ŠTA POVEZUJE + QR screenshot -->
-<section class="section"><div class="container">
-  <div class="section__label">Jedan sistem</div>
-  <div class="split">
-    <div class="split__text">
-      <h2 class="section__title" style="max-width:560px">Teren, logistika i management u istoj operaciji.</h2>
-      <div class="benefits-grid">
-        <div class="benefit"><div class="benefit__num">01</div><h3>Otkup na terenu</h3><p>QR kooperant, unos robe, klase, količine, cene i ambalaže. Strukturiran početak procesa bez naknadnog prepisivanja.</p></div>
-        <div class="benefit"><div class="benefit__num">02</div><h3>Dispečer i otprema</h3><p>Pregled stanica koje čekaju, kamiona koji su raspoloživi i hladnjača ili kupaca koji traže robu. Planiranje utovara i raspodele u realnom vremenu.</p></div>
-        <div class="benefit"><div class="benefit__num">03</div><h3>Dokumentacija i obračun</h3><p>Otkupni list, obračun, potpisi, štampa, PDF, fakture i SEF nastaju iz istog toka rada.</p></div>
-        <div class="benefit"><div class="benefit__num">04</div><h3>Kooperanti i agrohemija</h3><p>Izdavanje agrohemije kroz izbor kooperanta, barkod, korpu i otpremnicu sa potpisima. Preporučena doza po površini parcele.</p></div>
-        <div class="benefit"><div class="benefit__num">05</div><h3>Kupci i naplata</h3><p>Pregled kupaca, faktura, salda i robe po kupcima povezuje operativu sa komercijalnim delom poslovanja.</p></div>
-        <div class="benefit"><div class="benefit__num">06</div><h3>Pregledi za management</h3><p>Pregled po kooperantima, otkupnim stanicama, kupcima, robi i stanju magacina daje firmi kontrolu dok proces traje.</p></div>
-      </div>
-    </div>
-    <div class="split__phone">
-      <div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/QRKooperant.PNG" alt="QR skeniranje kooperanta pri otkupu voća" loading="lazy"></div></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- KORISTI -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Koristi</div>
-  <h2 class="section__title">Šta dobijate sa AgriX Otkup</h2>
-  <div class="benefits-grid">
-    <div class="benefit"><div class="benefit__num">01</div><h3>Jedan tok rada umesto više nepovezanih koraka</h3><p>Podaci se unose na početku procesa i dalje se koriste kroz otpremu, dokumentaciju, kupce i preglede.</p></div>
-    <div class="benefit"><div class="benefit__num">02</div><h3>Manje grešaka u toku robe</h3><p>Kada su teren, logistika i kancelarija povezani, manji je prostor za greške između otkupnog mesta, vozača, hladnjače i administracije.</p></div>
-    <div class="benefit"><div class="benefit__num">03</div><h3>Dokumentacija koja nastaje iz rada</h3><p>Otkupni listovi, obračuni, potpisi i PDF dokumenti ne sastavljaju se naknadno. Nastaju iz procesa koji se već odvija.</p></div>
-    <div class="benefit"><div class="benefit__num">04</div><h3>Operativni pregled u realnom vremenu</h3><p>Jasno se vidi šta čeka, šta je planirano, šta je utovareno, šta je na putu i gde postoji tražnja.</p></div>
-    <div class="benefit"><div class="benefit__num">05</div><h3>Kooperanti i inputi u istom sistemu</h3><p>Agrohemija, kooperanti, parcele i otpremnice više nisu odvojene evidencije.</p></div>
-    <div class="benefit"><div class="benefit__num">06</div><h3>Jači management sloj</h3><p>Kupci, fakture, saldo, pregledi po stanicama, pregled po kooperantima i stanje magacina daju firmi kontrolu nad celim lancem.</p></div>
-  </div>
-</div></section>
-
-<!-- KAKO FUNKCIONIŠE — visual steps -->
-<section class="section" id="kako-radi"><div class="container">
-  <div class="section__label">Proces</div>
-  <h2 class="section__title" style="max-width:480px">Kako funkcioniše AgriX Otkup.</h2>
-  <div class="vsteps">
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">1</div><h3>Otkup počinje na terenu</h3><p>Otkupac skenira ili bira kooperanta, bira parcelu, unosi robu i osnovne podatke. Sistem odmah formira digitalni trag otkupa.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/KooperantUnosParcele.PNG" alt="Unos otkupa sa kooperantom i parcelom" loading="lazy"></div></div></div>
-    </div>
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">2</div><h3>Roba ulazi u tok logistike</h3><p>Otkupac skenira QR vozača i bira koji otkupi idu na kamion. Dispečer modul povezuje stanice, kamione i odredišta.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/OtpremaIzborBlokova.PNG" alt="Izbor otkupa za vozača i otpremu" loading="lazy"></div></div></div>
-    </div>
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">3</div><h3>Dokumentacija nastaje iz procesa</h3><p>Otkupni list, obračun, potpisi i štampa oslanjaju se na podatke koji već postoje u sistemu. Dokument se potvrdi, odštampa ili sačuva kao PDF — jednim klikom.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/OtkupniList2.PNG" alt="Otkupni list sa obračunom i potpisima" loading="lazy"></div></div></div>
-    </div>
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">4</div><h3>Komercijalni i management sloj</h3><p>Kupci, fakture, saldo, izdavanje agrohemije i pregledi po stanicama i kooperantima vode se bez izlaska iz sistema.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/KupciFakture.PNG" alt="Fakture kupaca sa saldom" loading="lazy"></div></div></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- DETALJNE SEKCIJE — expandable -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Detaljnije</div>
-  <h2 class="section__title" style="max-width:500px">Saznajte više o svakom delu sistema.</h2>
-  <div class="detail-grid">
-
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🚛</div><div><div class="detail-card__title">Dispečer modul</div><div class="detail-card__sub">Kontrola robe posle otkupa</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX Otkup ne završava se unosom robe. Dispečer modul daje pregled stanica koje čekaju, kamiona koji su slobodni i hladnjača ili kupaca koji traže robu. Time se otkup povezuje sa raspodelom, rutama i iskorišćenjem kapaciteta u realnom vremenu.</p>
-        <div class="detail-card__tags"><span>Šta čeka na stanicama</span><span>Koji kamioni su raspoloživi</span><span>Koje količine su tražene</span><span>Šta je planirano</span><span>Šta je utovareno</span><span>Šta je na putu</span></div>
-      </div></div>
-    </div>
-
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🔍</div><div><div class="detail-card__title">Sledljivost robe</div><div class="detail-card__sub">Od zbirne i prijemnice do parcele</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>Za svaku zbirnu otpremnicu ili prijemnicu AgriX Otkup na klik generiše izveštaj o sledljivosti. Sistem povezuje robu sa kooperantom, parcelom, otkupom, transportom i prijemom.</p>
-        <p>Kada je potrebno, uz osnovni izveštaj dostupan je i dodatni izveštaj sa tretmanima i agrotehničkim merama sa parcele.</p>
-        <div class="detail-card__minis">
-          <div class="detail-card__mini"><h4>Izveštaj o sledljivosti</h4><p>Pregled porekla robe, tokova i povezanih dokumenata.</p></div>
-          <div class="detail-card__mini"><h4>Tretmani i agromere</h4><p>Poseban izveštaj sa tretmanima vezanim za parcelu sa koje roba potiče.</p></div>
-          <div class="detail-card__mini"><h4>Spremno za proveru</h4><p>Dostupno odmah, bez ručnog skupljanja dokumentacije.</p></div>
-        </div>
-      </div></div>
-    </div>
-
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🌱</div><div><div class="detail-card__title">Agrohemija i kooperanti</div><div class="detail-card__sub">Izdavanje bez paralelnih tabela</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>Kooperant se bira ili skenira, artikli se dodaju barkodom ili ručno, sistem formira korpu, ukupan iznos i završnu otpremnicu sa potpisima. Kada su povezane parcele, AgriX prikazuje i preporučenu dozu po površini.</p>
-        <p>Firma pritom ima pregled po kooperantima, po izdatim artiklima i po stanju magacina agrohemije.</p>
-        <div style="margin-top:1.5rem;display:flex;justify-content:center">
-          <div class="phone" style="width:200px;padding:8px;border-radius:30px"><div class="phone__notch" style="width:64px;height:18px;top:11px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:23px"><img src="img/AgrohemijaPreporucenaDoza.PNG" alt="Preporučena doza agrohemije po površini" loading="lazy"></div></div>
-        </div>
-      </div></div>
-    </div>
-
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">💰</div><div><div class="detail-card__title">Kupci, fakture i saldo</div><div class="detail-card__sub">Operativa i komercijala nad istim podacima</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX Otkup ne pokazuje samo šta je otkupljeno. Pokazuje i kome je roba prodata, šta je fakturisano, šta je naplaćeno i gde postoji otvoren saldo. Operativa i komercijala rade nad istim podacima.</p>
-        <div style="margin-top:1.5rem;display:flex;justify-content:center">
-          <div class="phone" style="width:200px;padding:8px;border-radius:30px"><div class="phone__notch" style="width:64px;height:18px;top:11px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:23px"><img src="img/KupciKolicine.PNG" alt="Predate količine po kupcima" loading="lazy"></div></div>
-        </div>
-      </div></div>
-    </div>
-
-    <div class="detail-card detail-card--wide">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">📊</div><div><div class="detail-card__title">Pregledi za management</div><div class="detail-card__sub">Pregledi koji služe za odluke, ne samo za evidenciju</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <div class="detail-card__minis" style="grid-template-columns:repeat(5,1fr)">
-          <div class="detail-card__mini"><h4>Po kooperantima</h4><p>Rad, inputi i roba po svakom kooperantu.</p></div>
-          <div class="detail-card__mini"><h4>Po stanicama</h4><p>Učinak, stanje i tokovi po otkupnoj stanici.</p></div>
-          <div class="detail-card__mini"><h4>Po kupcima</h4><p>Roba, fakture i saldo po kupcima.</p></div>
-          <div class="detail-card__mini"><h4>Po robi</h4><p>Otkup, prijem, otprema i dokumenti.</p></div>
-          <div class="detail-card__mini"><h4>Po agrohemiji</h4><p>Stanje magacina i izdati inputi.</p></div>
-        </div>
-      </div></div>
-    </div>
-
-  </div>
-</div></section>
-
-<!-- ULOGE -->
-<section class="section"><div class="container">
-  <div class="section__label">Uloge</div>
-  <h2 class="section__title" style="max-width:520px">Jedan sistem za više uloga u istom lancu.</h2>
-  <div class="roles-grid">
-    <div class="role-card"><div class="role-card__icon">📱</div><h3>Otkupac</h3><p>Radi na terenu i pokreće proces.</p></div>
-    <div class="role-card"><div class="role-card__icon">🚛</div><h3>Dispečer</h3><p>Raspoređuje robu, kamione i rute.</p></div>
-    <div class="role-card"><div class="role-card__icon">📊</div><h3>Management</h3><p>Vidi kooperante, kupce, fakture, inpute, magacin i stanje operacije u celini.</p></div>
-  </div>
-  <p style="text-align:center;margin-top:2rem;font-size:0.92rem;color:var(--text-secondary);max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7">AgriX Otkup nije aplikacija za jedan zadatak. To je operativni sistem za firmu koja vodi ozbiljan otkup voća.</p>
-</div></section>
-
-<!-- ZAŠTO FIRME BIRAJU -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Rezultat</div>
-  <h2 class="section__title">Zašto firme biraju AgriX Otkup.</h2>
-  <div class="reasons-grid">
-    <div class="reason"><h3>Brži rad na terenu</h3><p>Otkup počinje strukturirano, uz manje ručnog rada i manje naknadnog sređivanja.</p></div>
-    <div class="reason"><h3>Bolja logistika posle unosa</h3><p>Dispečer modul daje uvid u tok robe, ne samo u početni unos.</p></div>
-    <div class="reason"><h3>Dokumentacija bez haosa</h3><p>Otkupni listovi, obračuni, potpisi, PDF i fakturisanje nastaju iz sistema.</p></div>
-    <div class="reason"><h3>Jedan sistem umesto više tabela</h3><p>Kooperanti, inputi, kupci, fakture i stanje robe više nisu odvojeni svetovi.</p></div>
-    <div class="reason"><h3>Management vidi celu operaciju</h3><p>Pregledi po stanicama, kooperantima, kupcima i magacinu pomažu da se posao vodi, a ne samo evidentira.</p></div>
-  </div>
-</div></section>
-
-<!-- KOOPERANTI — premium section -->
-<section class="section section--forest"><div class="container">
-  <div class="section__label">Ekosistem</div>
-  <h2 class="section__title">Povezan rad sa kooperantima<br>kroz AgriX Gazdinstvo</h2>
-  <div class="koop">
-    <div class="koop__content">
-      <p class="koop__intro">Kada je AgriX Otkup povezan sa AgriX Gazdinstvo, kooperanti na svom telefonu vide sve što im je potrebno — bez poziva firmi.</p>
-      <ul class="koop__features">
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span class="koop__feature-text">Karticu sa zaduženjima i razduženjima</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v4M17 2v4"/><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 8v11a2 2 0 002 2h14a2 2 0 002-2V8"/><path d="M10 12l2 2 4-4"/></svg></span><span class="koop__feature-text">Preuzimanje agrohemije od firme</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="16" r="5"/><circle cx="16" cy="17" r="4.5"/><path d="M12 2c-1 4-3.5 6.5-3 9"/><path d="M14 3c.5 4 1.5 7 2 10"/><path d="M10 2c2-0.5 4.5 0 5 1.5"/></svg></span><span class="koop__feature-text">Predaju robe sa količinama i cenama</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 7.5C16.5 5.5 14.5 4 12 4c-3.5 0-6.5 3-6.5 7s3 7 6.5 7c2.5 0 4.5-1.5 5.5-3.5"/><line x1="4" y1="10" x2="15" y2="10"/><line x1="4" y1="14" x2="15" y2="14"/></svg></span><span class="koop__feature-text">Uplate i isplate od firme</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--cream"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="koop__feature-text">Aktuelnu cenu otkupa po robi</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--cream"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><span class="koop__feature-text">Planiranu količinu za sutrašnji dan</span></li>
-      </ul>
-      <div class="koop__divider"></div>
-      <p class="koop__note">Firmi donosi veću transparentnost, a kooperantu jasniji odnos i poverenje u radu sa otkupljivačem.</p>
-      <a href="gazdinstvo.html" class="btn koop__cta">Pogledaj AgriX Gazdinstvo <span class="btn__arrow">→</span></a>
-    </div>
-    <div class="koop__device-col"><div class="koop__scene">
-      <div class="koop__glow"></div>
-      <div class="koop__callout koop__callout--kartica"><span class="koop__callout-label">Real-time</span>Kartica kooperanta</div>
-      <div class="koop__phone"><div class="koop__notch"></div><div class="koop__screen"><img src="img/KarticaKooperanta.jpg" alt="Kartica kooperanta u AgriX Gazdinstvo" loading="lazy"></div></div>
-      <div class="koop__callout koop__callout--saldo"><span class="koop__callout-label">Automatski</span>Saldo u realnom vremenu</div>
-      <div class="koop__callout koop__callout--trans"><span class="koop__callout-label">Hronološki</span>Istorija transakcija</div>
-    </div></div>
-  </div>
-</div></section>
-
-<!-- KOME JE NAMENJEN -->
-<section class="section"><div class="container">
-  <div class="section__label">Za koga je</div>
-  <h2 class="section__title" style="max-width:580px">Kome je namenjen AgriX Otkup.</h2>
-  <p style="font-size:1rem;color:var(--text-secondary);line-height:1.8;max-width:680px;margin-top:1.5rem">Za hladnjače, otkupne firme, organizatore otkupa, izvoznike i sisteme koji žele da povežu teren, logistiku, dokumentaciju, kooperante, kupce i management kontrolu u jednom toku rada.</p>
-</div></section>
-
-<section class="section section--surface">
+<!-- ═══ UVOĐENJE ═══ -->
+<section class="section section--white" id="uvodjenje">
   <div class="container">
-    <div class="section__label">Prepoznajete ovo?</div>
-    <h2 class="section__title" style="max-width:720px">
-      Isti otkup. <span class="accent">Drugačiji rezultat.</span>
-    </h2>
-    <p class="section__desc" style="max-width:760px">
-      Kada otkup ide kroz papir, pozive, ručno sabiranje i naknadno prepisivanje, firma gubi vreme baš onda kada je sezona najintenzivnija. AgriX Otkup uvodi jedan tok rada od terena do dokumentacije.
-    </p>
+    <div class="section__head reveal">
+      <span class="eyebrow">Uvođenje</span>
+      <h2 class="display h2">Spremni pre prve <em>berbe</em>.</h2>
+      <p class="lead">Standardno uvođenje tipično traje oko pola dana. Posle analize vašeg procesa dobijate plan i dogovoreni datum početka rada.</p>
+    </div>
+    <ol class="steps reveal">
+      <li><h3>Razgovor o procesu</h3><p>Prolazimo kroz vaša otkupna mesta, uloge, dokumenta i ono što danas zapinje.</p></li>
+      <li><h3>Demonstracija</h3><p>Pokazujemo AgriX na primeru koji liči na vaš: vrste robe, ambalaža i put do kupca ili hladnjače.</p></li>
+      <li><h3>Ponuda i plan</h3><p>Biramo paket, module i broj stanica i dogovaramo datum početka rada.</p></li>
+      <li><h3>Uvođenje i obuka</h3><p>Podešavamo šifarnike i korisnike i obučavamo ljude. Nove verzije posle toga stižu kroz sam program.</p></li>
+    </ol>
+    <div class="note reveal"><span class="i" data-ag-icon="info"></span><p><strong>Šta je potrebno sa vaše strane:</strong> pre svega osoba koja je odgovorna za uvođenje, zatim dovoljno vremena pre sezone i dovoljno sređeni matični podaci — kooperanti, roba, cene i ambalaža. Pred sezonu se kreće sa standardnim paketom, a posebni zahtevi dolaze u kasnijoj fazi.</p></div>
+  </div>
+</section>
 
-    <div class="comparison-block">
-      <div class="comparison-block__grid">
-        <div class="comparison-block__card comparison-block__card--old">
-          <div class="comparison-block__header">
-            <span class="comparison-block__icon">✕</span>
-            <span class="comparison-block__label comparison-block__label--old">Danas (papir + Excel)</span>
-          </div>
-
-          <ul class="comparison-block__list">
-            <li>Ručni papirni blokovi znače greške, kašnjenja i nečitak unos.</li>
-            <li>Kooperanti zovu da pitaju stanje i troše vreme firmi.</li>
-            <li>Manjak i problemi vide se kasno, kada je reakcija teža.</li>
-            <li>Sledljivost, otpremnice i fakture skupljaju se kroz više koraka.</li>
-          </ul>
-        </div>
-
-        <div class="comparison-block__card comparison-block__card--new">
-          <div class="comparison-block__header">
-            <span class="comparison-block__icon">✓</span>
-            <span class="comparison-block__label comparison-block__label--new">Sa AgriX Otkup</span>
-          </div>
-
-          <ul class="comparison-block__list">
-            <li>Unos na terenu brzo ulazi u isti sistem rada.</li>
-            <li>Kooperant vidi karticu i manje zove firmu za proveru.</li>
-            <li>Dokumentacija, otprema i sledljivost ostaju povezani.</li>
-            <li>Firma reaguje brže jer su podaci dostupni odmah, a ne kasnije.</li>
-          </ul>
-        </div>
+<!-- ═══ ZA KOGA ═══ -->
+<section class="section section--warm" id="za-koga">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Za koga je</span>
+      <h2 class="display h2">Kome je namenjen AgriX <em>Otkup</em>.</h2>
+      <p class="lead">Hladnjačama, otkupnim firmama, organizatorima otkupa i izvoznicima koji hoće da povežu otkupna mesta, prevoz, dokumentaciju, kooperante, kupce i pregled uprave u jednom toku. Isti otkup, drugačiji rezultat.</p>
+    </div>
+    <div class="fit">
+      <div class="fit__col fit__col--no reveal">
+        <h3><span class="i" data-ag-icon="x"></span>Danas: papir, tabele i pozivi</h3>
+        <ul>
+          <li>blokovi sa otkupnog mesta se na kraju dana prepisuju u centrali;</li>
+          <li>kooperanti zovu da pitaju koliko im je ostalo;</li>
+          <li>razlika između otpreme i prijema u hladnjači se vidi kasno;</li>
+          <li>otpremnice, fakture i sledljivost se slažu kroz više tabela;</li>
+          <li>stanje gajbica po kooperantu se vodi u posebnoj svesci.</li>
+        </ul>
       </div>
-
-      <div class="comparison-block__numbers">
-        <div class="comparison-block__number">
-          <strong>30s</strong>
-          <span>od QR-a do spremnog otkupnog lista</span>
-        </div>
-        <div class="comparison-block__number">
-          <strong>0</strong>
-          <span>poziva tipa „koliki mi je saldo” kada kooperant vidi karticu</span>
-        </div>
-        <div class="comparison-block__number">
-          <strong>1 klik</strong>
-          <span>do sledljivosti od parcele do hladnjače</span>
-        </div>
-        <div class="comparison-block__number">
-          <strong>100%</strong>
-          <span>rad i kada nema interneta, uz naknadnu sinhronizaciju</span>
-        </div>
+      <div class="fit__col fit__col--yes reveal">
+        <h3><span class="i" data-ag-icon="check"></span>Sa AgriX Otkup</h3>
+        <ul>
+          <li>otkup se unosi jednom, na otkupnom mestu ili u centrali;</li>
+          <li>kooperant vidi svoju karticu u aplikaciji AgriX Gazdinstvo;</li>
+          <li>izveštaj Manjak pokazuje razliku po svakoj zbirnoj;</li>
+          <li>dokumenti nastaju jedan iz drugog, pa sledljivost postoji sama;</li>
+          <li>isti dokument nosi kilograme, gajbice i dinare.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="cmp-title reveal">AgriX nije za svakoga. I to je u redu.</h3>
+    <div class="fit">
+      <div class="fit__col fit__col--yes reveal">
+        <h3><span class="i" data-ag-icon="check"></span>Dobar izbor kada</h3>
+        <ul>
+          <li>otkupljujete preko više otkupnih mesta ili sa više ljudi u smeni;</li>
+          <li>vodite kooperante, ambalažu, prevoz i isplate, a ne samo otkupni list;</li>
+          <li>se brojke danas slažu kroz sveske, tabele i telefonske pozive;</li>
+          <li>hoćete pregled centrale bez zvanja svakog otkupnog mesta;</li>
+          <li>imate osobu koja je odgovorna za podatke i obuku.</li>
+        </ul>
+      </div>
+      <div class="fit__col fit__col--no reveal">
+        <h3><span class="i" data-ag-icon="x"></span>Verovatno vam ne treba kada</h3>
+        <ul>
+          <li>vam treba samo jedan obrazac koji već pouzdano radi;</li>
+          <li>otkup nema dovoljno koraka da bi promena imala smisla;</li>
+          <li>tražite program prepravljen samo za vas, mimo zajedničkog proizvoda;</li>
+          <li>hoćete uvođenje usred sezone, bez ikakvog vremena za pripremu.</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<div class="security-inline-note">
-  🔐 <strong>Vaši podaci. Vaša kontrola.</strong>
-  Svaka firma radi u odvojenom i zaštićenom okruženju.
-  <a href="bezbednost.html">Više o bezbednosti →</a>
-</div>
+<!-- ═══ PITANJA ═══ -->
+<section class="section section--white" id="pitanja">
+  <div class="container--narrow">
+    <div class="section__head section__head--center reveal">
+      <span class="eyebrow">Česta pitanja</span>
+      <h2 class="display h2">Pre nego što <em>pozovete</em>.</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>Da li AgriX radi bez Mobile paketa?</summary>
+        <p>Da. AgriX Desktop je samostalno i kompletno rešenje: otkupna dokumenta, kooperanti, ambalaža, fakturisanje, izveštaji i sledljivost rade iz centrale. Mobile paket — telefoni za otkupna mesta, vozače i upravu — možete dodati kasnije, nad istim podacima.</p>
+      </details>
+      <details>
+        <summary>Koliko traje uvođenje sistema?</summary>
+        <p>Standardno uvođenje tipično traje oko pola dana. Posle analize vašeg procesa dobijate plan i dogovoreni datum početka rada.</p>
+        <p>Za uspešan početak su potrebni, ovim redom: osoba koja je kod vas odgovorna za uvođenje, dovoljno vremena pre sezone i dovoljno sređeni matični podaci. Pred sezonu se kreće sa standardnim paketom; posebni zahtevi se rade u kasnijoj fazi.</p>
+      </details>
+      <details>
+        <summary>Da li AgriX zamenjuje knjigovodstveni program (ERP)?</summary>
+        <p>Ne. AgriX vodi operativni tok otkupa: kooperante, otkupna mesta, robu, ambalažu, prevoz, dokumenta, fakture i plaćanja. Knjigovodstvo ostaje u programu koji vaše računovodstvo već koristi.</p>
+      </details>
+      <details>
+        <summary>Šta se dešava kada na otkupnom mestu nema signala?</summary>
+        <p>Mobile Otkupac i dalje unosi otkup. Zapis se čuva na telefonu i šalje centrali kada se veza vrati. Desktop radi na računaru u centrali, a vezu koristi za razmenu sa telefonima i za nove verzije.</p>
+      </details>
+      <details>
+        <summary>Šta nam treba od opreme?</summary>
+        <p>Za Desktop: računar sa Windows-om i Microsoft Excel-om. Za Mobile: telefoni sa savremenim pretraživačem (Android ili iPhone) i štampač za otkupne listove na otkupnom mestu. Tačnu listu dogovaramo prema vašem procesu.</p>
+      </details>
+      <details>
+        <summary>Gde se čuvaju naši podaci?</summary>
+        <p>U Desktop-u su poslovni podaci u radnoj svesci na vašem računaru. U Mobile paketu svaka firma ima svoje odvojeno okruženje za razmenu između telefona i centrale. Više na stranici <a href="bezbednost.html">Bezbednost</a>.</p>
+      </details>
+      <details>
+        <summary>Da li postoji aplikacija za kooperante?</summary>
+        <p>Da — AgriX Gazdinstvo. To je poseban proizvod: kooperant ima svoj nalog, vidi svoju karticu prema vašoj firmi i vodi parcele i radove. Više na stranici <a href="gazdinstvo.html">AgriX Gazdinstvo</a>.</p>
+      </details>
+      <details>
+        <summary>A GlobalGAP?</summary>
+        <p>AgriX čuva podatke koji su osnova za pripremu: parcele, radove, primenu sredstava i sledljivost otkupa. Posebna priprema za GlobalGAP je <strong>na upit, uz potvrdu obima — nije deo standardne ponude</strong> i ne garantuje sertifikaciju. Više na stranici <a href="ggap.html">GlobalGAP priprema</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-<!-- PRICING -->
-<section class="section section--surface" id="paketi"><div class="container">
-  <div class="section__label" style="justify-content:center">Paketi</div>
-  <h2 class="section__title" style="text-align:center">Paketi za različite modele otkupa.</h2>
-  <p style="text-align:center;font-size:0.95rem;color:var(--text-secondary);max-width:640px;margin:0 auto 1rem;line-height:1.7">Svi paketi uključuju pun dokumentacioni tok: otkupni list, otpremnicu, zbirnu otpremnicu, fakturu, kačenje fakture na SEF i izveštaj o sledljivosti.</p>
-  <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);max-width:640px;margin:0 auto 0;line-height:1.7">AgriX Gazdinstvo Lite dolazi uz Basic i Standard — pregled kartice, veze sa otkupom i GIS parcela. Uz Premium dolazi puno AgriX Gazdinstvo za kooperante. Meteo i knjiga polja aktiviraju se kao doplata uz Basic i Standard.</p>
-
-  <div class="pricing-grid">
-
-    <!-- BASIC -->
-    <div class="plan plan--basic">
-      <div class="plan__badge">Basic</div>
-      <h3>Basic</h3>
-      <div class="plan__for">Za manji sistem otkupa koji želi digitalizovan osnovni tok rada.</div>
-      <div class="plan__limit">Do 5 stanica · Do 50 kooperanata</div>
-      <div class="plan__price">499 €<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> / godišnje</span></div>
-      <ul class="plan__features">
-        <li>Unos otkupa na terenu</li>
-        <li>QR identifikacija kooperanta</li>
-        <li>Pun dokumentacioni tok</li>
-        <li>Osnovni pregledi otkupa</li>
-        <li>AgriX Gazdinstvo Lite</li>
-      </ul>
-      <div style="margin-bottom:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
-        <p style="font-size:0.75rem;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem">Dostupno u Standard i Premium</p>
-        <p style="font-size:0.82rem;color:var(--text-light);line-height:1.6">Dispečer · Agrohemija · Napredni pregledi · Automatski izvodi</p>
+<!-- ═══ POZIV ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2 class="display h3">Pogledajte kako AgriX Otkup radi u vašem modelu <em>rada</em>.</h2>
+        <p>Demonstracija prolazi kroz vaša otkupna mesta, dokumenta, ambalažu i put robe do kupca ili hladnjače.</p>
       </div>
-      <a href="#kontakt" class="plan__cta">Počnite sa Basic paketom</a>
-    </div>
-
-    <!-- STANDARD -->
-    <div class="plan plan--featured">
-      <div class="plan__badge">Najbolji izbor</div>
-      <h3>Standard</h3>
-      <div class="plan__for">Pun AgriX Otkup u kontrolisanom obimu za firme koje žele operativnu kontrolu bez viška kompleksnosti.</div>
-      <div class="plan__limit">Do 10 stanica · Do 100 kooperanata</div>
-      <div class="plan__price">999 €<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> / godišnje</span></div>
-      <ul class="plan__features">
-        <li>Sve iz Basic paketa</li>
-        <li>Dispečer modul</li>
-        <li>Izdavanje agrohemije</li>
-        <li>Kupci, fakture i saldo</li>
-        <li>Automatsko razvrstavanje izvoda</li>
-        <li>Management pregledi</li>
-        <li>AgriX Gazdinstvo Lite</li>
-      </ul>
-      <div style="margin-bottom:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
-        <p style="font-size:0.75rem;font-weight:600;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem">Doplata po potrebi</p>
-        <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.6">Meteo · Knjiga polja i agromere · Troškovi i bilans</p>
+      <div class="cta-band__actions">
+        <a href="index.html#kontakt" class="btn btn--gold">Zakažite demonstraciju</a>
+        <a href="#paketi" class="btn btn--ghost">Pogledajte cene</a>
       </div>
-      <a href="#kontakt" class="plan__cta">Izaberite Standard paket</a>
     </div>
+  </div>
+</section>
 
-    <!-- PREMIUM -->
-    <div class="plan plan--premium">
-      <div class="plan__badge">Premium</div>
-      <h3>Premium</h3>
-      <div class="plan__for">Pun sistem bez limita za veće klijente, kompleksnije mreže i širu kontrolu kooperanata.</div>
-      <div class="plan__limit">Neograničen broj stanica i kooperanata</div>
-      <div class="plan__price">Po dogovoru</div>
-      <ul class="plan__features">
-        <li>Sve iz Standard paketa, bez ograničenja</li>
-        <li>Puno AgriX Gazdinstvo za kooperante</li>
-        <li>GIS pregled parcela</li>
-        <li>Meteo po parceli</li>
-        <li>Knjiga polja sa evidencijom tretmana</li>
-        <li>Troškovi proizvodnje</li>
-        <li>Bilans i rezultat sezone</li>
-      </ul>
-      <a href="#kontakt" class="plan__cta">Zatražite Premium ponudu</a>
+<!-- ═══ SOFTVER ZA OTKUP VOĆA ═══ -->
+<section class="section section--warm" id="softver-za-otkup-voca">
+  <div class="container">
+    <div class="seo-text reveal">
+      <h2 class="display h2">Softver za otkup voća za firme koje traže tačnost i <em>kontrolu</em></h2>
+      <p>AgriX Otkup je softver za otkup voća namenjen hladnjačama, otkupnim firmama i organizatorima otkupa: maline, kupine, višnje i drugog voća koje se otkupljuje od kooperanata preko otkupnih mesta. Program povezuje otkupno mesto, prevoz, dokumentaciju, prijem u hladnjači, fakturisanje, SEF i rad sa kooperantima u jednom procesu.</p>
+      <p>Podatak se unosi jednom, tamo gde nastaje, a dokumenti se štampaju iz onoga što je već upisano. Kartice kooperanata, kupaca i otkupnih mesta su uvek ažurne, ambalaža se prati po partneru, a sledljivost vodi od fakture nazad do kooperanta i parcele. AgriX je sedam sezona unapređivan u stvarnom otkupu.</p>
+      <p>Detaljnije o paketima: <a href="desktop.html">AgriX Desktop</a> za centralu otkupa i <a href="mobile.html">AgriX Mobile</a> za otkupna mesta, prevoz i upravu. Za kooperante postoji <a href="gazdinstvo.html">AgriX Gazdinstvo</a>.</p>
     </div>
-
   </div>
+</section>
 
-  <div class="pricing-note">
-    <p style="font-size:0.9rem;font-weight:600;color:var(--forest);margin-bottom:0.4rem">Gazdinstvo Lite je uključeno uz Basic i Standard. Puno Gazdinstvo dolazi uz Premium.</p>
-    <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">Uz Basic i Standard kooperanti dobijaju karticu, veze sa otkupom i GIS pregled parcela. Za meteo, knjigu polja, tretmane, troškove i bilans — aktivira se doplata ili se bira Premium paket.</p>
-  </div>
+</main>
 
-</div></section>
-
-<!-- CTA -->
-<section class="cta-final" id="kontakt"><div class="container"><div class="cta-final__inner">
-  <h2 class="section__title" style="text-align:center">Pogledajte kako AgriX Otkup funkcioniše<br>u vašem modelu rada.</h2>
-  <p class="section__desc">Pokazaćemo vam kako AgriX Otkup povezuje otkup voća, logistiku, sledljivost, dokumentaciju, kooperante, agrohemiju, kupce i management pregled u jednom operativnom sistemu.</p>
-  <div class="cta-final__actions">
-    <a href="mailto:office@agrix.rs" class="btn btn--primary">Zakažite prezentaciju <span class="btn__arrow">→</span></a>
-    <a href="mailto:dusan@agrix.rs" class="btn btn--secondary">Kontaktirajte nas</a>
-  </div>
-  <div class="cta-final__phone">
-    <span class="cta-final__phone-label">Ili pozovite direktno</span>
-    <a href="tel:+381692892162" class="cta-final__phone-link">+381 69 289 21 62</a>
-  </div>
-  <div class="cta-final__contact">
-    <a href="https://www.agrix.rs">www.agrix.rs</a>
-    <a href="mailto:info@agrix.rs">info@agrix.rs</a>
-    <a href="mailto:dusan@agrix.rs">Dušan Miladinović</a>
-  </div>
-</div></div></section>
-
-<!-- SEO BLOK -->
-<div class="seo-block"><div class="seo-block__inner">
-  <h2>Softver za otkup voća za firme koje traže tačnost i kontrolu</h2>
-  <p>AgriX Otkup je softver za otkup voća namenjen hladnjačama, otkupnim firmama i organizatorima otkupa koji žele manje grešaka, bolju sledljivost robe i tačan uvid u dnevni otkup. Sistem povezuje otkupno mesto, transport, dokumentaciju, prijem, fakturisanje, SEF i rad sa kooperantima u jednom procesu. Zahvaljujući jednokratnom unosu podataka, štampi na klik i automatski ažurnim karticama kupaca i dobavljača, otkup postaje pregledniji, tačniji i lakši za upravljanje.</p>
-</div></div>
-
-<!-- FOOTER -->
 <footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand-col">
-      <span class="footer__brand">Agri<span class="green">X</span></span>
-      <div class="footer__products">
-        <span>AgriX Otkup</span>
-        <span>AgriX Gazdinstvo</span>
-        <span>AgriX GGAP</span>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Agri<span>X</span></div>
+        <p class="footer__tag">Softver za otkup voća i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
+      </div>
+      <div>
+        <h4>Proizvod</h4>
+        <ul><li><a href="otkup.html">AgriX Otkup</a></li><li><a href="desktop.html">AgriX Desktop</a></li><li><a href="mobile.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html">AgriX Gazdinstvo</a></li><li><a href="#moduli">Dodatni moduli</a></li><li><a href="#tok">Kako radi</a></li><li><a href="ggap.html">GlobalGAP priprema</a></li><li><a href="bezbednost.html">Bezbednost</a></li></ul>
+      </div>
+      <div>
+        <h4>Firma</h4>
+        <ul><li><a href="o-nama.html">O nama</a></li><li><a href="#uvodjenje">Uvođenje</a></li><li><a href="index.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+      </div>
+      <div>
+        <h4>Pravno</h4>
+        <ul><li><a href="privatnost.html">Politika privatnosti</a></li><li><a href="cookies.html">Politika kolačića</a></li><li><a href="uslovi.html">Uslovi korišćenja</a></li></ul>
       </div>
     </div>
-
-    <div class="footer__meta">
-      © 2026 · Digitalna infrastruktura za savremenu poljoprivredu
-    </div>
-
-    <div class="footer__legal">
-      <a href="privatnost.html">Politika privatnosti</a>
-      <a href="cookies.html">Politika kolačića</a>
-      <a href="uslovi.html">Uslovi korišćenja</a>
-    </div>
+    <div class="footer__bottom"><span>© <span id="year">2026</span> AgriX</span><span>agrix.rs</span></div>
   </div>
 </footer>
 
-<script>
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.benefit, .vstep, .role-card, .reason, .plan').forEach(el => observer.observe(el));
-
-const nav = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-window.addEventListener('scroll', () => {
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) {
-      e.preventDefault();
-      window.scrollTo({
-        top: t.getBoundingClientRect().top + window.pageYOffset - 80,
-        behavior: 'smooth'
-      });
-
-      if (navLinks && navLinks.classList.contains('open')) {
-        navLinks.classList.remove('open');
-        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-      }
-    }
-  });
-});
-
-document.querySelectorAll('.detail-card__toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const card = btn.closest('.detail-card');
-    const isOpen = card.classList.contains('open');
-
-    document.querySelectorAll('.detail-card.open').forEach(c => {
-      c.classList.remove('open');
-      c.querySelector('.detail-card__toggle').setAttribute('aria-expanded', 'false');
-    });
-
-    if (!isOpen) {
-      card.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (nav && !nav.contains(e.target)) {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-}
-</script>
+<script src="js/agrix-icons.js"></script>
+<script src="js/site.js?v=4"></script>
 </body>
 </html>
