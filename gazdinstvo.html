@@ -15,7 +15,8 @@
 .plan.visible { opacity: 1; transform: translateY(0); }
 #paketi .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(260px, 1fr)) !important;
+  grid-template-columns: repeat(2, minmax(260px, 400px)) !important;
+  justify-content: center;
   gap: 1.5rem !important;
   margin-top: 3rem !important;
   align-items: stretch;
@@ -217,10 +218,10 @@
     <h1 class="hero__title" style="font-size:clamp(2.4rem,4.5vw,3.8rem)">Knjiga polja koja nastaje dok radite.</h1>
     <p class="hero__desc">AgriX Gazdinstvo povezuje parcele, tretmane, karencu, lager preparata, troškove i rezultat sezone u jednom sistemu za vođenje proizvodnje.</p>
     <div class="hero__actions">
-      <a href="registracija.html" class="btn btn--primary">Probajte besplatno 14 dana <span class="btn__arrow">→</span></a>
+      <a href="registracija.html" class="btn btn--primary">Probajte besplatno 30 dana <span class="btn__arrow">→</span></a>
       <a href="#kontakt" class="btn btn--secondary">Zakažite prezentaciju</a>
     </div>
-    <p class="hero__microcopy">Bez kartice · Standard funkcionalnost tokom probnog perioda</p>
+    <p class="hero__microcopy">Bez kartice i bez automatske naplate · Basic tokom probnog perioda</p>
   </div>
 </section>
 
@@ -286,8 +287,8 @@
           <span>kao centar pregleda svih aktivnosti i troškova</span>
         </div>
         <div class="comparison-block__number">
-          <strong>14 dana</strong>
-          <span>da probate standard funkcionalnost bez kartice</span>
+          <strong>30 dana</strong>
+          <span>da probate Basic bez kartice i bez automatske naplate</span>
         </div>
       </div>
     </div>
@@ -535,16 +536,16 @@
 <section class="section section--surface" id="paketi"><div class="container">
   <div class="section__label" style="justify-content:center">Paketi</div>
   <h2 class="section__title" style="text-align:center">Izaberite paket za svoj model vođenja proizvodnje.</h2>
-  <p style="text-align:center;font-size:0.95rem;color:var(--text-secondary);max-width:760px;margin:0 auto 0;line-height:1.7">AgriX Gazdinstvo je dostupno kroz tri paketa — od osnovne evidencije do punog operativnog sistema za veće firme i organizatore proizvodnje.</p>
+  <p style="text-align:center;font-size:0.95rem;color:var(--text-secondary);max-width:760px;margin:0 auto 0;line-height:1.7">AgriX Gazdinstvo je dostupno kroz dva paketa: Basic za evidenciju proizvodnje i Pro za punu kontrolu nad proizvodnjom. Cene su godišnje, u evrima i bez PDV-a.</p>
 
-  <div class="pricing-grid" style="grid-template-columns:repeat(3,minmax(260px,1fr));justify-content:center;max-width:none;margin-left:auto;margin-right:auto;gap:1.25rem;">
+  <div class="pricing-grid" style="grid-template-columns:repeat(2,minmax(260px,400px));justify-content:center;max-width:none;margin-left:auto;margin-right:auto;gap:1.25rem;">
     <div class="plan plan--basic">
       <div class="plan__badge">Basic</div>
       <div class="plan__color plan__color--gold"></div>
       <h3>Basic</h3>
       <div class="plan__for">Za manja gazdinstva i korisnike kojima treba osnovna evidencija</div>
-      <div class="plan__limit">1 € / ha godišnje · minimum 19 € godišnje</div>
-      <div class="plan__price">1 € / ha<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> godišnje</span></div>
+      <div class="plan__limit">Proizvođač kupuje direktno</div>
+      <div class="plan__price">19 €<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> godišnje</span><span style="display:block;font-family:var(--font-body);font-size:0.82rem;font-weight:500;color:var(--text-secondary);margin-top:0.4rem">Preko hladnjače ili savetnika: 10 € godišnje</span></div>
       <ul class="plan__features">
         <li>Osnovna evidencija proizvodnje i rada po parceli</li>
         <li>Ručni unos podataka i aktivnosti</li>
@@ -557,12 +558,12 @@
     </div>
 
     <div class="plan plan--featured">
-      <div class="plan__badge">Standard</div>
+      <div class="plan__badge">Pro</div>
       <div class="plan__color plan__color--green"></div>
-      <h3>Standard</h3>
+      <h3>Pro</h3>
       <div class="plan__for">Za firme i proizvođače koji žele punu kontrolu nad proizvodnjom</div>
-      <div class="plan__limit">2 € / ha godišnje · minimum 39 € godišnje</div>
-      <div class="plan__price">2 € / ha<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> godišnje</span></div>
+      <div class="plan__limit">Proizvođač kupuje direktno · uključuje Basic</div>
+      <div class="plan__price">39 €<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> godišnje</span><span style="display:block;font-family:var(--font-body);font-size:0.82rem;font-weight:500;color:var(--text-secondary);margin-top:0.4rem">Preko hladnjače ili savetnika: 20 € godišnje</span></div>
       <ul class="plan__features">
         <li>Knjiga polja i evidencija tretmana</li>
         <li>Parcele, istorija rada i preporučena doza</li>
@@ -573,26 +574,9 @@
       </ul>
       <a href="#kontakt" class="plan__cta">Zakažite prezentaciju</a>
     </div>
-
-    <div class="plan plan--premium">
-      <div class="plan__badge">Premium</div>
-      <div class="plan__color"></div>
-      <h3>Premium</h3>
-      <div class="plan__for">Za velike klijente, organizatore proizvodnje i kompleksne sisteme</div>
-      <div class="plan__limit">Cena po dogovoru</div>
-      <div class="plan__price">Po dogovoru</div>
-      <ul class="plan__features">
-        <li>Za veće timove i naprednije operativne potrebe</li>
-        <li>Prilagođavanje obima sistema i procesa</li>
-        <li>Komercijalni model prema veličini klijenta</li>
-        <li>Podrška za kompleksnije organizacije rada</li>
-        <li>Dogovor prema broju parcela, korisnika i obimu procesa</li>
-      </ul>
-      <a href="#kontakt" class="plan__cta">Kontaktirajte nas</a>
-    </div>
   </div>
 
-  <p style="text-align:center;font-size:0.84rem;color:var(--text-muted);max-width:760px;margin:1.25rem auto 0;line-height:1.7">Standard paket se obračunava po površini u sistemu: <strong>2 € / ha godišnje</strong>, uz <strong>minimum 39 € godišnje</strong>. Premium paket se formira po dogovoru za velike klijente i složenije operativne modele.</p>
+  <p style="text-align:center;font-size:0.84rem;color:var(--text-muted);max-width:760px;margin:1.25rem auto 0;line-height:1.7">Plaća se samo godišnja pretplata. Novi korisnik dobija <strong>30 dana Basic-a besplatno</strong>, bez kartice i bez automatske naplate; uz plaćen Basic, Pro se jednom može probati 30 dana. Niža cena važi za naloge preko hladnjače ili savetnika, a prvih 50 Basic naloga partner dobija bez naknade. Proizvođač ima jedan Pro nalog: ko ga prvi aktivira, taj ga plaća.</p>
 </div></section>
 
 <!-- CTA -->
