@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/agrix.css?v=5">
+<link rel="stylesheet" href="css/agrix.css?v=6">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
@@ -90,58 +90,102 @@
       <h2 class="display h2">Svaki korak polazi od <em>prethodnog</em>.</h2>
       <p class="lead">Otkupni list postaje osnova otpremnice, otpremnica ulazi u zbirnu, zbirna u prijemnicu i fakturu, a uplata se vezuje za dokument na koji se odnosi. Centrala ne usaglašava brojke telefonom.</p>
     </div>
-    <div class="eco__map reveal">
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="qr"></span></span>
-        <span class="eco__step">01</span>
-        <h3 class="eco__name">Kooperant</h3>
-        <p class="eco__hint">Prepoznaje se po QR kartici ili iz liste. Otkup se vezuje za njega i za parcelu.</p>
+    <p class="eco__note reveal"><span class="i" data-ag-icon="doc"></span>Kartice su pravi dokumenti koje program štampa, za izmišljenu firmu i kooperante. Klik otvara ceo dokument.</p>
+    <div class="eco__map eco__map--dok reveal">
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/kartica.png" data-lb="tok" aria-label="01 Kooperant: otvori primer kartice kooperanta" data-lb-title="Kartica kooperanta" data-lb-cap="Sve što je kooperant primio, predao i naplatio, na jednom mestu: revers gajbica, otkupni list i isplata virmanom, sa saldom novca i ambalaže.">
+          <img class="eco__thumb" src="img/dok/kartica-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="qr"></span></span><span class="eco__step">01</span></span>
+            <h3 class="eco__name">Kooperant</h3>
+            <p class="eco__hint">Prepoznaje se po QR kartici ili iz liste. Otkup se vezuje za njega i za parcelu.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Kartica kooperanta</span>
+          </span>
+        </a>
       </article>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="doc"></span></span>
-        <span class="eco__step">02</span>
-        <h3 class="eco__name">Otkupni list</h3>
-        <p class="eco__hint">Na otkupnom mestu samo kooperant, kilogrami i gajbe. Kultura i cena stižu iz centrale, a kooperant dobija odštampan list.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/otkupni-list.png" data-lb="tok" aria-label="02 Otkupni list: otvori primer otkupnog lista" data-lb-title="Otkupni list 1/140726-8" data-lb-cap="Štampa se na otkupnom mestu, u dva primerka. Cena sa PDV nadoknadom, iznos za isplatu i saldo gajbica računaju se sami.">
+          <img class="eco__thumb" src="img/dok/otkupni-list-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="doc"></span></span><span class="eco__step">02</span></span>
+            <h3 class="eco__name">Otkupni list</h3>
+            <p class="eco__hint">Na otkupnom mestu samo kooperant, kilogrami i gajbe. Kultura i cena stižu iz centrale, a kooperant dobija odštampan list.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Otkupni list</span>
+          </span>
+        </a>
       </article>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="truck"></span></span>
-        <span class="eco__step">03</span>
-        <h3 class="eco__name">Otpremnica i prevoz</h3>
-        <p class="eco__hint">Vozač preuzima robu i javlja status: na utovaru, u putu, istovar.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/otpremnica.png" data-lb="tok" aria-label="03 Otpremnica i prevoz: otvori primer otpremnice" data-lb-title="Otpremnica 1/140726-3" data-lb-cap="Nastaje iz otkupnih listova tog dana. Kilogrami, gajbe i vrednost se ne prepisuju.">
+          <img class="eco__thumb" src="img/dok/otpremnica-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="truck"></span></span><span class="eco__step">03</span></span>
+            <h3 class="eco__name">Otpremnica i prevoz</h3>
+            <p class="eco__hint">Vozač preuzima robu i javlja status: na utovaru, u putu, istovar.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Otpremnica</span>
+          </span>
+        </a>
       </article>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="factory"></span></span>
-        <span class="eco__step">04</span>
-        <h3 class="eco__name">Zbirna i prijemnica</h3>
-        <p class="eco__hint">Otpremnice se slažu u zbirnu, a prijem kod kupca ili u hladnjači zatvara tok robe.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/zbirna.png" data-lb="tok" aria-label="04 Zbirna i prijemnica: otvori primere, dva dokumenta" data-lb-title="Zbirna 1/140726-4" data-lb-cap="Zbirna vozača: četiri otkupna lista, otpremnica i prijem u hladnjači, sa parcelama iz kojih roba potiče.">
+          <img class="eco__thumb" src="img/dok/zbirna-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="factory"></span></span><span class="eco__step">04</span></span>
+            <h3 class="eco__name">Zbirna i prijemnica</h3>
+            <p class="eco__hint">Otpremnice se slažu u zbirnu, a prijem kod kupca ili u hladnjači zatvara tok robe.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Zbirna · Prijemnica</span>
+          </span>
+        </a>
+        <a hidden href="img/dok/prijemnica.png" data-lb="tok" data-lb-thumb="img/dok/prijemnica-m.jpg" data-lb-title="Prijemnica PR-1042" data-lb-cap="Prijem u hladnjači po zbirnoj: 640 kg i 214 gajbica, sa cenom i vrednošću za fakturu.">Prijemnica</a>
       </article>
       <div class="eco__core">
         <div class="eco__core-mark">Agri<span>X</span></div>
         <div class="eco__core-tag">jedan zapis<br>od otkupa do izvoda</div>
       </div>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="package"></span></span>
-        <span class="eco__step">05</span>
-        <h3 class="eco__name">Ambalaža i palete</h3>
-        <p class="eco__hint">Gajbice po kooperantu, otkupnom mestu i kupcu: izdato, vraćeno, revers.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/revers.png" data-lb="tok" aria-label="05 Ambalaža i palete: otvori primere, dva dokumenta" data-lb-title="Revers R-0712-1" data-lb-cap="Izdavanje praznih gajbica kooperantu pre berbe. Saldo ambalaže dalje prati svaki otkupni list.">
+          <img class="eco__thumb" src="img/dok/revers-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="package"></span></span><span class="eco__step">05</span></span>
+            <h3 class="eco__name">Ambalaža i palete</h3>
+            <p class="eco__hint">Gajbice po kooperantu, otkupnom mestu i kupcu: izdato, vraćeno, revers.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Revers · Paletni list</span>
+          </span>
+        </a>
+        <a hidden href="img/dok/paletni-list.png" data-lb="tok" data-lb-thumb="img/dok/paletni-list-m.jpg" data-lb-title="Paletni list 91/2026" data-lb-cap="Paleta nosi neto, ambalažu i bruto, i spisak otkupnih listova iz kojih roba može da potiče.">Paletni list</a>
       </article>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="print"></span></span>
-        <span class="eco__step">06</span>
-        <h3 class="eco__name">Faktura</h3>
-        <p class="eco__hint">Nastaje iz prijemnica koje čekaju fakturisanje, a ne iz prepisanih brojeva.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/faktura.png" data-lb="tok" aria-label="06 Faktura: otvori primer fakture" data-lb-title="Faktura 13/2026" data-lb-cap="Faktura nastaje iz prijemnice koja čeka fakturisanje, a ne iz prepisanih brojeva.">
+          <img class="eco__thumb" src="img/dok/faktura-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="print"></span></span><span class="eco__step">06</span></span>
+            <h3 class="eco__name">Faktura</h3>
+            <p class="eco__hint">Nastaje iz prijemnica koje čekaju fakturisanje, a ne iz prepisanih brojeva.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Faktura</span>
+          </span>
+        </a>
       </article>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="bank"></span></span>
-        <span class="eco__step">07</span>
-        <h3 class="eco__name">Izvod i isplate</h3>
-        <p class="eco__hint">Uplata se vezuje za fakturu, a isplata kooperantu za njegovu karticu.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/specifikacija-isplata.png" data-lb="tok" aria-label="07 Izvod i isplate: otvori primere, dva dokumenta" data-lb-title="Specifikacija isplata kooperantima" data-lb-cap="Pregled pre plaćanja: po svakom otkupnom listu ukupno, već isplaćeno, otvoreno i iznos za nalog.">
+          <img class="eco__thumb" src="img/dok/specifikacija-isplata-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="bank"></span></span><span class="eco__step">07</span></span>
+            <h3 class="eco__name">Izvod i isplate</h3>
+            <p class="eco__hint">Uplata se vezuje za fakturu, a isplata kooperantu za njegovu karticu.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Specifikacija · Nalozi za banku</span>
+          </span>
+        </a>
+        <a hidden href="img/dok/nalozi-banka.png" data-lb="tok" data-lb-thumb="img/dok/nalozi-banka-m.jpg" data-lb-title="Nalozi za banku (CSV)" data-lb-cap="Fajl za uvoz u elektronsko bankarstvo: račun, iznos i poziv na broj otkupnog lista za svakog kooperanta. Ovde otvoren u Excelu.">Nalozi za banku</a>
       </article>
-      <article class="eco__node">
-        <span class="eco__icon"><span class="i" data-ag-icon="trace"></span></span>
-        <span class="eco__step">08</span>
-        <h3 class="eco__name">Pregled i sledljivost</h3>
-        <p class="eco__hint">Od fakture nazad do otkupnog lista i kooperanta. Uz Mobile, uprava vidi sezonu na telefonu.</p>
+      <article class="eco__node eco__node--dok">
+        <a class="eco__doc" href="img/dok/sledljivost.png" data-lb="tok" aria-label="08 Pregled i sledljivost: otvori primer sledljivosti" data-lb-title="Sledljivost otkupnog lista 1/140726-8" data-lb-cap="Od jednog otkupnog lista do otpremnice, zbirne, prijemnice, fakture i palete, sa parcelom porekla.">
+          <img class="eco__thumb" src="img/dok/sledljivost-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="eco__body">
+            <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="trace"></span></span><span class="eco__step">08</span></span>
+            <h3 class="eco__name">Pregled i sledljivost</h3>
+            <p class="eco__hint">Od fakture nazad do otkupnog lista i kooperanta. Uz Mobile, uprava vidi sezonu na telefonu.</p>
+            <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Sledljivost</span>
+          </span>
+        </a>
       </article>
     </div>
     <p class="eco__foot reveal">Isti tok radi u <strong>Desktop</strong> paketu iz centrale, a u <strong>Mobile</strong> paketu prvi koraci nastaju na terenu.</p>
@@ -527,6 +571,6 @@
 </footer>
 
 <script src="js/agrix-icons.js"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

@@ -349,6 +349,67 @@ button.dw__nav:hover:not(.is-active) { background: var(--shell-soft); }
 .eco__foot { text-align: center; margin-top: 2.6rem; font-size: .92rem; color: rgba(247,244,238,0.6); }
 .eco__foot strong { color: var(--gold); font-weight: 600; }
 
+/* ── Kako radi: kartice su pravi dokumenti (index-r #tok) ──────────── */
+.eco__note { display: flex; align-items: center; justify-content: center; gap: .5rem; max-width: 640px; margin: -1.4rem auto 2.2rem; text-align: center; font-size: .84rem; line-height: 1.5; color: rgba(247,244,238,0.62); }
+.eco__note .i { --is: 16px; flex: none; color: var(--gold); }
+.eco__map--dok { max-width: 1040px; }
+.eco__node--dok { padding: 0; overflow: hidden; align-items: stretch; text-align: left; background: #fff; }
+.eco__node--dok:hover { background: #fff; }
+.eco__doc { position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; color: var(--cream); text-decoration: none; border-radius: inherit; outline: none; }
+.eco__doc:focus-visible { box-shadow: inset 0 0 0 3px var(--gold); }
+.eco__thumb { position: absolute; top: 0; left: 0; z-index: -2; width: 100%; height: auto; transform-origin: 50% 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.eco__doc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,22,10,0) 22%, rgba(15,22,10,0.62) 40%, rgba(15,22,10,0.92) 54%, rgba(15,22,10,0.97) 100%); }
+.eco__node--dok:hover .eco__thumb, .eco__doc:focus-visible .eco__thumb { transform: scale(1.05); }
+.eco__head { display: flex; align-items: center; gap: .55rem; margin-bottom: .35rem; }
+.eco__node--dok .eco__icon { width: 32px; height: 32px; margin: 0; }
+.eco__node--dok .eco__icon .i { --is: 17px; }
+.eco__node--dok .eco__step { margin: 0; }
+.eco__body { display: flex; flex-direction: column; padding: 1rem 1.15rem 1.1rem; }
+.eco__node--dok .eco__name { margin-bottom: .35rem; }
+.eco__node--dok .eco__hint { color: rgba(247,244,238,0.76); }
+.eco__docs { align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; margin-top: .75rem; padding: .32rem .75rem .32rem .55rem; border-radius: 999px; background: var(--gold); color: var(--forest); font-size: .72rem; font-weight: 600; letter-spacing: .02em; transition: background .25s, transform .25s; }
+.eco__docs .i { --is: 14px; }
+.eco__node--dok:hover .eco__docs, .eco__doc:focus-visible .eco__docs { background: var(--cream); transform: translateX(2px); }
+
+/* ── pregled dokumenta preko celog ekrana ([data-lb], js/site.js) ──── */
+html.lb-open { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(9,13,7,0.97); color: var(--cream); opacity: 0; transition: opacity .2s; }
+.lb[hidden] { display: none; }
+.lb.is-on { opacity: 1; }
+.lb__bar { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1rem .6rem 1.5rem; }
+.lb__meta { flex: 1; min-width: 0; }
+.lb__count { font-size: .68rem; font-weight: 700; letter-spacing: .16em; color: var(--gold); }
+.lb__title { margin: .15rem 0 .2rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.2; color: var(--cream); }
+.lb__cap { max-width: 78ch; font-size: .86rem; line-height: 1.5; color: rgba(247,244,238,0.72); }
+.lb__btn { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(247,244,238,0.2); border-radius: 50%; background: rgba(247,244,238,0.07); color: var(--cream); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.lb__btn[hidden] { display: none; }
+.lb__btn:hover { background: var(--gold); border-color: var(--gold); color: var(--forest); }
+.lb__btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.lb__btn svg { width: 20px; height: 20px; }
+.lb__btn .i { --is: 20px; }
+.lb__nav { position: absolute; top: 50%; margin-top: -23px; }
+.lb__prev { left: 1.1rem; }
+.lb__next { right: 1.1rem; }
+.lb__stage { position: relative; overflow: hidden; touch-action: none; cursor: zoom-in; }
+.lb.is-zoom .lb__stage { cursor: grab; }
+.lb.is-zoom .lb__stage:active { cursor: grabbing; }
+.lb__img { position: absolute; left: 0; top: 0; max-width: none; background: #fff; border-radius: 3px; box-shadow: 0 24px 70px rgba(0,0,0,0.55); transform-origin: 0 0; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform; transition: opacity .2s; }
+.lb__spin { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid rgba(247,244,238,0.18); border-top-color: var(--gold); border-radius: 50%; opacity: 0; animation: lb-spin .8s linear infinite; pointer-events: none; }
+.lb.is-loading .lb__spin { opacity: 1; }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+.lb__foot { padding: .5rem 1rem 1rem; text-align: center; font-size: .74rem; color: rgba(247,244,238,0.5); }
+
+@media (max-width: 760px) {
+  .lb__bar { padding: .75rem .75rem .5rem 1rem; }
+  .lb__title { font-size: 1.05rem; }
+  .lb__cap { font-size: .78rem; }
+  .lb__img { border-radius: 0; box-shadow: none; }
+  .lb__nav { top: auto; bottom: .7rem; margin-top: 0; }
+  .lb__prev { left: .8rem; }
+  .lb__next { right: .8rem; }
+  .lb__foot { display: flex; align-items: center; justify-content: center; min-height: 66px; padding: .5rem 4.2rem .7rem; }
+}
+
 /* ── uloge (tabovi + telefon) ─────────────────────────────────────── */
 .roles { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .roles .section__head { margin-bottom: 2rem; }
@@ -632,6 +693,8 @@ kbd.k { display: inline-block; font: 700 .7rem var(--font-body); color: var(--fo
   .stage__label--desk, .stage--solo .stage__label--desk { position: relative; top: auto; left: auto; margin: 0 0 .8rem; box-shadow: var(--shadow-sm); }
   .stage__label--phone { display: none; }
   .eco__map { grid-template-columns: 1fr; }
+  .eco__doc { min-height: 270px; }
+  .eco__note { margin-top: -1rem; }
   .eco__core { grid-row: auto; grid-column: auto; order: -1; }
   .eco__node:nth-of-type(n) { grid-column: auto; grid-row: auto; }
   .vstep__phones .phone { width: 200px; }
