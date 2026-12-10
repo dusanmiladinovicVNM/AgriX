@@ -20,7 +20,7 @@
 <link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/agrix.css?v=9">
+<link rel="stylesheet" href="css/agrix.css?v=10">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
@@ -85,11 +85,14 @@
   <div class="nav__inner">
     <a class="nav__brand" href="index-r.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
     <ul class="nav__links" id="navLinks">
-      <li><a href="otkup-r.html">Otkup</a></li>
-      <li><a href="desktop-r.html" aria-current="page">Desktop</a></li>
-      <li><a href="mobile-r.html">Mobile</a></li>
+      <li class="nav__has-sub"><a href="otkup-r.html" class="is-section">Otkup<svg class="nav__caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+        <ul class="nav__sub">
+          <li><a href="desktop-r.html" aria-current="page">Desktop</a></li>
+          <li><a href="mobile-r.html">Mobile</a></li>
+        </ul>
+      </li>
       <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
-      <li><a href="index-r.html#paketi">Cene</a></li>
+      <li><a href="otkup-r.html#paketi">Cene</a></li>
       <li><a href="o-nama-r.html">O nama</a></li>
       <li><a href="index-r.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
     </ul>
@@ -110,7 +113,7 @@
       <p class="lead">Dokumenta otkupa, kooperanti, ambalaža, fakture, izveštaji i sledljivost u programu na računaru u vašoj kancelariji. Samostalno i kompletno rešenje — Mobile paket možete dodati kasnije, nad istim podacima.</p>
       <div class="hero__actions">
         <a href="index-r.html#kontakt" class="btn btn--primary">Zakažite demonstraciju <span class="i" data-ag-icon="arrow"></span></a>
-        <a href="index-r.html#paketi" class="btn btn--secondary">Uporedite pakete</a>
+        <a href="otkup-r.html#paketi" class="btn btn--secondary">Uporedite pakete</a>
       </div>
       <ul class="hero__facts">
         <li><span class="i" data-ag-icon="monitor"></span>Windows i Microsoft Excel</li>
@@ -329,11 +332,11 @@
       </div>
       <div>
         <h4>Proizvod</h4>
-        <ul><li><a href="otkup-r.html">AgriX Otkup</a></li><li><a href="desktop-r.html">AgriX Desktop</a></li><li><a href="mobile-r.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html">AgriX Gazdinstvo</a></li><li><a href="index-r.html#moduli">Dodatni moduli</a></li><li><a href="index-r.html#tok">Kako radi</a></li><li><a href="ggap.html">GlobalGAP priprema</a></li><li><a href="bezbednost-r.html">Bezbednost</a></li></ul>
+        <ul><li><a href="otkup-r.html">AgriX Otkup</a></li><li><a href="desktop-r.html">AgriX Desktop</a></li><li><a href="mobile-r.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html">AgriX Gazdinstvo</a></li><li><a href="otkup-r.html#moduli">Dodatni moduli</a></li><li><a href="otkup-r.html#tok">Kako radi</a></li><li><a href="ggap.html">GlobalGAP priprema</a></li><li><a href="bezbednost-r.html">Bezbednost</a></li></ul>
       </div>
       <div>
         <h4>Firma</h4>
-        <ul><li><a href="o-nama-r.html">O nama</a></li><li><a href="index-r.html#uvodjenje">Uvođenje</a></li><li><a href="index-r.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+        <ul><li><a href="o-nama-r.html">O nama</a></li><li><a href="otkup-r.html#uvodjenje">Uvođenje</a></li><li><a href="index-r.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
       </div>
       <div>
         <h4>Pravno</h4>

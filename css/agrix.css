@@ -792,3 +792,34 @@ kbd.k { display: inline-block; font: 700 .7rem var(--font-body); color: var(--fo
 .section--white .fit__col--yes { background: var(--cream); }
 .paths--3 .path { padding: 2.1rem 1.7rem 1.8rem; }
 .paths--3 .path__name { font-size: 1.85rem; }
+/* ── krovna pocetna: pet dokumenata, meni sa paketima ── */
+.path__price + .path__price { margin-top: .55rem; }
+.path__req a { color: var(--forest); font-weight: 600; }
+.cmp-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--forest); text-align: center; margin: 2.6rem 0 1.2rem; }
+.dok5 { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.dok5__card { display: flex; flex-direction: column; height: 100%; background: rgba(15,22,10,0.55); border: 1px solid rgba(247,244,238,0.1); border-radius: 14px; overflow: hidden; color: var(--cream); text-decoration: none; transition: transform .2s, border-color .2s; }
+.dok5__card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.dok5__card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; background: #fff; }
+.dok5__body { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem 1.05rem; }
+.dok5__head { display: flex; align-items: center; justify-content: space-between; color: var(--gold); }
+.dok5__head .i { --is: 18px; }
+.dok5__step { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+.dok5__name { font-size: 1rem; font-weight: 600; color: var(--cream); }
+.dok5__hint { font-size: .82rem; line-height: 1.5; color: rgba(247,244,238,0.72); }
+.dok5__more { text-align: center; margin-top: 1.8rem; }
+.on-dark .dok5__more .link-arrow { color: var(--gold-light); }
+@media (max-width: 1100px) { .dok5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .dok5 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; -webkit-overflow-scrolling: touch; } .dok5__item { scroll-snap-align: start; } }
+.nav__has-sub { position: relative; }
+.nav__caret { width: 10px; height: 10px; margin-left: .3rem; vertical-align: 1px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nav__sub { position: absolute; top: 100%; left: -1rem; min-width: 11rem; list-style: none; margin: 0; padding: .45rem 0; background: var(--cream); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; z-index: 2; }
+.nav__has-sub:hover > .nav__sub, .nav__has-sub:focus-within > .nav__sub { opacity: 1; visibility: visible; transform: none; }
+.nav__sub a { display: block; padding: .55rem 1rem !important; }
+.nav__sub a::after { display: none; }
+.nav__links a.is-section { color: var(--forest); }
+@media (max-width: 1100px) {
+  .nav__sub { position: static; opacity: 1; visibility: visible; transform: none; min-width: 0; padding: 0 0 0 1rem; background: none; border: 0; box-shadow: none; border-radius: 0; }
+  .nav__sub a { padding: .8rem 0 !important; }
+  .nav__caret { display: none; }
+}
+.home .section, .home .cta-split { padding-top: clamp(3.2rem, 5.5vw, 4.6rem); padding-bottom: clamp(3.2rem, 5.5vw, 4.6rem); }
