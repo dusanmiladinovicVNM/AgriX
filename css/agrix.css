@@ -810,16 +810,29 @@ kbd.k { display: inline-block; font: 700 .7rem var(--font-body); color: var(--fo
 .on-dark .dok5__more .link-arrow { color: var(--gold-light); }
 @media (max-width: 1100px) { .dok5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .dok5 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; -webkit-overflow-scrolling: touch; } .dok5__item { scroll-snap-align: start; } }
-.nav__has-sub { position: relative; }
-.nav__caret { width: 10px; height: 10px; margin-left: .3rem; vertical-align: 1px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.nav__sub { position: absolute; top: 100%; left: -1rem; min-width: 11rem; list-style: none; margin: 0; padding: .45rem 0; background: var(--cream); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; z-index: 2; }
-.nav__has-sub:hover > .nav__sub, .nav__has-sub:focus-within > .nav__sub { opacity: 1; visibility: visible; transform: none; }
-.nav__sub a { display: block; padding: .55rem 1rem !important; }
-.nav__sub a::after { display: none; }
+/* Otkup + paketi: Desktop i Mobile stalno vidljivi uz Otkup */
+.nav__has-sub { display: flex; align-items: center; gap: .65rem; }
+.nav__sub { display: flex; list-style: none; margin: 0; padding: 3px; gap: 2px; background: var(--cream-warm); border: 1px solid var(--border-strong); border-radius: 999px; }
+.nav__links .nav__sub a { display: block; padding: .34rem .85rem; border-radius: 999px; font-size: .74rem; font-weight: 600; color: var(--text-secondary); }
+.nav__links .nav__sub a::after { display: none; }
+.nav__links .nav__sub a:hover { background: var(--white); color: var(--forest); }
+.nav__links .nav__sub a[aria-current="page"] { background: var(--forest); color: var(--cream); }
 .nav__links a.is-section { color: var(--forest); }
+.nav__links a.is-section::after { transform: scaleX(1); }
 @media (max-width: 1100px) {
-  .nav__sub { position: static; opacity: 1; visibility: visible; transform: none; min-width: 0; padding: 0 0 0 1rem; background: none; border: 0; box-shadow: none; border-radius: 0; }
-  .nav__sub a { padding: .8rem 0 !important; }
-  .nav__caret { display: none; }
+  .nav__has-sub { display: block; }
+  .nav__sub { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .7rem 0 .4rem; padding: 0; background: none; border: 0; }
+  .nav__links li .nav__sub a:not(.btn) { padding: .75rem .9rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--white); font-size: .8rem; text-align: center; }
+  .nav__links li .nav__sub a[aria-current="page"] { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+}
 }
 .home .section, .home .cta-split { padding-top: clamp(3.2rem, 5.5vw, 4.6rem); padding-bottom: clamp(3.2rem, 5.5vw, 4.6rem); }
+/* /otkup: dva paketa u heroju */
+.hero__pkgs { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 1.8rem; }
+.pkg-chip { display: flex; align-items: center; gap: .85rem; min-width: 270px; padding: .9rem 1.1rem; background: var(--white); border: 1px solid var(--border-strong); border-radius: 14px; color: var(--forest); text-decoration: none; text-align: left; transition: border-color .2s, transform .15s, box-shadow .2s; }
+.pkg-chip:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.pkg-chip > .i:first-child { --is: 26px; color: var(--accent); }
+.pkg-chip > .i:last-child { --is: 16px; margin-left: auto; color: var(--text-muted); }
+.pkg-chip strong { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.1; }
+.pkg-chip small { display: block; margin-top: .2rem; font-size: .82rem; color: var(--text-secondary); }
+@media (max-width: 640px) { .pkg-chip { min-width: 0; width: 100%; } }
