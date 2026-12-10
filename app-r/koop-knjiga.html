@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=1">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=1">
+<link rel="stylesheet" href="../css/pwa-app.css?v=2">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="koop-knjiga"><div class="pwa has-koop-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
@@ -17,7 +17,7 @@
     <div class="header-left">
         <div class="header-brand">
             <img id="headerBrandLogo" src="../img/AgriX-Gazdinstvo-Logo-Final.png" alt="AgriX Gazdinstvo" class="header-brand-logo">
-            <span class="header-sub" id="headerInfo">Kooperant: Milan Petrović</span>
+            <span class="header-sub" id="headerInfo">Kooperant: Vesna Đorđević</span>
         </div>
     </div>
     <div class="header-actions">
@@ -51,36 +51,34 @@
                 <div class="form-row knjiga-filters-row">
                     <div class="form-group mb-0">
                         <label for="kpParcelaSel">Parcela</label>
-                        <select id="kpParcelaSel"><option value="" selected="">-- Sve parcele --</option><option value="PAR-0311">1247/3 — Malina</option><option value="PAR-0312">1251 — Malina</option></select>
+                        <select id="kpParcelaSel"><option value="" selected="">-- Sve parcele --</option><option value="PAR-00141">312/2 — Malina</option></select>
                     </div>
                     <div class="form-group mb-0">
-                        <label for="kpSezona">Sezona</label>
-                        <select id="kpSezona">
-                            <option value="" selected="">Tekuća</option>
-                        </select>
+                        <span class="knjiga-godina-label">Godina</span>
+                        <div class="knjiga-godina" id="kpGodina">2026 (1.1.–31.12.)</div>
                     </div>
                 </div>
             </div>
             <div class="knjiga-kpi-grid" id="knjigaKpiGrid">
                 <div class="knjiga-kpi-card">
                     <div class="knjiga-kpi-label">Proizvodnja</div>
-                    <div class="knjiga-kpi-value kp-pos" id="knjigaKpiProizvodnja">+315.000</div>
+                    <div class="knjiga-kpi-value kp-pos" id="knjigaKpiProizvodnja">+60.680</div>
                 </div>
                 <div class="knjiga-kpi-card">
                     <div class="knjiga-kpi-label">Agrohemija</div>
-                    <div class="knjiga-kpi-value kp-neg" id="knjigaKpiAgrohemija">-3.920</div>
+                    <div class="knjiga-kpi-value kp-neg" id="knjigaKpiAgrohemija">-4.970</div>
                 </div>
                 <div class="knjiga-kpi-card">
                     <div class="knjiga-kpi-label">Troškovi</div>
-                    <div class="knjiga-kpi-value kp-neg" id="knjigaKpiTroskovi">-24.000</div>
+                    <div class="knjiga-kpi-value kp-neg" id="knjigaKpiTroskovi">-8.400</div>
                 </div>
                 <div class="knjiga-kpi-card">
                     <div class="knjiga-kpi-label">Radni sati</div>
-                    <div class="knjiga-kpi-value" id="knjigaKpiRadniSati">12h 30min</div>
+                    <div class="knjiga-kpi-value" id="knjigaKpiRadniSati">9h 30min</div>
                 </div>
                 <div class="knjiga-kpi-card knjiga-kpi-card--result">
                     <div class="knjiga-kpi-label">Rezultat</div>
-                    <div class="knjiga-kpi-value" id="knjigaKpiRezultat">+287.080</div>
+                    <div class="knjiga-kpi-value" id="knjigaKpiRezultat">+47.310</div>
                 </div>
             </div>
             <div class="knjiga-subnav">
@@ -106,7 +104,7 @@
                         </div>
                     </div>
                     <div id="kpSummary">
-        <div class="kp-section-title">Sve parcele — pregled</div>
+        <div class="kp-section-title">Sve parcele — 2026</div>
         <table class="kp-summary-table">
             <tbody><tr>
                 <th>Parcela</th>
@@ -116,24 +114,18 @@
                 <th style="text-align:right;">Rezultat</th>
             </tr>
             <tr>
-                <td>1247/3 Malina</td>
-                <td style="text-align:right;color:var(--success);">315.000</td>
-                <td style="text-align:right;color:var(--danger);">2.720</td>
-                <td style="text-align:right;color:var(--danger);">24.000</td>
-                <td style="text-align:right;font-weight:600;color:var(--success);">288.280</td>
-            </tr><tr>
-                <td>1251 Malina</td>
-                <td style="text-align:right;color:var(--success);">0</td>
-                <td style="text-align:right;color:var(--danger);">1.200</td>
-                <td style="text-align:right;color:var(--danger);">0</td>
-                <td style="text-align:right;font-weight:600;color:var(--danger);">-1.200</td>
+                <td>312/2 Malina</td>
+                <td style="text-align:right;color:var(--success);">60.680</td>
+                <td style="text-align:right;color:var(--danger);">4.970</td>
+                <td style="text-align:right;color:var(--danger);">8.400</td>
+                <td style="text-align:right;font-weight:600;color:var(--success);">47.310</td>
             </tr>
             <tr class="kp-row-total">
                 <td>UKUPNO</td>
-                <td style="text-align:right;">315.000</td>
-                <td style="text-align:right;">3.920</td>
-                <td style="text-align:right;">24.000</td>
-                <td style="text-align:right;color:var(--success);">287.080</td>
+                <td style="text-align:right;">60.680</td>
+                <td style="text-align:right;">4.970</td>
+                <td style="text-align:right;">8.400</td>
+                <td style="text-align:right;color:var(--success);">47.310</td>
             </tr>
         </tbody></table>
     </div>
@@ -164,7 +156,8 @@
         <span class="bottom-nav-label">Više</span>
     </button>
 </div>
+<div class="toast" id="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
 </div></div>
-<script src="../js/pwa-screen.js?v=1"></script>
+<script src="../js/pwa-screen.js?v=2"></script>
 </body>
 </html>

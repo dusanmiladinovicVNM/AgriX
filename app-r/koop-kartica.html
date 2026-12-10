@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=1">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=1">
+<link rel="stylesheet" href="../css/pwa-app.css?v=2">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="koop-kartica"><div class="pwa has-koop-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
@@ -17,7 +17,7 @@
     <div class="header-left">
         <div class="header-brand">
             <img id="headerBrandLogo" src="../img/AgriX-Gazdinstvo-Logo-Final.png" alt="AgriX Gazdinstvo" class="header-brand-logo">
-            <span class="header-sub" id="headerInfo">Kooperant: Milan Petrović</span>
+            <span class="header-sub" id="headerInfo">Kooperant: Vesna Đorđević</span>
         </div>
     </div>
     <div class="header-actions">
@@ -38,130 +38,64 @@
             <div class="kartica-hero kartica-hero--simple">
                 <div class="kartica-hero-text">
                     <div class="kartica-eyebrow">Finansijska kartica</div>
-                    <h1 class="kartica-title" id="karticaName">Milan Petrović</h1>
+                    <h1 class="kartica-title" id="karticaName">Vesna Đorđević</h1>
                     <div class="kartica-subline">
                         ID kooperanta:
-                        <span id="karticaID">KOOP-0142</span>
+                        <span id="karticaID">KOOP-00141</span>
                     </div>
                 </div>
             </div>
             <div class="kartica-summary-grid">
                 <div class="kartica-summary-card">
-                    <div class="kartica-summary-label">Zaduženje</div>
-                    <div class="kartica-summary-value is-danger" id="karticaZaduzenje">126.800</div>
+                    <div class="kartica-summary-label">Vrednost robe</div>
+                    <div class="kartica-summary-value" id="karticaZaduzenje">60.680</div>
+                    <div class="kartica-summary-sub">otkup i doplate ove godine, RSD</div>
                 </div>
                 <div class="kartica-summary-card">
-                    <div class="kartica-summary-label">Razduženje</div>
-                    <div class="kartica-summary-value is-success" id="karticaRazduzenje">315.000</div>
+                    <div class="kartica-summary-label">Primljeno</div>
+                    <div class="kartica-summary-value" id="karticaRazduzenje">60.680</div>
+                    <div class="kartica-summary-sub">isplate i agrohemija ove godine, RSD</div>
                 </div>
                 <div class="kartica-summary-card kartica-summary-card--saldo">
-                    <div class="kartica-summary-label">Trenutni saldo</div>
-                    <div class="kartica-summary-value" id="karticaSaldo">188.200</div>
+                    <div class="kartica-summary-label">Saldo</div>
+                    <div class="kartica-summary-value" id="karticaSaldo">0</div>
+                    <div class="kartica-summary-sub" id="karticaSaldoZnacenje">Izmireno</div>
                 </div>
             </div>
             <div class="kartica-table-card">
                 <div class="kartica-table-top">
                     <div>
                         <div class="kartica-table-title">Stavke kartice</div>
-                        <div class="kartica-table-subtitle">Pregled svih knjiženja i stanja</div>
+                        <div class="kartica-table-subtitle">Najnovije prvo · + otkup i doplata · − isplata i agrohemija</div>
                     </div>
                 </div>
                 <div id="karticaList" class="kartica-list">
             <div class="kartica-row">
                 <div class="kartica-docblock">
-                    <div class="kartica-doc">AGR 1/200526-4</div>
-                    <div class="kartica-date">2026-05-20</div>
+                    <div class="kartica-doc">IZV-0720</div>
+                    <div class="kartica-date">2026-07-20</div>
                 </div>
-                <div class="kartica-opis">Agrohemija: folijarno đubrivo, 5 l</div>
-                <div class="kartica-amount kartica-amount--zad is-danger">
-                    6.800
-                </div>
-                <div class="kartica-amount kartica-amount--raz ">
-                    —
-                </div>
-                <div class="kartica-amount kartica-amount--saldo is-saldo">
-                    -6.800
-                </div>
+                <div class="kartica-opis">Virman Firma</div>
+                <div class="kartica-amount kartica-amount--promena">−60.680</div>
+                <div class="kartica-amount kartica-amount--saldo is-saldo">0</div>
             </div>
             <div class="kartica-row">
                 <div class="kartica-docblock">
-                    <div class="kartica-doc">OTK 1/250626-11</div>
-                    <div class="kartica-date">2026-06-25</div>
-                </div>
-                <div class="kartica-opis">Otkup Malina Vilamet, 168 kg</div>
-                <div class="kartica-amount kartica-amount--zad ">
-                    —
-                </div>
-                <div class="kartica-amount kartica-amount--raz is-success">
-                    70.560
-                </div>
-                <div class="kartica-amount kartica-amount--saldo is-saldo">
-                    63.760
-                </div>
-            </div>
-            <div class="kartica-row">
-                <div class="kartica-docblock">
-                    <div class="kartica-doc">OTK 1/020726-9</div>
-                    <div class="kartica-date">2026-07-02</div>
-                </div>
-                <div class="kartica-opis">Otkup Malina Vilamet, 204 kg</div>
-                <div class="kartica-amount kartica-amount--zad ">
-                    —
-                </div>
-                <div class="kartica-amount kartica-amount--raz is-success">
-                    85.680
-                </div>
-                <div class="kartica-amount kartica-amount--saldo is-saldo">
-                    149.440
-                </div>
-            </div>
-            <div class="kartica-row">
-                <div class="kartica-docblock">
-                    <div class="kartica-doc">ISP 1/050726-2</div>
-                    <div class="kartica-date">2026-07-05</div>
-                </div>
-                <div class="kartica-opis">Isplata na tekući račun</div>
-                <div class="kartica-amount kartica-amount--zad is-danger">
-                    120.000
-                </div>
-                <div class="kartica-amount kartica-amount--raz ">
-                    —
-                </div>
-                <div class="kartica-amount kartica-amount--saldo is-saldo">
-                    29.440
-                </div>
-            </div>
-            <div class="kartica-row">
-                <div class="kartica-docblock">
-                    <div class="kartica-doc">OTK 1/090726-15</div>
-                    <div class="kartica-date">2026-07-09</div>
-                </div>
-                <div class="kartica-opis">Otkup Malina Vilamet, 192 kg</div>
-                <div class="kartica-amount kartica-amount--zad ">
-                    —
-                </div>
-                <div class="kartica-amount kartica-amount--raz is-success">
-                    80.640
-                </div>
-                <div class="kartica-amount kartica-amount--saldo is-saldo">
-                    110.080
-                </div>
-            </div>
-            <div class="kartica-row">
-                <div class="kartica-docblock">
-                    <div class="kartica-doc">OTK 1/140726-20</div>
+                    <div class="kartica-doc">1/140726-8</div>
                     <div class="kartica-date">2026-07-14</div>
                 </div>
-                <div class="kartica-opis">Otkup Malina Vilamet, 186 kg</div>
-                <div class="kartica-amount kartica-amount--zad ">
-                    —
+                <div class="kartica-opis">Malina Vilamet I 148,00 kg / Parcela: PAR-00141</div>
+                <div class="kartica-amount kartica-amount--promena">+60.680</div>
+                <div class="kartica-amount kartica-amount--saldo is-saldo">+60.680</div>
+            </div>
+            <div class="kartica-row">
+                <div class="kartica-docblock">
+                    <div class="kartica-doc">R-0712-1</div>
+                    <div class="kartica-date">2026-07-10</div>
                 </div>
-                <div class="kartica-amount kartica-amount--raz is-success">
-                    78.120
-                </div>
-                <div class="kartica-amount kartica-amount--saldo is-saldo">
-                    188.200
-                </div>
+                <div class="kartica-opis">Ambalaža: Revers, Izdato (Gajbica x 60)</div>
+                <div class="kartica-amount kartica-amount--promena is-nula">—</div>
+                <div class="kartica-amount kartica-amount--saldo is-saldo">0</div>
             </div>
         </div>
             </div>
@@ -190,7 +124,8 @@
         <span class="bottom-nav-label">Više</span>
     </button>
 </div>
+<div class="toast" id="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
 </div></div>
-<script src="../js/pwa-screen.js?v=1"></script>
+<script src="../js/pwa-screen.js?v=2"></script>
 </body>
 </html>

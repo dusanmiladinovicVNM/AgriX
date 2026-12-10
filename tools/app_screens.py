@@ -25,7 +25,7 @@ OUT = 'app-r'
 PAGES = ['video-mobile-r.html']
 FONTS = ('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600'
          '&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap')
-VER = '1'
+VER = '2'
 
 # Aplikacija pise datum otkupnog lista kroz toLocaleDateString('sr-RS'), koji
 # daje cirilicu, dok je sve ostalo latinica. Na sajtu se prikazuje latinicom.

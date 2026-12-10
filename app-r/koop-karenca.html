@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=380">
+<meta name="robots" content="noindex, nofollow">
+<title>AgriX Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/pwa-app.css?v=2">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
+</head>
+<body class="pwa-host">
+<div class="pwa-dev" data-app="koop-karenca"><div class="pwa has-koop-bottom-nav" data-version="1.0.0-C001" data-scroll="483">
+<div class="header">
+    <div class="header-left">
+        <div class="header-brand">
+            <img id="headerBrandLogo" src="../img/AgriX-Gazdinstvo-Logo-Final.png" alt="AgriX Gazdinstvo" class="header-brand-logo">
+            <span class="header-sub" id="headerInfo">Kooperant: Vesna Đorđević</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <span class="sync-badge sync-online" id="syncBadge">ONLINE</span>
+        <button data-action="show-qr-profile" class="header-btn" type="button" aria-label="Prikaži moj QR">
+            <span data-ag-icon="qr" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg></span>
+        </button>
+        <button data-action="logout" class="header-btn" type="button" aria-label="Odjavi se">
+            <span data-ag-icon="arrow-left" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
+        </button>
+    </div>
+</div>
+<div class="tab-bar" id="tabBar">
+</div>
+<div class="tab-content active" id="tab-agromere">
+    <section class="radovi-screen">
+        <div class="radovi-shell">
+            <div class="radovi-hero">
+                <div class="radovi-hero-top">
+                    <div>
+                        <div class="radovi-eyebrow">Operativa gazdinstva</div>
+                        <h1 class="radovi-title">Radovi</h1>
+                        <div class="radovi-subline">Tretmani, evidencija rada, oprema i kalendar</div>
+                    </div>
+                    <button class="radovi-primary-btn" type="button" data-action="radovi-open-new">
+                        + Novi rad
+                    </button>
+                </div>
+            </div>
+            <div class="radovi-subnav">
+                <button class="radovi-subnav-btn active" type="button" data-action="show-radovi-section" data-section="tretmani">            
+                    Tretmani
+                </button>
+                <button class="radovi-subnav-btn" type="button" data-action="show-radovi-section" data-section="istorija">
+                    Evidencija
+                </button>
+                <button class="radovi-subnav-btn" type="button" data-action="show-radovi-section" data-section="oprema">
+                    Oprema
+                </button>
+                <button class="radovi-subnav-btn" type="button" data-action="show-radovi-section" data-section="kalendar">
+                    Kalendar
+                </button>
+            </div>
+            <div class="radovi-section active" id="radovi-section-tretmani">
+                <div class="radovi-section-card">
+                    <div class="radovi-section-head">
+                        <div>
+                            <div class="radovi-section-title">Novi tretman / rad</div>
+                            <div class="radovi-section-subtitle">Parcela, mera i preparat</div>
+                        </div>
+                    </div>
+                    <div class="radovi-default-oprema" id="radoviDefaultOpremaBar">
+                        <div class="radovi-default-oprema-title">Oprema za ovaj rad</div>
+                        <div class="radovi-default-oprema-list">
+                            <span class="radovi-default-oprema-chip" id="radoviDefaultTraktorChip">🚜 Traktor nije izabran</span>
+                            <span class="radovi-default-oprema-chip" id="radoviDefaultPrskalicaChip">💨 Prskalica nije izabrana</span>
+                            <span class="radovi-default-oprema-chip" id="radoviDefaultOstaloChip">🧰 Bez dodatne opreme</span>
+                        </div>
+                    </div>
+                    <div id="radoviFormAnchor"></div>
+                    <div id="agroStep1" style="display: block;">
+                        <div class="agro-geo-banner manual" id="agroGeoBanner">
+                            📍 Izaberite parcelu ili dozvolite GPS pristup
+                        </div>
+                        <div class="form-group">
+                            <label for="agroParcelaSel">Parcela</label>
+                            <select id="agroParcelaSel"><option value="">-- Izaberi parcelu --</option><option value="PAR-00141" selected="">312/2 — Malina (0.42 ha)</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="agroDatum">Datum rada</label>
+                            <input type="date" id="agroDatum" value="2026-07-22" min="2026-07-19" max="2026-07-22">
+                        </div>
+                        <div class="agro-meteo-strip" id="agroMeteoStrip" hidden="" style="display: flex;"><span id="agroMeteoTemp">—</span><span id="agroMeteoWind">—</span><span id="agroMeteoHumidity">—</span><span id="agroMeteoPrecip">—</span><span id="agroMeteoVreme">Nema meteo podataka</span></div>
+                        <div class="agro-karenca-warn visible" id="agroKarencaWarn">
+                            <div style="font-weight:700;margin-bottom:4px;" id="agroKarencaNaslov">🚫 KARENCA AKTIVNA</div>
+                            <div id="agroKarencaText"><strong>Fungicid protiv sive truleži</strong> — tretman 2026-07-20<br>Berba dozvoljena: <strong>24.07.2026.</strong> (još 2 dana)</div>
+                        </div>
+                        <div class="eyebrow">
+                            Izaberite meru
+                        </div>
+                        <div class="agro-mera-grid">
+                            <button type="button" class="agro-mera-btn" data-action="select-agro-mera" data-mera="Zastita">🛡️ Zaštita</button>
+                            <button type="button" class="agro-mera-btn" data-action="select-agro-mera" data-mera="Prihrana">🌱 Prihrana</button>
+                            <button type="button" class="agro-mera-btn" data-action="select-agro-mera" data-mera="Rezidba">✂️ Rezidba</button>
+                            <button type="button" class="agro-mera-btn" data-action="select-agro-mera" data-mera="Zalivanje">💧 Zalivanje</button>
+                            <button type="button" class="agro-mera-btn disabled" id="agroBerbaBtn" data-action="select-agro-mera" data-mera="Berba">🍎 Berba</button>
+                            <div></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="agroNapomena">Napomena (opciono)</label>
+                            <input type="text" id="agroNapomena" placeholder="Detalji..." value="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<div class="bottom-nav role-kooperant visible" id="koopBottomNav">
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="home">
+        <span class="bottom-nav-icon i" data-ag-icon="home" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9Z"></path></svg></span>
+        <span class="bottom-nav-label">Pregled</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="parcele">
+        <span class="bottom-nav-icon i" data-ag-icon="map" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"></path><path d="M9 4v14M15 6v14"></path></svg></span>
+        <span class="bottom-nav-label">Parcele</span>
+    </button>
+    <button type="button" class="bottom-nav-btn active" data-action="role-nav-tab" data-tab="agromere">
+        <span class="bottom-nav-icon i" data-ag-icon="tractor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3l1-6h5l3 4h3v2"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="17" r="3"></circle></svg></span>
+        <span class="bottom-nav-label">Radovi</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="knjigapolja">
+        <span class="bottom-nav-icon i" data-ag-icon="clipboard" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2"></rect><path d="M9 5a3 3 0 0 1 6 0M9 11h6M9 15h6"></path></svg></span>
+        <span class="bottom-nav-label">Knjiga</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-action="role-nav-tab" data-tab="more">
+        <span class="bottom-nav-icon i" data-ag-icon="more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.75"></circle><circle cx="12" cy="12" r="1.75"></circle><circle cx="19" cy="12" r="1.75"></circle></svg></span>
+        <span class="bottom-nav-label">Više</span>
+    </button>
+</div>
+<div class="toast" id="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
+</div></div>
+<script src="../js/pwa-screen.js?v=2"></script>
+</body>
+</html>

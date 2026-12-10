@@ -1,381 +1,194 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr-Latn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AgriX GGAP — GlobalGAP priprema bez dodatnog unosa podataka</title>
-<meta name="description" content="AgriX GGAP koristi stvarne podatke iz proizvodnje, sledljivosti i dokumentacije kako bi firma tokom cele sezone videla stanje spremnosti svoje mreže kooperanata.">
+<title>AgriX GGAP — priprema za GlobalGAP, pilot uz AgriX Otkup</title>
+<meta name="description" content="AgriX GGAP je modul AgriX Otkupa u pilot fazi: GGAP oznaka parcele, sledljivost do parcele porekla i tretmani iz knjige polja. Na upit, uz potvrdu obima — nije deo standardne ponude.">
+<meta property="og:title" content="AgriX GGAP — pilot uz AgriX Otkup">
+<meta property="og:description" content="Priprema za GlobalGAP iz podataka koje firma već vodi: sledljivost do parcele, GGAP oznaka parcele i tretmani kooperanata.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://agrix.rs/ggap">
+<meta property="og:url" content="https://agrix.rs/ggap">
+<meta property="og:image" content="https://agrix.rs/img/AgriX-Logo-Final_Novi.png">
+<meta name="theme-color" content="#1E2D14">
+<link rel="icon" type="image/png" href="img/AgriX-Logo-Final_Novi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="otkup.css">
-<style>
-.reposition {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 3rem;
-  align-items: start;
-}
-.reposition__lead { max-width: 660px; }
-.reposition__lead .section__desc { max-width: none; }
-.reposition__lead p + p { margin-top: 1.15rem; }
-.reposition__cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-.reposition-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.45s, transform 0.45s, border-color 0.2s, box-shadow 0.2s;
-}
-.reposition-card.visible { opacity: 1; transform: translateY(0); }
-.reposition-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-.reposition-card__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--forest);
-  color: var(--gold);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-}
-.reposition-card h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--forest);
-  margin-bottom: 0.45rem;
-}
-.reposition-card p {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-@media (max-width: 900px) {
-  .reposition { grid-template-columns: 1fr; gap: 2rem; }
-}
-</style>
-</head>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKky2F7i6C.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agrix.css?v=12">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-XH29X0DRCG');
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AgriX",
+      "item": "https://agrix.rs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AgriX Otkup",
+      "item": "https://agrix.rs/otkup"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GGAP pilot",
+      "item": "https://agrix.rs/ggap"
+    }
+  ]
+}
+</script>
+</head>
 <body>
-<!-- NAV -->
-<nav class="nav" id="nav"><div class="nav__inner">
-  <a class="nav__brand nav__brand--logo" href="index.html" aria-label="AgriX početna">
-    <img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" class="nav__logo">
-  </a>
-  <ul class="nav__links" id="navLinks">
-    <li><a href="otkup.html">Otkup</a></li>
-    <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
-    <li><a class="active" href="ggap.html">GGAP</a></li>
-    <li><a href="o-nama.html">O nama</a></li>
-    <li><a href="#kontakt" class="nav__cta">Kontakt</a></li>
-  </ul>
-  <button class="nav__mobile" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
-  </button>
-</div></nav>
 
-<!-- HERO -->
-<section class="hero hero--center">
-  <div class="hero__bg"></div><div class="hero__grid"></div>
-  <div class="hero__inner">
-    <div class="hero__badge"><span class="hero__badge-dot"></span>AgriX GGAP</div>
-    <h1 class="hero__title" style="font-size:clamp(2.4rem,4.5vw,3.8rem)">GlobalGAP priprema bez dodatnog unosa podataka.</h1>
-    <p class="hero__desc">AgriX GGAP koristi stvarne podatke iz proizvodnje, sledljivosti i dokumentacije kako bi firma tokom cele sezone videla stanje spremnosti svoje mreže kooperanata.</p>
-    <div class="hero__actions">
-      <a href="#kontakt" class="btn btn--primary">Zakažite prezentaciju <span class="btn__arrow">→</span></a>
-      <a href="#kako-radi" class="btn btn--secondary">Kako funkcioniše</a>
+<nav class="nav" id="nav" aria-label="Glavna navigacija">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
+    <ul class="nav__links" id="navLinks">
+      <li class="nav__has-sub"><a href="otkup.html">Otkup</a>
+        <ul class="nav__sub">
+          <li><a href="desktop.html">Desktop</a></li>
+          <li><a href="mobile.html">Mobile</a></li>
+        </ul>
+      </li>
+      <li><a href="gazdinstvo.html">Gazdinstvo</a></li>
+      <li><a href="otkup.html#paketi">Cene</a></li>
+      <li><a href="o-nama.html">O nama</a></li>
+      <li><a href="index.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero hero--page">
+  <div class="container">
+    <div class="hero__lede">
+      <span class="eyebrow"><a href="otkup.html">AgriX Otkup</a> · GGAP pilot</span>
+      <h1 class="display h1">Priprema za GlobalGAP iz podataka koje već <em>vodite</em>.</h1>
+      <p class="lead">AgriX GGAP je modul AgriX Otkupa u pilot fazi. Nije deo standardne ponude: nudimo ga hladnjačama koje već rade u AgriX Otkupu, kao kontrolisan pilot, uz potvrdu obima pre početka.</p>
+      <div class="hero__actions">
+        <a href="index.html#kontakt" class="btn btn--primary">Zakažite demonstraciju <span class="i" data-ag-icon="arrow"></span></a>
+        <a href="otkup.html" class="btn btn--secondary">Pogledajte AgriX Otkup</a>
+      </div>
+      <ul class="hero__facts">
+        <li><span class="i" data-ag-icon="info"></span>Na upit, uz potvrdu obima — nije deo standardne ponude</li>
+        <li><span class="i" data-ag-icon="coin"></span>Od 1.000 € godišnje po pravnom licu</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- REPOSITIONING -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Jedan sistem</div>
-  <div class="reposition">
-    <div class="reposition__lead">
-      <h2 class="section__title" style="max-width:580px">GGAP nije poseban administrativni svet.</h2>
-      <p class="section__desc">AgriX GGAP ne traži da sve unosite ponovo. Kada su Otkup i Gazdinstvo već u sistemu, GGAP koristi postojeće podatke o sledljivosti, parcelama, tretmanima i dokumentima kao osnovu za pripremu za kontrolu.</p>
-      <p class="section__desc">To znači manje naknadnog skupljanja papira, manje paralelnih evidencija i više sigurnosti da je mreža spremna kada dođe vreme za proveru.</p>
-    </div>
-    <div class="reposition__cards">
-      <div class="reposition-card">
-        <div class="reposition-card__num">1</div>
-        <h3>Bez novog unosa</h3>
-        <p>Podaci koji već nastaju u radu postaju osnova za pripremu.</p>
-      </div>
-      <div class="reposition-card">
-        <div class="reposition-card__num">2</div>
-        <h3>Bez paralelnih tabela</h3>
-        <p>Sledljivost, parcele, tretmani i dokumenti ostaju povezani u istom sistemu.</p>
-      </div>
-      <div class="reposition-card">
-        <div class="reposition-card__num">3</div>
-        <h3>Bez stresa pred kontrolu</h3>
-        <p>Priprema traje tokom cele sezone, ne tek u poslednjim danima.</p>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- KORISTI -->
-<section class="section"><div class="container">
-  <div class="section__label">Koristi</div>
-  <h2 class="section__title">Šta dobijate sa AgriX GGAP.</h2>
-  <div class="benefits-grid">
-    <div class="benefit"><div class="benefit__num">01</div><h3>Pripremu koja traje tokom cele sezone</h3><p>Usklađenost ne počinje kada kontrola postane hitna. Podaci se prate i povezuju kontinuirano.</p></div>
-    <div class="benefit"><div class="benefit__num">02</div><h3>Manje naknadnog skupljanja dokumentacije</h3><p>Dokumentacija ne dolazi iz fascikli, poruka i tabela, već iz sistema koji već prati rad i sledljivost.</p></div>
-    <div class="benefit"><div class="benefit__num">03</div><h3>Jasniji pregled spremnosti mreže</h3><p>Firma vidi gde je evidencija potpuna, a gde postoje praznine koje treba zatvoriti pre kontrole.</p></div>
-    <div class="benefit"><div class="benefit__num">04</div><h3>Vezu između sledljivosti i proizvodnje</h3><p>Kada je potrebno, vidi se i šta je rađeno na parceli sa koje roba potiče.</p></div>
-    <div class="benefit"><div class="benefit__num">05</div><h3>Manje operativnog stresa pred audit</h3><p>Priprema se ne svodi na poslednje dane i vanrednu mobilizaciju tima.</p></div>
-    <div class="benefit"><div class="benefit__num">06</div><h3>Više sigurnosti sa standardizovanim tržištima</h3><p>AgriX GGAP daje firmi bolju osnovu za rad sa kupcima i tržištima gde su sledljivost i usklađenost obavezni.</p></div>
-  </div>
-</div></section>
-
-<!-- KAKO FUNKCIONIŠE -->
-<section class="section section--surface" id="kako-radi"><div class="container">
-  <div class="section__label">Proces</div>
-  <h2 class="section__title" style="max-width:480px">Kako funkcioniše AgriX GGAP.</h2>
-  <div class="vsteps">
-    <div class="vstep" style="grid-template-columns:1fr">
-      <div class="vstep__text"><div class="vstep__num">1</div><h3>Sistem koristi podatke koji već nastaju u radu</h3><p>Proizvodnja, tretmani, inputi, otkup i sledljivost ostaju povezani kroz iste kooperante i parcele.</p></div>
-    </div>
-    <div class="vstep" style="grid-template-columns:1fr">
-      <div class="vstep__text"><div class="vstep__num">2</div><h3>Dokumentacija se formira iz stvarnih evidencija</h3><p>Umesto naknadnog prepisivanja, sistem koristi postojeće podatke kao osnovu za pripremu.</p></div>
-    </div>
-    <div class="vstep" style="grid-template-columns:1fr">
-      <div class="vstep__text"><div class="vstep__num">3</div><h3>Firma vidi stanje spremnosti mreže</h3><p>Pregled pokazuje gde je sve uredno i gde treba dopuniti evidenciju ili dokumente.</p></div>
-    </div>
-    <div class="vstep" style="grid-template-columns:1fr">
-      <div class="vstep__text"><div class="vstep__num">4</div><h3>Kontrola dolazi na pripremljen sistem</h3><p>Kada je vreme za proveru, ključni tragovi, dokumenti i izveštaji već postoje u sistemu.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- DETALJNE SEKCIJE -->
-<section class="section"><div class="container">
-  <div class="section__label">Detaljnije</div>
-  <h2 class="section__title" style="max-width:500px">Saznajte više o svakom delu sistema.</h2>
-  <div class="detail-grid">
-
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🔍</div><div><div class="detail-card__title">Sledljivost kao osnova usklađenosti</div><div class="detail-card__sub">Od prijemnice i zbirne do parcele i tretmana</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX GGAP koristi sledljivost kao operativnu osnovu pripreme. Za svaku zbirnu otpremnicu ili prijemnicu sistem povezuje robu sa kooperantom, parcelom, tokom otkupa i prijemom.</p>
-        <p>Kada je potrebno, uz osnovni izveštaj o sledljivosti dostupan je i dodatni izveštaj sa tretmanima i agrotehničkim merama vezanim za parcelu porekla. Time usklađenost dobija stvarni trag, a ne samo formalnu dokumentaciju.</p>
-        <div class="detail-card__minis">
-          <div class="detail-card__mini"><h4>Izveštaj o sledljivosti</h4><p>Pregled porekla robe, povezanih dokumenata i toka kroz sistem.</p></div>
-          <div class="detail-card__mini"><h4>Tretmani i agromere</h4><p>Dodatni pregled aktivnosti vezanih za konkretnu parcelu.</p></div>
-          <div class="detail-card__mini"><h4>Spremno za proveru</h4><p>Ključni podaci dostupni odmah, bez ručnog sastavljanja.</p></div>
+<!-- ═══ ŠTA POSTOJI DANAS ═══ -->
+<section class="section section--forest on-dark" id="danas">
+  <div class="container">
+    <div class="roles">
+      <div>
+        <div class="section__head reveal">
+          <span class="eyebrow eyebrow--gold">Šta postoji danas</span>
+          <h2 class="display h2">Od fakture nazad do parcele i njene <em>oznake</em>.</h2>
+          <p class="lead">Ovo AgriX Otkup i AgriX Gazdinstvo već rade, bez GGAP modula. Pilot polazi od ovih podataka, a ne od nove evidencije.</p>
         </div>
-      </div></div>
+        <ul class="checks reveal">
+          <li><span class="i" data-ag-icon="check"></span><span><strong>GGAP oznaka parcele</strong> u šifarniku parcela; kooperant je vidi uz svoju parcelu u Gazdinstvu.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Sledljivost do parcele porekla:</strong> od fakture i palete preko prijemnice, zbirne i otpremnice do otkupnog lista, kooperanta i parcele, sa kolonom GGAP.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Tretmani iz knjige polja:</strong> kooperant ih upisuje u Gazdinstvu, a stižu u centralu sa parcelom, preparatom, količinom i datumom.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Karenca na otkupu:</strong> roba sa parcele pod karencom traži potvrdu otkupca, a potvrda ostaje uz otkup.</span></li>
+        </ul>
+      </div>
+      <div class="roles__device reveal" style="width:min(420px,100%)">
+        <script type="application/json" id="lbOznake">{"otk": ["1/140726-8", "otkupni list", "#e3a008"], "otp": ["1/140726-3", "otpremnica", "#16a34a"], "zbr": ["1/140726-4", "zbirna", "#2563eb"], "prj": ["PR-1042", "prijemnica", "#ea580c"], "fak": ["13/2026", "faktura", "#9333ea"], "pal": ["91/2026", "paleta", "#0891b2"], "rev": ["R-0712-1", "revers", "#92400e"], "koop": ["Vesna Đorđević", "šifra KOOP-00141", "#db2777"]}</script>
+        <a class="dok5__card" href="img/dok/sledljivost.png?v=5" data-lb="ggap" data-lb-mark="otk:0.5537,0.1526,0.0719,0.0322|otk:0.1481,0.2825,0.0788,0.0358|otk:0.1481,0.4291,0.0775,0.0286|otp:0.1481,0.4648,0.0775,0.0286|zbr:0.1481,0.4982,0.0781,0.0358|prj:0.1481,0.5364,0.0563,0.0286|fak:0.1481,0.5733,0.0575,0.0274|pal:0.1475,0.6091,0.0206,0.0274|koop:0.2913,0.4291,0.0838,0.0286|koop:0.6275,0.2861,0.0856,0.0286|koop:0.0225,0.7521,0.0844,0.0274" data-lb-title="Sledljivost otkupnog lista 1/140726-8" data-lb-cap="Od otkupnog lista do otpremnice, zbirne, prijemnice, fakture i palete, sa parcelom porekla: 312/2, malina, 0,42 ha, GGAP: DA." aria-label="Sledljivost sa GGAP oznakom parcele: otvori primer">
+          <img src="img/dok/sledljivost-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+          <span class="dok5__body"><span class="dok5__head"><span class="i" data-ag-icon="trace"></span><span class="dok5__step">A4</span></span><span class="dok5__name">Sledljivost sa GGAP oznakom</span><span class="dok5__hint">Primer iz programa, izmišljena firma i kooperanti. Klik otvara ceo dokument.</span></span>
+        </a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🌐</div><div><div class="detail-card__title">Mreža kooperanata pod kontrolom</div><div class="detail-card__sub">Priprema cele mreže, ne samo pojedinačnih slučajeva</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>Najveći izazov nije pripremiti jednog proizvođača, već videti stanje cele mreže. AgriX GGAP daje firmi pregled spremnosti kooperanata kroz povezane podatke iz proizvodnje, inputa, sledljivosti i dokumentacije.</p>
-        <div class="detail-card__minis">
-          <div class="detail-card__mini"><h4>Pregled po kooperantu</h4><p>Šta postoji, šta nedostaje i gde su praznine u evidenciji.</p></div>
-          <div class="detail-card__mini"><h4>Pregled po parceli</h4><p>Veza između robe, porekla i proizvodnih aktivnosti.</p></div>
-          <div class="detail-card__mini"><h4>Pregled na nivou mreže</h4><p>Uvid u ukupnu spremnost sistema, ne samo pojedinačnih dokumenata.</p></div>
-        </div>
-      </div></div>
+<!-- ═══ KAKO IDE PILOT ═══ -->
+<section class="section section--warm" id="pilot">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Kako ide pilot</span>
+      <h2 class="display h2">Prvo obim, pa <em>rad</em>.</h2>
+      <p class="lead">Šta GGAP modul radi za vašu firmu ne piše na ovoj strani, nego u potvrdi obima: koje evidencije i izveštaje traži vaš sertifikacioni plan, šta se radi u pilotu i do kada.</p>
     </div>
+    <ol class="steps reveal">
+      <li><h3>Razgovor o sertifikaciji</h3><p>Prolazimo kroz vaš plan za GlobalGAP: kooperante, parcele, kulture i šta kontrola traži.</p></li>
+      <li><h3>Potvrda obima</h3><p>Pismeno dogovaramo šta pilot pokriva, rok i cenu. Bez potvrde obima pilot ne počinje.</p></li>
+      <li><h3>Pilot na delu mreže</h3><p>Modul radi nad podacima koje već vodite u AgriX Otkupu i Gazdinstvu, na dogovorenom broju kooperanata.</p></li>
+      <li><h3>Odluka posle pilota</h3><p>Posle sezone zajedno procenjujemo rezultat i dogovaramo da li i kako se nastavlja.</p></li>
+    </ol>
+    <div class="note reveal"><span class="i" data-ag-icon="info"></span><p><strong>Za koga i po kojoj ceni:</strong> samo za hladnjače koje već rade u AgriX Otkupu. Od 1.000 € godišnje po pravnom licu, bez PDV-a; jedna cena pokriva sve GGAP kooperante tog pravnog lica. Na upit, uz potvrdu obima — nije deo standardne ponude. Modul ne garantuje sertifikaciju.</p></div>
+  </div>
+</section>
 
-    <div class="detail-card detail-card--wide">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🔗</div><div><div class="detail-card__title">Kada je povezano sa Otkup i Gazdinstvo</div><div class="detail-card__sub">AgriX GGAP je najjači na stvarnim podacima</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>Kada je AgriX GGAP povezan sa AgriX Otkup i AgriX Gazdinstvo, firma dobija najpotpuniji sloj usklađenosti. Otkup daje sledljivost robe i dokumentacije, Gazdinstvo daje podatke o parcelama, tretmanima i inputima, a GGAP ih povezuje u pregled spremnosti za kontrolu.</p>
-        <p>GGAP tada nije poseban administrativni svet, već logičan nastavak rada koji se već vodi u sistemu.</p>
-      </div></div>
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2 class="display h3">Razgovarajmo o vašoj <em>sertifikaciji</em>.</h2>
+        <p>Na demonstraciji pokazujemo sledljivost do parcele i knjigu polja kooperanta, a o pilotu razgovaramo posle toga.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="index.html#kontakt" class="btn btn--gold">Zakažite demonstraciju</a>
+        <a href="gazdinstvo.html" class="btn btn--ghost">Pogledajte Gazdinstvo</a>
+      </div>
     </div>
-
   </div>
-</div></section>
+</section>
 
-<!-- ULOGE -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Uloge</div>
-  <h2 class="section__title" style="max-width:520px">Jedan sistem za ljude koji rade i ljude koji proveravaju.</h2>
-  <div class="roles-grid">
-    <div class="role-card"><div class="role-card__icon">🌱</div><h3>Operativa</h3><p>Unosi podatke kroz svakodnevni rad — na parceli, u otkupu i u dokumentaciji.</p></div>
-    <div class="role-card"><div class="role-card__icon">📊</div><h3>Management</h3><p>Vidi stanje mreže, nivo urednosti evidencije i spremnost za proveru.</p></div>
-    <div class="role-card"><div class="role-card__icon">🛡️</div><h3>Kontrola</h3><p>Dobija jasnije, povezane i proverljive podatke bez improvizacije pred audit.</p></div>
-  </div>
-</div></section>
+</main>
 
-<!-- ZAŠTO BIRAJU -->
-<section class="section"><div class="container">
-  <div class="section__label">Rezultat</div>
-  <h2 class="section__title">Zašto firme biraju AgriX GGAP.</h2>
-  <div class="reasons-grid">
-    <div class="reason"><h3>Priprema traje tokom cele sezone</h3><p>Ne svodi se na poslednje dane pred proveru.</p></div>
-    <div class="reason"><h3>Dokumentacija nastaje iz rada</h3><p>Manje prepisivanja, manje skupljanja papira i manje praznina u evidenciji.</p></div>
-    <div class="reason"><h3>Sledljivost dobija puni kontekst</h3><p>Roba se povezuje sa poreklom, parcelom i proizvodnim aktivnostima.</p></div>
-    <div class="reason"><h3>Mreža kooperanata postaje preglednija</h3><p>Firma vidi stanje spremnosti cele mreže, ne samo pojedinačnih dokumenata.</p></div>
-    <div class="reason"><h3>Audit dolazi na pripremljen sistem</h3><p>Ne na haotično skupljene fascikle.</p></div>
-  </div>
-</div></section>
-
-<!-- KOME JE NAMENJEN -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Za koga je</div>
-  <h2 class="section__title" style="max-width:580px">Kome je namenjen AgriX GGAP.</h2>
-  <p style="font-size:1rem;color:var(--text-secondary);line-height:1.8;max-width:680px;margin-top:1.5rem">Za hladnjače, izvoznike, organizatore proizvodnje i firme sa mrežom kooperanata koje žele da pripremu za GlobalGAP vode kroz stvarne podatke iz rada, a ne kroz naknadno skupljanje dokumentacije.</p>
-</div></section>
-
-<!-- CTA -->
-<section class="cta-final" id="kontakt"><div class="container"><div class="cta-final__inner">
-  <h2 class="section__title" style="text-align:center">Pogledajte kako AgriX GGAP funkcioniše<br>u vašem modelu rada.</h2>
-  <p class="section__desc">Pokazaćemo vam kako AgriX GGAP koristi stvarne podatke iz proizvodnje, sledljivosti i dokumentacije da biste imali jasniji pregled spremnosti mreže kooperanata.</p>
-  <div class="cta-final__actions">
-    <a href="mailto:office@agrix.rs" class="btn btn--primary">Zakažite prezentaciju <span class="btn__arrow">→</span></a>
-    <a href="mailto:dusan@agrix.rs" class="btn btn--secondary">Kontaktirajte nas</a>
-  </div>
-  <div class="cta-final__phone">
-    <span class="cta-final__phone-label">Ili pozovite direktno</span>
-    <a href="tel:+381692892162" class="cta-final__phone-link">+381 69 289 21 62</a>
-  </div>
-  <div class="cta-final__contact">
-    <a href="https://www.agrix.rs">www.agrix.rs</a>
-    <a href="mailto:info@agrix.rs">info@agrix.rs</a>
-    <a href="mailto:dusan@agrix.rs">Dušan Miladinović</a>
-  </div>
-</div></div></section>
-
-<!-- SEO BLOK -->
-<div class="seo-block"><div class="seo-block__inner">
-  <h2>GlobalGAP priprema bez dodatnog unosa podataka</h2>
-  <p>AgriX GGAP je sistem za pripremu za GlobalGAP namenjen hladnjačama, izvoznicima i firmama sa mrežom kooperanata. Sistem koristi stvarne podatke iz sledljivosti, proizvodnje i dokumentacije kako bi firma tokom cele sezone imala pregled spremnosti mreže. To znači manje naknadnog skupljanja papira, manje paralelnih evidencija i više sigurnosti kada dođe vreme za proveru.</p>
-</div></div>
-
-<!-- FOOTER -->
 <footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand-col">
-      <span class="footer__brand">Agri<span class="green">X</span></span>
-      <div class="footer__products">
-        <span>AgriX Otkup</span>
-        <span>AgriX Gazdinstvo</span>
-        <span>AgriX GGAP</span>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Agri<span>X</span></div>
+        <p class="footer__tag">Softver za otkup voća i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
+      </div>
+      <div>
+        <h4>Proizvod</h4>
+        <ul><li><a href="otkup.html">AgriX Otkup</a></li><li><a href="desktop.html">AgriX Desktop</a></li><li><a href="mobile.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html">AgriX Gazdinstvo</a></li><li><a href="otkup.html#moduli">Dodatni moduli</a></li><li><a href="otkup.html#tok">Kako radi</a></li><li><a href="ggap.html" aria-current="page">GGAP pilot</a></li><li><a href="bezbednost.html">Bezbednost</a></li></ul>
+      </div>
+      <div>
+        <h4>Firma</h4>
+        <ul><li><a href="o-nama.html">O nama</a></li><li><a href="otkup.html#uvodjenje">Uvođenje</a></li><li><a href="index.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+      </div>
+      <div>
+        <h4>Pravno</h4>
+        <ul><li><a href="privatnost.html">Politika privatnosti</a></li><li><a href="cookies.html">Politika kolačića</a></li><li><a href="uslovi.html">Uslovi korišćenja</a></li></ul>
       </div>
     </div>
-
-    <div class="footer__meta">
-      © 2026 · Digitalna infrastruktura za savremenu poljoprivredu
-    </div>
-
-    <div class="footer__legal">
-      <a href="privatnost.html">Politika privatnosti</a>
-      <a href="cookies.html">Politika kolačića</a>
-      <a href="uslovi.html">Uslovi korišćenja</a>
-    </div>
+    <div class="footer__bottom"><span>© <span id="year">2026</span> AgriX</span><span>agrix.rs</span></div>
   </div>
 </footer>
 
-<script>
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.benefit, .vstep, .detail-card, .role-card, .reason, .mini-card').forEach(el => observer.observe(el));
-
-const nav = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-window.addEventListener('scroll', () => {
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) {
-      e.preventDefault();
-      window.scrollTo({
-        top: t.getBoundingClientRect().top + window.pageYOffset - 80,
-        behavior: 'smooth'
-      });
-
-      if (navLinks && navLinks.classList.contains('open')) {
-        navLinks.classList.remove('open');
-        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-      }
-    }
-  });
-});
-
-document.querySelectorAll('.detail-card__toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const card = btn.closest('.detail-card');
-    const isOpen = card.classList.contains('open');
-
-    document.querySelectorAll('.detail-card.open').forEach(c => {
-      c.classList.remove('open');
-      c.querySelector('.detail-card__toggle').setAttribute('aria-expanded', 'false');
-    });
-
-    if (!isOpen) {
-      card.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (nav && !nav.contains(e.target)) {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-}
-</script>
+<script src="js/agrix-icons.js"></script>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>

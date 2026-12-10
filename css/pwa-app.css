@@ -1,4 +1,4 @@
-/* GENERISANO -- ne menjati rucno. tools/pwa_css.py iz otkupapp-pwa e1587367
+/* GENERISANO -- ne menjati rucno. tools/pwa_css.py iz otkupapp-pwa 532915d9
    (src/styles: base, layout, components, components_v2, features-otkup, features-vozac, features-management, features-kooperant). Pravila su ogranicena na .pwa. */
 /* ---- base.css ---- */
 .pwa{--forest: #1E2D14;
@@ -326,13 +326,13 @@
     align-items: center;
     gap: 6px;}
 .pwa .dp-plan-actions button .i{--is: 14px;}
-.pwa .bottom-nav-icon.i,.pwa .bottom-nav-btn .i,.pwa .more-menu-icon .i,.pwa .mgmt-dash-quicklink-icon .i{--is: 22px;}
-.pwa .bottom-nav-btn,.pwa .more-menu-item,.pwa .mgmt-dash-quicklink{gap: 6px;}
+.pwa .bottom-nav-icon.i,.pwa .bottom-nav-btn .i,.pwa .more-menu-icon .i{--is: 22px;}
+.pwa .bottom-nav-btn,.pwa .more-menu-item{gap: 6px;}
 .pwa .icon-inline-btn{display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;}
-.pwa .icon-inline-btn .i,.pwa .btn-primary .i,.pwa .btn-secondary .i,.pwa .more-menu-icon .i,.pwa .mgmt-dash-quicklink-icon .i{flex-shrink: 0;}
+.pwa .icon-inline-btn .i,.pwa .btn-primary .i,.pwa .btn-secondary .i,.pwa .more-menu-icon .i{flex-shrink: 0;}
 .pwa .btn-primary.icon-inline-btn,.pwa .btn-secondary.icon-inline-btn{width: 100%;}
 .pwa .qr-scan-btn{display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background: var(--primary-light); color: white; border: none; border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 14px;}
 .pwa .qr-scan-btn:active{background: var(--primary-dark);}
@@ -2855,31 +2855,103 @@
     color: #1e40af;}
 .pwa .mgmt-dash-status.zavrseno{background: #d1fae5;
     color: #065f46;}
-.pwa .mgmt-dash-quicklinks{padding: 12px 16px 16px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;}
-.pwa .mgmt-dash-quicklink{display: flex;
-    align-items: center;
+.pwa .mgmt-pocetna{display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: #fff;
-    padding: 12px;
+    align-items: start;}
+.pwa .mgmt-pocetna__brojke{display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px 16px 0;}
+.pwa .mgmt-pocetna__vrednost{font-size: 26px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--primary);
+    overflow-wrap: anywhere;}
+.pwa .mgmt-pocetna__jedinica{margin-left: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);}
+.pwa .mgmt-pocetna__oznaka{margin-top: 2px;
+    font-size: 12px;
+    color: var(--text-muted);}
+.pwa .mgmt-pocetna__napomena{padding: 10px 16px 0;
+    font-size: 12px;
+    color: var(--text-muted);}
+.pwa .mgmt-pocetna__napomena:empty{display: none;}
+.pwa .mgmt-pocetna__napomena--paznja{color: var(--color-warning);
+    font-weight: 600;}
+.pwa .mgmt-pocetna__stanice{padding: 8px 16px 12px;}
+.pwa .mgmt-pocetna__stanice .mgmt-dash-list-empty{padding: 8px 0;}
+.pwa .mgmt-pocetna__stanica{display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px dashed var(--border);
+    font-size: 13px;}
+.pwa .mgmt-pocetna__stanica-ime{min-width: 0;
+    font-weight: 700;
+    color: var(--text);
+    overflow-wrap: anywhere;}
+.pwa .mgmt-pocetna__stanica-vrednost{white-space: nowrap;
+    color: var(--text-muted);}
+.pwa .mgmt-pocetna__stanica-vrednost strong{color: var(--primary);}
+.pwa button.mgmt-pocetna__stanica{width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-top: 1px dashed var(--border);
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    color: inherit;
     text-align: left;
     cursor: pointer;}
-.pwa .mgmt-dash-quicklink-icon{font-size: 18px;
-    width: 24px;
-    text-align: center;
-    flex-shrink: 0;}
-.pwa .mgmt-dash-quicklink-text{display: flex;
-    flex-direction: column;
-    gap: 2px;}
-.pwa .mgmt-dash-quicklink-text strong{font-size: 14px;
-    color: var(--text);}
-.pwa .mgmt-dash-quicklink-text small{font-size: 12px;
+.pwa .mgmt-pocetna__stanica--ulaz .mgmt-pocetna__stanica-vrednost::after{content: '›';
+    margin-left: 8px;
+    font-weight: 700;
     color: var(--text-muted);}
+.pwa .mgmt-pocetna__stanica--ulaz:hover .mgmt-pocetna__stanica-ime,.pwa .mgmt-pocetna__stanica--ulaz:focus-visible .mgmt-pocetna__stanica-ime{color: var(--primary);
+    text-decoration: underline;}
+.pwa .mgmt-stanica__mob{justify-content: space-between;}
+.pwa .mgmt-stanica__tabovi{margin: 16px 0 14px;
+    border-radius: var(--radius) var(--radius) 0 0;}
+.pwa .mgmt-stanica__sadrzaj{display: grid;
+    gap: 14px;}
+.pwa .mgmt-stanica__sadrzaj > .mgmt-dash-list-empty{padding: 16px;}
+.pwa .mgmt-stanica__sadrzaj .tbl{margin: 0 16px 16px;
+    box-shadow: none;}
+.pwa .mgmt-stanica__zbir{display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 4px 16px 14px;}
+.pwa .mgmt-stanica__zbir-stavka{display: flex;
+    flex-direction: column;
+    min-width: 0;}
+.pwa .mgmt-stanica__zbir-oznaka{font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);}
+.pwa .mgmt-stanica__zbir-vrednost{font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);}
+.pwa .mgmt-stanica__broj{text-align: right;}
+.pwa .tbl--stanica .tbl__row{cursor: default;}
+.pwa .tbl--stanica .tbl__row > [data-lbl]{display: flex;
+        align-items: baseline;
+        gap: 6px;
+        text-align: right;}
+.pwa .tbl--stanica .tbl__row > [data-lbl]::before{content: attr(data-lbl);
+        margin-right: auto;
+        padding-right: 12px;
+        font-size: 11px;
+        color: var(--text-muted);
+        text-align: left;}
+.pwa .mgmt-stanica__sadrzaj .tbl{margin: 0 12px 12px;}
+.pwa .mgmt-stanica__tabovi .sub-tab-btn{flex: 1 1 auto; padding: 10px 6px;}
+.pwa .mgmt-stanica__kpi > :first-child{grid-column: 1 / -1;}
+.pwa .mgmt-dash-kpi-grid.mgmt-pocetna__ostalo{grid-template-columns: repeat(2, minmax(0, 1fr));}
 .pwa .mgmt-page-head{flex-wrap: wrap;}
 .pwa .mgmt-page-head__actions{justify-content: flex-start;}
 .pwa .mgmt-dash-kpi-value{font-size: 28px;}
@@ -4152,27 +4224,10 @@
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;}
-.pwa .home-kpi-grid{display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 12px;}
-.pwa .home-kpi-card,.pwa .home-card{background: var(--koop-surface, rgba(255,255,255,0.82));
+.pwa .home-card{background: var(--koop-surface, rgba(255,255,255,0.82));
   border: 1px solid rgba(255,255,255,0.55);
   border-radius: 18px;
   box-shadow: 0 10px 24px rgba(31, 41, 24, 0.06);}
-.pwa .home-kpi-card{padding: 14px 16px 12px;}
-.pwa .home-kpi-label{font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 6px;}
-.pwa .home-kpi-value{font-size: 26px;
-  line-height: 1;
-  font-weight: 800;
-  color: var(--primary);
-  font-variant-numeric: tabular-nums;}
-.pwa .home-kpi-value.is-warning{color: var(--warning);}
 .pwa .home-grid{display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 12px;}
@@ -4215,21 +4270,7 @@
 .pwa .home-alert-text{margin-top: 2px;
   font-size: 13px;
   color: var(--text-muted);}
-.pwa .home-actions-grid{display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;}
-.pwa .home-action-btn{min-height: 52px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: white;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;}
-.pwa .home-bilans-grid{display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;}
-.pwa .home-bilans-item,.pwa .home-kartica-row{display: flex;
+.pwa .home-kartica-row{display: flex;
   justify-content: space-between;
   gap: 12px;
   align-items: center;
@@ -4238,14 +4279,69 @@
   background: rgba(97, 112, 83, 0.05);
   font-size: 14px;
   color: var(--text);}
-.pwa .home-bilans-item strong,.pwa .home-kartica-row strong{font-size: 15px;
+.pwa .home-kartica-row strong{font-size: 15px;
   color: var(--primary);
   font-variant-numeric: tabular-nums;}
 .pwa .home-kartica-summary{display: flex;
   flex-direction: column;
   gap: 10px;}
-.pwa .home-kartica-row--saldo{background: rgba(199, 163, 63, 0.08);}
-.pwa .home-kpi-grid,.pwa .home-grid{grid-template-columns: 1fr;}
+.pwa .home-card-broj{display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(199, 163, 63, 0.16);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  vertical-align: middle;}
+.pwa .home-novac-saldo{display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;}
+.pwa .home-novac-znacenje{font-size: 15px;
+  font-weight: 700;
+  color: var(--text);}
+.pwa .home-novac-iznos{font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;}
+.pwa .home-novac-isplata,.pwa .home-blok-poslednja{margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-muted);}
+.pwa .home-blok{display: flex;
+  flex-direction: column;
+  gap: 8px;}
+.pwa .home-blok-napomena{margin-top: 8px;
+  font-size: 12px;
+  color: var(--warning);}
+.pwa .home-blok-napomena:empty{display: none;}
+.pwa .home-blok-prazno{font-size: 13px;
+  color: var(--text-muted);}
+.pwa .home-blok-greska{font-size: 13px;
+  color: var(--danger);}
+.pwa .home-berba-red{display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border-left: 4px solid var(--border);
+  background: rgba(97, 112, 83, 0.05);
+  font-size: 14px;}
+.pwa .home-berba-red span{white-space: nowrap;}
+.pwa .home-berba-red strong{margin-left: auto;
+  font-size: 13px;
+  text-align: right;}
+.pwa .home-berba-red.is-karenca{border-left-color: var(--danger);}
+.pwa .home-berba-red.is-karenca strong{color: var(--danger);}
+.pwa .home-berba-red.is-ok{border-left-color: var(--success);}
+.pwa .home-berba-red.is-ok strong{color: var(--success);}
+.pwa .home-berba-red.is-nepoznato strong{color: var(--text-muted);}
+.pwa .home-grid{grid-template-columns: 1fr;}
 .pwa #tab-home{padding: 8px;}
 .pwa .home-hero{padding: 14px;
     border-radius: 18px;}
@@ -4253,12 +4349,9 @@
     align-items: stretch;}
 .pwa .home-title{font-size: 20px;}
 .pwa .home-subline{font-size: 12px;}
-.pwa .home-kpi-card,.pwa .home-card{border-radius: 16px;}
-.pwa .home-kpi-card{padding: 12px;}
-.pwa .home-kpi-value{font-size: 22px;}
+.pwa .home-card{border-radius: 16px;}
 .pwa .home-card{padding: 14px;}
 .pwa .home-card-title{font-size: 16px;}
-.pwa .home-actions-grid,.pwa .home-bilans-grid{grid-template-columns: 1fr;}
 .pwa .home-alert-list{margin-top: 6px;}
 .pwa .home-alert-list-item{font-size: 12px;
   color: var(--text-muted);
@@ -4364,6 +4457,9 @@
   font-variant-numeric: tabular-nums;}
 .pwa .kartica-summary-value.is-danger{color: var(--danger);}
 .pwa .kartica-summary-value.is-success{color: var(--success);}
+.pwa .kartica-summary-sub{margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);}
 .pwa .kartica-table-card{background: rgba(255,255,255,0.82);
   border: 1px solid rgba(255,255,255,0.55);
   border-radius: 24px;
@@ -4378,7 +4474,7 @@
   font-size: 13px;
   color: var(--text-muted);}
 .pwa .kartica-table-head{display: grid;
-  grid-template-columns: 1.2fr 1.6fr 0.7fr 0.7fr 0.7fr;
+  grid-template-columns: 1.2fr 1.6fr 0.8fr 0.8fr;
   gap: 14px;
   padding: 10px 18px;
   background: rgba(97, 112, 83, 0.05);
@@ -4391,7 +4487,7 @@
 .pwa .kartica-ta-right{text-align: right;}
 .pwa .kartica-list{padding: 8px 0;}
 .pwa .kartica-row{display: grid;
-  grid-template-columns: 1.2fr 1.6fr 0.7fr 0.7fr 0.7fr;
+  grid-template-columns: 1.2fr 1.6fr 0.8fr 0.8fr;
   gap: 14px;
   align-items: center;
   padding: 12px 18px;
@@ -4419,6 +4515,9 @@
 .pwa .kartica-amount.is-danger{color: var(--danger);}
 .pwa .kartica-amount.is-success{color: var(--success);}
 .pwa .kartica-amount.is-saldo{color: var(--primary-dark);}
+.pwa .kartica-amount.is-nula{color: var(--text-muted);
+  font-weight: 500;}
+.pwa .kartica-row--pocetno{background: rgba(97, 112, 83, 0.05);}
 .pwa .kartica-empty{padding: 42px 20px;
   text-align: center;
   color: var(--text-muted);}
@@ -4461,9 +4560,10 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-muted);}
-.pwa .kartica-amount--zad::before{content: "Zaduženje";}
-.pwa .kartica-amount--raz::before{content: "Razduženje";}
-.pwa .kartica-amount--saldo::before{content: "Saldo";}
+.pwa .kartica-amount--promena::before{content: "Promena";}
+.pwa .kartica-amount--saldo::before{content: "Saldo posle";}
+.pwa .kartica-row--pocetno .kartica-amount--promena{display: none;}
+.pwa .kartica-row--pocetno .kartica-amount--saldo::before{content: "Saldo";}
 .pwa #tab-kartica{padding: 6px;}
 .pwa .kartica-hero,.pwa .kartica-hero--simple{padding: 12px 14px;
     margin-bottom: 8px;
@@ -4708,6 +4808,8 @@
 .pwa .agro-preparat-section.visible{display: block;}
 .pwa .agro-preporuka{background: #e8f5e9; border: 2px solid var(--success); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; display: none;}
 .pwa .agro-preporuka.visible{display: block;}
+.pwa .agro-datum-napomena{margin-top: 6px; font-size: 12px; color: var(--text-muted);}
+.pwa #agroMeteoVreme{flex-basis: 100%; font-size: 11px;}
 .pwa .agro-karenca-warn{background: #fee2e2; border: 2px solid var(--danger); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; display: none; font-size: 13px;}
 .pwa .agro-karenca-warn.visible{display: block;}
 .pwa .agro-meteo-warn{background: #fef3c7; border: 2px solid var(--warning); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; display: none; font-size: 13px;}
@@ -5188,6 +5290,26 @@
   font-weight: 800;
   color: var(--primary);
   font-variant-numeric: tabular-nums;}
+.pwa .knjiga-godina-label{display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;}
+.pwa .knjiga-godina{min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);}
+.pwa .knjiga-bilans-napomena{margin: -4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff7e6;
+  color: #7a4b00;
+  font-size: 13px;
+  line-height: 1.4;}
 .pwa .knjiga-subnav{display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;

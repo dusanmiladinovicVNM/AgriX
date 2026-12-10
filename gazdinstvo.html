@@ -1,705 +1,383 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr-Latn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AgriX Gazdinstvo — Knjiga polja, evidencija tretmana i vođenje gazdinstva</title>
-<meta name="description" content="AgriX Gazdinstvo je softver za vođenje gazdinstva i digitalnu knjigu polja. Evidencija tretmana, troškova, lagera, parcela, meteo uslova i rezultata sezone u jednom sistemu.">
+<meta name="description" content="AgriX Gazdinstvo: knjiga polja na telefonu. Parcele, radovi i tretmani, karenca po parceli, lager preparata, troškovi i rezultat sezone. Uz AgriX Otkup kooperant vidi i svoju karticu prema firmi.">
+<meta property="og:title" content="AgriX Gazdinstvo — knjiga polja koja nastaje dok radite">
+<meta property="og:description" content="Tretmani, karenca po parceli, lager, troškovi i rezultat sezone na telefonu kooperanta, povezano sa otkupom.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://agrix.rs/gazdinstvo">
+<meta property="og:url" content="https://agrix.rs/gazdinstvo">
+<meta property="og:image" content="https://agrix.rs/img/AgriX-Logo-Final_Novi.png">
+<meta name="theme-color" content="#1E2D14">
+<link rel="icon" type="image/png" href="img/AgriX-Logo-Final_Novi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="otkup.css">
-<style>
-.plan { opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s; }
-.plan.visible { opacity: 1; transform: translateY(0); }
-#paketi .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 400px)) !important;
-  justify-content: center;
-  gap: 1.5rem !important;
-  margin-top: 3rem !important;
-  align-items: stretch;
-}
-#paketi .plan {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  padding: 2.35rem 2rem 2rem;
-  border-radius: 18px;
-  border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at top right, rgba(200,168,75,0.08), transparent 34%),
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(242,237,228,0.88));
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-#paketi .plan:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-xl);
-}
-#paketi .plan::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 84px;
-  background: linear-gradient(180deg, transparent, rgba(30,45,20,0.03));
-  pointer-events: none;
-}
-#paketi .plan--basic {
-  background:
-    radial-gradient(circle at top right, rgba(200,168,75,0.12), transparent 36%),
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,226,184,0.28));
-}
-#paketi .plan--featured {
-  transform: translateY(-8px);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 0 1px rgba(94,161,53,0.18), var(--shadow-xl);
-  background:
-    radial-gradient(circle at top right, rgba(94,161,53,0.16), transparent 34%),
-    linear-gradient(180deg, rgba(255,255,255,1), rgba(196,228,168,0.28));
-}
-#paketi .plan--featured:hover { transform: translateY(-12px); }
-#paketi .plan--premium {
-  background:
-    radial-gradient(circle at top right, rgba(30,45,20,0.08), transparent 36%),
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(235,229,216,0.9));
-}
-#paketi .plan__badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  right: auto;
-  padding: 0.45rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-sm);
-}
-#paketi .plan--basic .plan__badge { background: var(--gold); color: var(--forest); }
-#paketi .plan--featured .plan__badge { background: var(--accent); color: var(--white); }
-#paketi .plan--premium .plan__badge { background: var(--forest); color: var(--cream); }
-#paketi .plan__color {
-  height: 5px;
-  border-radius: 18px 18px 0 0;
-}
-#paketi .plan h3 {
-  margin-top: 1.4rem;
-  margin-bottom: 0.4rem;
-  font-size: 1.75rem;
-  line-height: 1.05;
-}
-#paketi .plan__for {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  min-height: 3rem;
-  margin-bottom: 0.75rem;
-}
-#paketi .plan__limit {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 0.42rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.75);
-  font-size: 0.78rem;
-  line-height: 1.35;
-  margin-bottom: 1.35rem;
-}
-#paketi .plan__price {
-  font-size: 2.2rem;
-  line-height: 1;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.35rem;
-}
-#paketi .plan--featured .plan__price { color: var(--accent); }
-#paketi .plan__features {
-  gap: 0.8rem;
-  margin-bottom: 1.75rem;
-  flex: 1 1 auto;
-}
-#paketi .plan__features li {
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-#paketi .plan__features li::before {
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.08rem;
-  background: rgba(94,161,53,0.12);
-  color: var(--accent);
-  font-size: 0.78rem;
-  content: '✓';
-}
-#paketi .plan--basic .plan__features li:nth-last-child(-n+4)::before {
-  background: rgba(200,168,75,0.14);
-  color: var(--gold);
-  content: '—';
-}
-#paketi .plan__cta {
-  position: relative;
-  z-index: 1;
-  padding: 0.95rem 1rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
-}
-#paketi .plan--featured .plan__cta {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--white);
-}
-#paketi .plan--featured .plan__cta:hover {
-  background: var(--forest);
-  border-color: var(--forest);
-}
-#paketi .plan--premium .plan__cta {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--cream);
-}
-#paketi .plan--premium .plan__cta:hover {
-  background: var(--forest-80);
-  border-color: var(--forest-80);
-}
-@media (max-width: 1024px) {
-  #paketi .pricing-grid { grid-template-columns: 1fr !important; max-width: 480px !important; margin-left: auto !important; margin-right: auto !important; }
-  #paketi .plan--featured { transform: translateY(0); }
-  #paketi .plan--featured:hover { transform: translateY(-5px); }
-}
-@media (max-width: 768px) {
-  #paketi .section__label { justify-content: flex-start !important; }
-  #paketi .section__title, #paketi p { text-align: left !important; }
-  #paketi .pricing-grid { max-width: none !important; grid-template-columns: 1fr !important; }
-  #paketi .plan { padding: 2.15rem 1.5rem 1.6rem; }
-  #paketi .plan h3 { font-size: 1.55rem; }
-  #paketi .plan__price { font-size: 1.95rem; }
-}
-</style>
-</head>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKky2F7i6C.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agrix.css?v=12">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-XH29X0DRCG');
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AgriX Gazdinstvo",
+      "url": "https://agrix.rs/gazdinstvo",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "description": "Knjiga polja na telefonu kooperanta i proizvođača: parcele, radovi i tretmani, karenca po parceli, lager preparata, troškovi i rezultat sezone.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Basic",
+          "price": "19",
+          "priceCurrency": "EUR",
+          "description": "Godišnje po nalogu, direktno, bez PDV-a. Preko hladnjače ili savetnika 10 €."
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "39",
+          "priceCurrency": "EUR",
+          "description": "Godišnje po nalogu, direktno, bez PDV-a, uključuje Basic. Preko hladnjače ili savetnika 20 €."
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "AgriX",
+        "url": "https://agrix.rs/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AgriX",
+          "item": "https://agrix.rs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AgriX Gazdinstvo",
+          "item": "https://agrix.rs/gazdinstvo"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
 <body>
-<!-- NAV -->
-<nav class="nav" id="nav"><div class="nav__inner">
-  <a class="nav__brand nav__brand--logo" href="index.html" aria-label="AgriX početna">
-    <img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" class="nav__logo">
-  </a>
-  <ul class="nav__links" id="navLinks">
-    <li><a href="otkup.html">Otkup</a></li>
-    <li><a class="active" href="gazdinstvo.html">Gazdinstvo</a></li>
-    <li><a href="ggap.html">GGAP</a></li>
-    <li><a href="o-nama.html">O nama</a></li>
-    <li><a href="#kontakt" class="nav__cta">Kontakt</a></li>
-  </ul>
-  <button class="nav__mobile" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
-</div></nav>
 
-<!-- HERO -->
-<section class="hero hero--center">
-  <div class="hero__bg"></div><div class="hero__grid"></div>
-  <div class="hero__inner">
-    <div class="hero__badge"><span class="hero__badge-dot"></span>AgriX Gazdinstvo</div>
-    <h1 class="hero__title" style="font-size:clamp(2.4rem,4.5vw,3.8rem)">Knjiga polja koja nastaje dok radite.</h1>
-    <p class="hero__desc">AgriX Gazdinstvo povezuje parcele, tretmane, karencu, lager preparata, troškove i rezultat sezone u jednom sistemu za vođenje proizvodnje.</p>
-    <div class="hero__actions">
-      <a href="registracija.html" class="btn btn--primary">Probajte besplatno 30 dana <span class="btn__arrow">→</span></a>
-      <a href="#kontakt" class="btn btn--secondary">Zakažite prezentaciju</a>
-    </div>
-    <p class="hero__microcopy">Bez kartice i bez automatske naplate · Basic tokom probnog perioda</p>
+<nav class="nav" id="nav" aria-label="Glavna navigacija">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html" aria-label="AgriX početna"><img src="img/AgriX-Logo-Final_Novi.png" alt="AgriX" width="192" height="46"></a>
+    <ul class="nav__links" id="navLinks">
+      <li class="nav__has-sub"><a href="otkup.html">Otkup</a>
+        <ul class="nav__sub">
+          <li><a href="desktop.html">Desktop</a></li>
+          <li><a href="mobile.html">Mobile</a></li>
+        </ul>
+      </li>
+      <li><a href="gazdinstvo.html" aria-current="page">Gazdinstvo</a></li>
+      <li><a href="otkup.html#paketi">Cene</a></li>
+      <li><a href="o-nama.html">O nama</a></li>
+      <li><a href="index.html#kontakt" class="btn btn--primary">Zakažite demonstraciju</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-</section>
+</nav>
 
-<!-- UVOD -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Knjiga polja i vođenje gazdinstva</div>
-  <h2 class="section__title" style="max-width:540px">Proizvodnja koja se vodi u radu, ne naknadno.</h2>
-  <p class="section__desc" style="max-width:640px">AgriX Gazdinstvo nije samo digitalna knjiga polja. To je sistem koji povezuje rad po parcelama, tretmane, prihranu, rezidbu, zalivanje, berbu, troškove, lager preparata i pregled rezultata sezone. Podaci nastaju tamo gde se posao obavlja i ostaju povezani kroz celu proizvodnju.</p>
-</div></section>
+<main>
 
-<section class="section section--surface">
+<!-- ═══ HERO ═══ -->
+<section class="hero">
   <div class="container">
-    <div class="section__label">Prepoznajete ovo?</div>
-    <h2 class="section__title" style="max-width:720px">
-      Ista proizvodnja. <span class="accent">Drugačiji osećaj kontrole.</span>
-    </h2>
-    <p class="section__desc" style="max-width:760px">
-      Kada se knjiga polja vodi naknadno, lager proverava ručno, a troškovi skupljaju sa više strana, proizvodnja postaje teža za vođenje baš onda kada sezona traži najviše discipline. AgriX Gazdinstvo uvodi jedan tok rada od parcele do bilansa.
-    </p>
-
-    <div class="comparison-block">
-      <div class="comparison-block__grid">
-        <div class="comparison-block__card comparison-block__card--old">
-          <div class="comparison-block__header">
-            <span class="comparison-block__icon">✕</span>
-            <span class="comparison-block__label comparison-block__label--old">Danas (sveske + tabele)</span>
-          </div>
-
-          <ul class="comparison-block__list">
-            <li>Tretmani i mere beleže se naknadno, kad se završi dan ili sezona.</li>
-            <li>Lager inputa i potrošnja po parceli proveravaju se ručno.</li>
-            <li>Karenca, istorija rada i troškovi nisu na jednom mestu.</li>
-            <li>Bilans proizvodnje vidi se kasno, kad je malo šta moguće ispraviti.</li>
-          </ul>
-        </div>
-
-        <div class="comparison-block__card comparison-block__card--new">
-          <div class="comparison-block__header">
-            <span class="comparison-block__icon">✓</span>
-            <span class="comparison-block__label comparison-block__label--new">Sa AgriX Gazdinstvo</span>
-          </div>
-
-          <ul class="comparison-block__list">
-            <li>Knjiga polja nastaje dok se posao radi, ne posle.</li>
-            <li>Parcele, mere, inputi i lager ostaju povezani u istom sistemu.</li>
-            <li>Karenca, istorija rada i troškovi vide se kroz jasan operativni tok.</li>
-            <li>Bilans proizvodnje i rezultat sezone postaju pregledniji tokom rada, ne tek na kraju.</li>
-          </ul>
-        </div>
+    <div class="hero__lede">
+      <span class="eyebrow">AgriX Gazdinstvo</span>
+      <h1 class="display h1">Knjiga polja koja nastaje dok <em>radite</em>.</h1>
+      <p class="lead">Aplikacija za kooperanta i proizvođača: parcele, radovi i tretmani, karenca po parceli, lager preparata, troškovi i rezultat sezone. Kad otkupljivač radi u AgriX Otkupu, kooperant na istom telefonu vidi i svoju karticu, predaje i isplate.</p>
+      <div class="hero__actions">
+        <a href="index.html#kontakt" class="btn btn--primary">Zakažite demonstraciju <span class="i" data-ag-icon="arrow"></span></a>
+        <a href="#paketi" class="btn btn--secondary">Paketi i cene</a>
       </div>
+      <ul class="hero__facts">
+        <li><span class="i" data-ag-icon="phone"></span>Android i iPhone, kroz pretraživač</li>
+        <li><span class="i" data-ag-icon="coin"></span>Basic 19 € · Pro 39 € godišnje</li>
+        <li><span class="i" data-ag-icon="check"></span>30 dana Basic-a bez kartice</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trio">
+    <div class="trio__item">
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-knjiga.html" title="AgriX Gazdinstvo — knjiga polja" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+      <span class="trio__cap"><span class="i" data-ag-icon="clipboard"></span>Knjiga polja</span>
+    </div>
+    <div class="trio__item trio__item--main">
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-pregled.html" title="AgriX Gazdinstvo — početni ekran kooperanta" scrolling="no" tabindex="-1"></iframe></div></div>
+      <span class="trio__cap"><span class="i" data-ag-icon="home"></span>Pregled</span>
+    </div>
+    <div class="trio__item">
+      <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-karenca.html" title="AgriX Gazdinstvo — radovi i karenca" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+      <span class="trio__cap"><span class="i" data-ag-icon="tractor"></span>Radovi i karenca</span>
+    </div>
+  </div>
+</section>
 
-      <div class="comparison-block__numbers">
-        <div class="comparison-block__number">
-          <strong>1 sistem</strong>
-          <span>za parcele, tretmane, inpute i troškove</span>
+<!-- ═══ SEZONA JEDNE PARCELE ═══ -->
+<section class="section section--white" id="sezona">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Primer iz aplikacije</span>
+      <h2 class="display h2">Jedna parcela kroz <em>sezonu</em>.</h2>
+      <p class="lead">Vesna Đorđević (KOOP-00141, BPG 712004) ima malinu Vilamet na parceli 312/2, 0,42 ha, i predaje na otkupnom mestu OM Zapad. Isti kooperant je i na dokumentima na strani <a class="link-arrow" href="otkup.html#tok">AgriX Otkup</a>. Firma i ljudi su izmišljeni, a ekrani su iz prave aplikacije.</p>
+    </div>
+    <ol class="steps steps--3 reveal">
+      <li><span class="steps__date">24.06.2026 · Zaštita</span><h3>Bakarni fungicid, 0,5 kg</h3><p>Karenca preparata je 14 dana, pa je berba na parceli 312/2 dozvoljena od 08.07.</p></li>
+      <li><span class="steps__date">09.07.2026 · Prihrana</span><h3>Folijarno đubrivo, 2 l</h3><p>Bez karence. Preparat i količina ulaze u knjigu polja, sa cenom iz lagera.</p></li>
+      <li><span class="steps__date">14.07.2026 · Berba i otkup</span><h3>Otkupni list 1/140726-8</h3><p>Na OM Zapad: 148 kg maline Vilamet, klasa I, 60.680 dinara. Otkup se vezuje za kooperanta i parcelu.</p></li>
+      <li><span class="steps__date">20.07.2026 · Isplata</span><h3>Virman 60.680 dinara</h3><p>Isplata po izvodu IZV-0720. Na telefonu piše „Izmireno" i datum poslednje isplate.</p></li>
+      <li><span class="steps__date">20.07.2026 · Zaštita</span><h3>Fungicid protiv sive truleži</h3><p>Karenca 4 dana. Do 24.07. telefon na pitanje „Smem li da berem?" za 312/2 odgovara karencom, a dugme Berba je zaključano.</p></li>
+      <li><span class="steps__date">22.07.2026 · Knjiga polja</span><h3>Rezultat parcele: 47.310 dinara</h3><p>Otkup 60.680, agrohemija 4.970 i ostali troškovi 8.400 dinara, sa 9 h 30 min rada.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ ISTI BROJEVI NA PAPIRU ═══ -->
+<section class="section section--forest on-dark" id="dokumenti">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <span class="eyebrow eyebrow--gold">Veza sa AgriX Otkupom</span>
+      <h2 class="display h2">Isti brojevi na telefonu i na <em>papiru</em>.</h2>
+      <p class="lead">Ono što kooperant vidi u Gazdinstvu dolazi iz centrale otkupljivača. Kartica na telefonu ima iste redove kao kartica koju centrala štampa, a parcela iz knjige polja je ista ona koja stoji u sledljivosti robe. Klik otvara ceo dokument.</p>
+    </div>
+    <script type="application/json" id="lbOznake">{"otk": ["1/140726-8", "otkupni list", "#e3a008"], "otp": ["1/140726-3", "otpremnica", "#16a34a"], "zbr": ["1/140726-4", "zbirna", "#2563eb"], "prj": ["PR-1042", "prijemnica", "#ea580c"], "fak": ["13/2026", "faktura", "#9333ea"], "pal": ["91/2026", "paleta", "#0891b2"], "rev": ["R-0712-1", "revers", "#92400e"], "koop": ["Vesna Đorđević", "šifra KOOP-00141", "#db2777"]}</script>
+    <ol class="dok5 dok5--3 reveal">
+      <li class="dok5__item"><a class="dok5__card" href="img/dok/kartica.png?v=5" data-lb="gazd" data-lb-mark="rev:0.1237,0.4459,0.0625,0.0304|otk:0.1237,0.4836,0.0794,0.0377|koop:0.1225,0.2697,0.1869,0.0352" data-lb-title="Kartica kooperanta · Vesna Đorđević" data-lb-cap="Kartica koju centrala štampa za jul 2026: revers 60 gajbica, otkupni list 1/140726-8 i isplata virmanom 20.07. Na telefonu kooperanta su isti redovi i isti saldo." aria-label="Kartica kooperanta: otvori primer">
+        <img src="img/dok/kartica-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <span class="dok5__body"><span class="dok5__head"><span class="i" data-ag-icon="user"></span><span class="dok5__step">01</span></span><span class="dok5__name">Kartica kooperanta</span><span class="dok5__hint">Revers, otkup i isplata. Saldo 0, kao na ekranu „Novac".</span></span>
+      </a></li>
+      <li class="dok5__item"><a class="dok5__card" href="img/dok/otkupni-list.png?v=5" data-lb="gazd" data-lb-mark="otk:0.5406,0.2296,0.1406,0.0559|koop:0.0244,0.3462,0.1394,0.0361" data-lb-title="Otkupni list 1/140726-8" data-lb-cap="Berba sa parcele 312/2, predata 14.07. na OM Zapad: malina Vilamet klasa I, 148 kg neto, 60.680 dinara. Isti iznos je proizvodnja u knjizi polja." aria-label="Otkupni list: otvori primer">
+        <img src="img/dok/otkupni-list-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <span class="dok5__body"><span class="dok5__head"><span class="i" data-ag-icon="doc"></span><span class="dok5__step">02</span></span><span class="dok5__name">Otkupni list</span><span class="dok5__hint">148 kg i 60.680 dinara: proizvodnja u knjizi polja.</span></span>
+      </a></li>
+      <li class="dok5__item"><a class="dok5__card" href="img/dok/sledljivost.png?v=5" data-lb="gazd" data-lb-mark="otk:0.5537,0.1526,0.0719,0.0322|otk:0.1481,0.2825,0.0788,0.0358|otk:0.1481,0.4291,0.0775,0.0286|otp:0.1481,0.4648,0.0775,0.0286|zbr:0.1481,0.4982,0.0781,0.0358|prj:0.1481,0.5364,0.0563,0.0286|fak:0.1481,0.5733,0.0575,0.0274|pal:0.1475,0.6091,0.0206,0.0274|koop:0.2913,0.4291,0.0838,0.0286|koop:0.6275,0.2861,0.0856,0.0286|koop:0.0225,0.7521,0.0844,0.0274" data-lb-title="Sledljivost otkupnog lista 1/140726-8" data-lb-cap="Od otkupnog lista do otpremnice, zbirne, prijemnice, fakture i palete, sa parcelom porekla: 312/2, malina, 0,42 ha. To je parcela koju kooperant vodi u Gazdinstvu." aria-label="Sledljivost: otvori primer">
+        <img src="img/dok/sledljivost-m.jpg?v=5" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <span class="dok5__body"><span class="dok5__head"><span class="i" data-ag-icon="trace"></span><span class="dok5__step">03</span></span><span class="dok5__name">Sledljivost</span><span class="dok5__hint">Od fakture nazad do parcele 312/2 i kooperanta.</span></span>
+      </a></li>
+    </ol>
+    <p class="dok5__more reveal"><a class="link-arrow" href="otkup.html#tok">Ceo tok dokumenata na AgriX Otkupu <span class="i" data-ag-icon="arrow"></span></a></p>
+  </div>
+</section>
+
+<!-- ═══ KARENCA ═══ -->
+<section class="section section--warm" id="karenca">
+  <div class="container">
+    <div class="roles">
+      <div>
+        <div class="section__head reveal">
+          <span class="eyebrow">Karenca</span>
+          <h2 class="display h2">„Smem li da berem?" Odgovor po <em>parceli</em>.</h2>
+          <p class="lead">Karenca se računa iz upisanih tretmana: datum tretmana plus karenca preparata. Kad parcela ima više tretmana, važi onaj koji najduže traje.</p>
         </div>
-        <div class="comparison-block__number">
-          <strong>0 prepisivanja</strong>
-          <span>kada evidencija nastaje direktno u radu</span>
-        </div>
-        <div class="comparison-block__number">
-          <strong>1 parcela</strong>
-          <span>kao centar pregleda svih aktivnosti i troškova</span>
-        </div>
-        <div class="comparison-block__number">
-          <strong>30 dana</strong>
-          <span>da probate Basic bez kartice i bez automatske naplate</span>
+        <ul class="checks reveal">
+          <li><span class="i" data-ag-icon="check"></span><span>Na početnom ekranu svaka parcela ima svoj odgovor: berba dozvoljena ili karenca do datuma.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>U Radovima je dugme Berba zaključano dok karenca traje.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Rad se može upisati do tri dana unazad. Karenca se i tada računa od dana tretmana, ne od dana upisa.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Kad tretmani nisu učitani sa servera, telefon piše da karenca nije proverena, a ne da je berba dozvoljena.</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>U otkupu u centrali (AgriX Desktop) roba sa parcele pod karencom traži potvrdu otkupca, a potvrda ostaje uz otkup.</span></li>
+        </ul>
+      </div>
+      <div class="roles__device reveal">
+        <div class="vstep__phones">
+          <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-karenca.html" title="AgriX Gazdinstvo — berba zaključana dok traje karenca" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+          <div class="phone phone--sm"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-pregled-2.html" title="AgriX Gazdinstvo — karenca po parceli na početnom ekranu" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ŠTA POVEZUJE + Agromere screenshot -->
-<section class="section"><div class="container">
-  <div class="section__label">Jedan sistem</div>
-  <div class="split">
-    <div class="split__text">
-      <h2 class="section__title" style="max-width:560px">Parcele, agromere, troškove i rezultate u istoj operaciji.</h2>
-      <div class="benefits-grid">
-        <div class="benefit"><div class="benefit__num">01</div><h3>Parcele i mapa</h3><p>Pregled parcela, površina, kultura i lokacija na mapi, sa jasnim vezama između parcele i svih aktivnosti koje su na njoj rađene.</p></div>
-        <div class="benefit"><div class="benefit__num">02</div><h3>Meteo i uslovi rada</h3><p>Meteo podaci po parceli, procena uslova i upozorenja za rad. Sistem pomaže da se mera planira u pravom trenutku, a ne naslepo.</p></div>
-        <div class="benefit"><div class="benefit__num">03</div><h3>Agromere i knjiga polja</h3><p>Zaštita, prihrana, rezidba, zalivanje i berba vode se kroz isti radni tok. Evidencija nastaje dok se mera obavlja.</p></div>
-        <div class="benefit"><div class="benefit__num">04</div><h3>Lager i preporučena doza</h3><p>Preparati i đubriva se biraju iz lagera, a sistem prikazuje preporučenu dozu po površini parcele.</p></div>
-        <div class="benefit"><div class="benefit__num">05</div><h3>Troškovi proizvodnje</h3><p>Gorivo, popravke, analiza, sertifikacija, ambalaža, transport, radna snaga i ostali troškovi vode se u istom sistemu.</p></div>
-        <div class="benefit"><div class="benefit__num">06</div><h3>Bilans i rezultat</h3><p>Prihodi, agrohemija, ostali troškovi i rezultat vide se ukupno i po parceli, kroz jasan pregled cele sezone.</p></div>
+<!-- ═══ KNJIGA POLJA ═══ -->
+<section class="section section--white" id="knjiga">
+  <div class="container">
+    <div class="roles">
+      <div>
+        <div class="section__head reveal">
+          <span class="eyebrow">Knjiga polja</span>
+          <h2 class="display h2">Rezultat parcele, ne samo spisak <em>tretmana</em>.</h2>
+          <p class="lead">Knjiga polja sabira ono što je već upisano: otkup iz centrale, preparate po ceni iz lagera, troškove i sate rada. Za parcelu 312/2 do 22.07.2026:</p>
+        </div>
+        <ul class="checks reveal">
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Proizvodnja 60.680 dinara</strong> — otkupni list 1/140726-8</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Agrohemija 4.970 dinara</strong> — tri tretmana, po ceni iz lagera</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Troškovi 8.400 dinara</strong> — berači 6.000 i gorivo 2.400</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span><strong>Rezultat 47.310 dinara</strong> uz 9 h 30 min rada</span></li>
+        </ul>
+        <p class="small muted reveal" style="margin-top:1.2rem">Godina je kalendarska, od 1. januara do 31. decembra, a pregled se sužava na jednu parcelu. Kad preparatu nedostaje cena, knjiga to kaže i rezultat prikazuje kao gornju granicu.</p>
+      </div>
+      <div class="roles__device reveal">
+        <div class="vstep__phones">
+          <div class="phone"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-knjiga.html" title="AgriX Gazdinstvo — knjiga polja" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+          <div class="phone phone--sm"><div class="phone__screen" data-fit="380"><iframe src="app-r/koop-kartica.html" title="AgriX Gazdinstvo — kartica prema firmi" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div>
+        </div>
       </div>
     </div>
-    <div class="split__phone">
-      <div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/Agromere-IzaberiMeru.PNG" alt="Agromere — izbor mere i parcele" loading="lazy"></div></div>
+  </div>
+</section>
+
+<!-- ═══ ŠTA JE U APLIKACIJI ═══ -->
+<section class="section section--warm" id="funkcije">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">U aplikaciji</span>
+      <h2 class="display h2">Šest ekrana, jedna <em>evidencija</em>.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="home"></span></span><h3>Pregled</h3><p>Novac prema otkupljivaču i poslednja isplata, predaje u godini, karenca po parceli i današnje cene otkupnog mesta.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="map"></span></span><h3>Parcele</h3><p>Parcele na mapi sa katastarskim brojem, kulturom i površinom, i vremenski uslovi po parceli.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="tractor"></span></span><h3>Radovi</h3><p>Zaštita, prihrana, rezidba, zalivanje i berba, sa preporučenom dozom po površini parcele, opremom i kalendarom. Planirani radovi predlažu sledeći posao.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="clipboard"></span></span><h3>Knjiga polja</h3><p>Proizvodnja, agrohemija, troškovi i radni sati, ukupno i po parceli, za kalendarsku godinu.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="package"></span></span><h3>Lager preparata</h3><p>Stanje i cena preparata. Kupljena roba se unosi skeniranjem fiskalnog računa, bez prepisivanja stavki.</p></div>
+      <div class="feat reveal"><span class="feat__ic"><span class="i" data-ag-icon="qr"></span></span><h3>QR kooperanta</h3><p>Lični QR kod koji otkupac skenira na otkupnom mestu, pa se otkup vezuje za pravog kooperanta.</p></div>
     </div>
   </div>
-</div></section>
+</section>
 
-<!-- KNJIGA POLJA -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Knjiga polja</div>
-  <h2 class="section__title" style="max-width:620px">Knjiga polja bez naknadnog prepisivanja.</h2>
-  <p class="section__desc" style="max-width:680px">Tretmani, prihrana, rezidba, zalivanje i ostale mere ne vode se naknadno kroz beležnice i tabele. Evidencija nastaje u radu, na parceli na kojoj je posao zaista obavljen.</p>
-  <p style="font-size:0.95rem;color:var(--text-secondary);line-height:1.8;max-width:700px;margin-top:1.25rem">Tako knjiga polja postaje stvarni zapis proizvodnje, a ne administracija koja se popunjava naknadno.</p>
-  <div class="benefits-grid">
-    <div class="benefit"><div class="benefit__num">01</div><h3>Evidencija nastaje na parceli</h3><p>Rad se beleži tamo gde je obavljen, uz jasan trag parcele, mere i vremena rada.</p></div>
-    <div class="benefit"><div class="benefit__num">02</div><h3>Manje naknadnog prepisivanja</h3><p>Podaci ne ostaju rasuti po sveskama, porukama i tabelama koje kasnije treba prepisivati.</p></div>
-    <div class="benefit"><div class="benefit__num">03</div><h3>Stvarni zapis proizvodnje</h3><p>Knjiga polja ostaje povezana sa inputima, troškovima i rezultatom sezone.</p></div>
+<!-- ═══ PAKETI ═══ -->
+<section class="section section--white" id="paketi">
+  <div class="container">
+    <div class="section__head section__head--center reveal">
+      <span class="eyebrow">Paketi</span>
+      <h2 class="display h2">Basic za evidenciju, Pro za ceo <em>tok</em>.</h2>
+      <p class="lead">Cene su godišnje, po nalogu, u evrima i bez PDV-a. Niža cena važi kad naloge kooperantima otvara hladnjača ili savetnik.</p>
+    </div>
+    <div class="paths">
+      <article class="path reveal">
+        <div class="path__head"><span class="path__ic"><span class="i" data-ag-icon="sprout"></span></span><span class="tag tag--posebno">Osnovna evidencija</span></div>
+        <div class="path__for">Manja gazdinstva i korisnici kojima treba osnovna evidencija</div>
+        <h3 class="path__name">Gazdinstvo <em>Basic</em></h3>
+        <div class="path__price"><span class="path__amount">19&nbsp;€</span><span class="path__per"><strong>direktno</strong> · godišnje,<br>proizvođač kupuje sam</span></div>
+        <div class="path__price"><span class="path__amount">10&nbsp;€</span><span class="path__per"><strong>preko partnera</strong> · godišnje,<br>nalog otvara hladnjača ili savetnik</span></div>
+        <ul class="path__list">
+          <li><span class="i" data-ag-icon="check"></span><span>Osnovna evidencija proizvodnje i rada po parceli</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Ručni unos podataka i aktivnosti</span></li>
+          <li><span class="i" data-ag-icon="x"></span><span>Bez meteo podataka, karence, bilansa i QR unosa</span></li>
+        </ul>
+      </article>
+      <article class="path path--mobile reveal">
+        <div class="path__head"><span class="path__ic"><span class="i" data-ag-icon="clipboard"></span></span><span class="path__plus">Sve iz Basic-a, plus</span></div>
+        <div class="path__for">Proizvođači i firme koji žele punu kontrolu nad proizvodnjom</div>
+        <h3 class="path__name">Gazdinstvo <em>Pro</em></h3>
+        <div class="path__price"><span class="path__amount">39&nbsp;€</span><span class="path__per"><strong>direktno</strong> · godišnje,<br>uključuje Basic</span></div>
+        <div class="path__price"><span class="path__amount">20&nbsp;€</span><span class="path__per"><strong>preko partnera</strong> · godišnje,<br>nalog otvara hladnjača ili savetnik</span></div>
+        <ul class="path__list">
+          <li><span class="i" data-ag-icon="check"></span><span>Knjiga polja i evidencija tretmana</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Parcele, istorija rada i preporučena doza</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Karenca, lager preparata i potrošnja po parceli</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Troškovi proizvodnje i bilans sezone</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>Meteo podaci i pregled uslova rada</span></li>
+          <li><span class="i" data-ag-icon="check"></span><span>QR unos i napredniji tok rada</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="note reveal"><span class="i" data-ag-icon="info"></span><p><strong>Probni period i naplata:</strong> plaća se samo godišnja pretplata. Novi korisnik dobija 30 dana Basic-a besplatno, bez kartice i bez automatske naplate; uz plaćen Basic, Pro se jednom može probati 30 dana. Prvih 50 Basic naloga partner dobija bez naknade. Proizvođač ima jedan Pro nalog: ko ga prvi aktivira, taj ga plaća.</p></div>
   </div>
-</div></section>
+</section>
 
-<!-- ZAŠTITA BILJA -->
-<section class="section"><div class="container">
-  <div class="section__label">Zaštita bilja</div>
-  <h2 class="section__title" style="max-width:620px">Karenca pod većom kontrolom, sa manje prostora za grešku.</h2>
-  <p class="section__desc" style="max-width:700px">AgriX Gazdinstvo čuva jasan trag tretmana i pomaže da se proizvodnja vodi sa više sigurnosti. Kada su zaštita i evidencija uredno povezane, firma i proizvođač imaju bolji pregled rokova i manje rizika u radu sa robom.</p>
-  <div class="benefits-grid">
-    <div class="benefit"><div class="benefit__num">01</div><h3>Jasna evidencija tretmana</h3><p>Svaki tretman ostaje povezan sa parcelom, datumom i upotrebljenim preparatom.</p></div>
-    <div class="benefit"><div class="benefit__num">02</div><h3>Više sigurnosti u radu</h3><p>Bolji pregled evidencije znači manje prostora za grešku i improvizaciju.</p></div>
-    <div class="benefit"><div class="benefit__num">03</div><h3>Spremnije za proveru</h3><p>Zaštita ostaje dokumentovana kroz isti sistem u kome se vodi proizvodnja.</p></div>
-  </div>
-</div></section>
-
-<!-- LAGER I INPUTI -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Lager i inputi</div>
-  <h2 class="section__title" style="max-width:620px">Znajte šta je potrošeno, a šta je ostalo u lageru.</h2>
-  <p class="section__desc" style="max-width:700px">Preparati i đubriva nisu samo stavke za evidenciju. AgriX Gazdinstvo povezuje stanje lagera, potrošnju po parceli i istoriju korišćenja, kako bi firma i proizvođač imali više kontrole nad inputima i troškovima.</p>
-  <div class="benefits-grid">
-    <div class="benefit"><div class="benefit__num">01</div><h3>Stanje lagera</h3><p>Pregled preparata i đubriva u svakom trenutku, bez odvojenih tabela i naknadnih provera.</p></div>
-    <div class="benefit"><div class="benefit__num">02</div><h3>Potrošnja po parceli</h3><p>Jasno se vidi gde je input korišćen, u kojoj količini i kroz koju meru rada.</p></div>
-    <div class="benefit"><div class="benefit__num">03</div><h3>Manje gubitaka</h3><p>Više kontrole nad inputima znači manje rasipanja i manje nejasnoća u radu.</p></div>
-  </div>
-</div></section>
-
-<!-- KAKO FUNKCIONIŠE — visual steps -->
-<section class="section" id="kako-radi"><div class="container">
-  <div class="section__label">Proces</div>
-  <h2 class="section__title" style="max-width:480px">Kako funkcioniše AgriX Gazdinstvo.</h2>
-  <div class="vsteps">
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">1</div><h3>Birate parcelu i meru</h3><p>Sistem povezuje rad sa konkretnom parcelom, kulturom i tipom aktivnosti. Meteo uslovi se učitavaju odmah.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/MeteoUpozorenje.PNG" alt="Izbor parcele sa meteo uslovima i upozorenjem" loading="lazy"></div></div></div>
+<!-- ═══ PITANJA ═══ -->
+<section class="section section--warm" id="pitanja">
+  <div class="container--narrow">
+    <div class="section__head section__head--center reveal">
+      <span class="eyebrow">Česta pitanja</span>
+      <h2 class="display h2">Pre nego što <em>pozovete</em>.</h2>
     </div>
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">2</div><h3>Rad se beleži dok traje</h3><p>Preparat, količina, oprema, vreme rada i drugi podaci unose se u istom toku. Sistem prikazuje preporučenu dozu po površini parcele.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/PreporucenaDoza.PNG" alt="Preporučena doza preparata po površini parcele" loading="lazy"></div></div></div>
-    </div>
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">3</div><h3>Podaci ostaju povezani sa lagerom i troškovima</h3><p>Potrošnja preparata, prihrane i ostalih inputa automatski ulazi u širi pregled rada i troškova.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/TretmaniIProizvodnja.PNG" alt="Tretmani i proizvodnja — istorija rada" loading="lazy"></div></div></div>
-    </div>
-    <div class="vstep">
-      <div class="vstep__text"><div class="vstep__num">4</div><h3>Sve ulazi u bilans proizvodnje</h3><p>Mere, troškovi i proizvodnja formiraju jasan pregled rezultata po parceli i za celu sezonu.</p></div>
-      <div class="vstep__phone"><div class="phone"><div class="phone__notch"></div><div class="phone__screen phone__screen--crop-header"><img src="img/KnjigaPolja-Bilans.PNG" alt="Bilans proizvodnje po parceli i ukupno" loading="lazy"></div></div></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- DETALJNE SEKCIJE — expandable -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Detaljnije</div>
-  <h2 class="section__title" style="max-width:500px">Saznajte više o svakom delu sistema.</h2>
-  <div class="detail-grid">
-
-    <!-- Parcele i meteo -->
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🗺️</div><div><div class="detail-card__title">Parcele, meteo i uslovi rada</div><div class="detail-card__sub">Prava parcela, pravi uslovi, prava odluka</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX Gazdinstvo za svaku parcelu povezuje lokaciju, površinu, kulturu i uslove rada. Meteo podaci, upozorenja i dodatni agro podaci pomažu da se zaštita, prihrana i druge mere planiraju u trenutku kada imaju najviše smisla.</p>
-        <div class="detail-card__minis">
-          <div class="detail-card__mini"><h4>Meteo po parceli</h4><p>Temperatura, vetar, vlaga i drugi podaci za konkretnu parcelu.</p></div>
-          <div class="detail-card__mini"><h4>Upozorenja za rad</h4><p>Kada uslovi nisu dobri za određenu meru, sistem to jasno pokazuje.</p></div>
-          <div class="detail-card__mini"><h4>GIS i pregled parcela</h4><p>Parcele na mapi olakšavaju pregled i upravljanje većim brojem lokacija.</p></div>
-        </div>
-        <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-          <div class="phone" style="width:180px;padding:8px;border-radius:28px"><div class="phone__notch" style="width:60px;height:17px;top:10px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:22px"><img src="img/GIS.PNG" alt="GIS mapa parcela" loading="lazy"></div></div>
-          <div class="phone" style="width:180px;padding:8px;border-radius:28px"><div class="phone__notch" style="width:60px;height:17px;top:10px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:22px"><img src="img/MeteoExpertInfo.PNG" alt="Meteo expert info po parceli" loading="lazy"></div></div>
-        </div>
-      </div></div>
-    </div>
-
-    <!-- Agromere -->
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">🌱</div><div><div class="detail-card__title">Agromere i preporučena doza</div><div class="detail-card__sub">Zaštita, prihrana i ostale mere</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX Gazdinstvo vodi zaštitu, prihranu, rezidbu, zalivanje i berbu kroz isti sistem rada. Kada se mera vezuje za parcelu i površinu, sistem može da prikaže preporučenu dozu i da je odmah prenese u unos.</p>
-        <p>Time se ubrzava rad, smanjuju greške u količini i čuva tačan trag o tome šta je rađeno, čime i u kojoj meri.</p>
-      </div></div>
-    </div>
-
-    <!-- Lager -->
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">📦</div><div><div class="detail-card__title">Lager preparata i fiskalni račun</div><div class="detail-card__sub">Lager koji ostaje ažuran u radu</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>Preparati i đubriva vode se kroz jasan lager, sa pregledom količina i vrednosti. Za samostalne nabavke sistem omogućava unos robe kroz skeniranje fiskalnog računa, bez ručnog prepisivanja svake stavke.</p>
-        <div class="detail-card__minis">
-          <div class="detail-card__mini"><h4>Stanje lagera</h4><p>Pregled dostupnih preparata i đubriva u svakom trenutku.</p></div>
-          <div class="detail-card__mini"><h4>Unos iz računa</h4><p>Skeniranje fiskalnog računa ubrzava unos i smanjuje administraciju.</p></div>
-          <div class="detail-card__mini"><h4>Istorija korišćenja</h4><p>Svaka potrošnja ostaje povezana sa radom na parceli i sezonom.</p></div>
-        </div>
-        <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-          <div class="phone" style="width:180px;padding:8px;border-radius:28px"><div class="phone__notch" style="width:60px;height:17px;top:10px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:22px"><img src="img/LagerPreparata.PNG" alt="Lager preparata sa količinama i vrednostima" loading="lazy"></div></div>
-          <div class="phone" style="width:180px;padding:8px;border-radius:28px"><div class="phone__notch" style="width:60px;height:17px;top:10px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:22px"><img src="img/FiskalniIIstorija.PNG" alt="Fiskalni račun i istorija tretmana" loading="lazy"></div></div>
-        </div>
-      </div></div>
-    </div>
-
-    <!-- Troškovi -->
-    <div class="detail-card">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">💰</div><div><div class="detail-card__title">Troškovi proizvodnje</div><div class="detail-card__sub">U istom sistemu, ne u odvojenim tabelama</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX Gazdinstvo vodi i ostale troškove proizvodnje: gorivo, popravke, analiza, osiguranje, sertifikacija, ambalaža, radnu snagu, zakup, transport i ostalo. Time finansijski pregled gazdinstva ne zavisi od naknadnog sabiranja sa više strana.</p>
-        <div style="margin-top:1.5rem;display:flex;justify-content:center">
-          <div class="phone" style="width:200px;padding:8px;border-radius:30px"><div class="phone__notch" style="width:64px;height:18px;top:11px"></div><div class="phone__screen phone__screen--crop-header" style="border-radius:23px"><img src="img/Troskovi.PNG" alt="Kategorije troškova proizvodnje" loading="lazy"></div></div>
-        </div>
-      </div></div>
-    </div>
-
-    <!-- Bilans — wide -->
-    <div class="detail-card detail-card--wide">
-      <button class="detail-card__toggle" aria-expanded="false">
-        <div class="detail-card__left"><div class="detail-card__icon">📊</div><div><div class="detail-card__title">Bilans i rezultat sezone</div><div class="detail-card__sub">Rezultat po parceli i za celo gazdinstvo</div></div></div>
-        <svg class="detail-card__chev" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
-      </button>
-      <div class="detail-card__body"><div class="detail-card__content">
-        <p>AgriX Gazdinstvo povezuje proizvodnju, agrohemiju, ostale troškove i radne sate u pregledan bilans. Time proizvođač i firma vide ne samo koliko je proizvedeno, već i koliki je stvarni rezultat sezone.</p>
-        <div class="detail-card__minis">
-          <div class="detail-card__mini"><h4>Proizvodnja</h4><p>Pregled ostvarenih količina i vrednosti.</p></div>
-          <div class="detail-card__mini"><h4>Troškovi</h4><p>Agrohemija i ostali troškovi sabrani na jednom mestu.</p></div>
-          <div class="detail-card__mini"><h4>Rezultat</h4><p>Jasan finansijski ishod po parceli i ukupno.</p></div>
-        </div>
-      </div></div>
-    </div>
-
-  </div>
-</div></section>
-
-<!-- ULOGE -->
-<section class="section"><div class="container">
-  <div class="section__label">Uloge</div>
-  <h2 class="section__title" style="max-width:520px">Jedan sistem za rad na parceli i kontrolu proizvodnje.</h2>
-  <div class="roles-grid">
-    <div class="role-card"><div class="role-card__icon">🌱</div><h3>Proizvođač</h3><p>Vodi parcele, mere, inpute i troškove u svakodnevnom radu.</p></div>
-    <div class="role-card"><div class="role-card__icon">🏢</div><h3>Firma</h3><p>Vidi proizvodnju, istoriju rada, inpute i spremnost kooperanata kroz isti sistem.</p></div>
-  </div>
-  <p style="text-align:center;margin-top:2rem;font-size:0.92rem;color:var(--text-secondary);max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7">AgriX Gazdinstvo nije samo aplikacija za unos tretmana. To je operativni sistem za vođenje proizvodnje kroz celu sezonu.</p>
-</div></section>
-
-<!-- ZAŠTO BIRAJU -->
-<section class="section section--surface"><div class="container">
-  <div class="section__label">Rezultat</div>
-  <h2 class="section__title">Zašto firme i proizvođači biraju AgriX Gazdinstvo.</h2>
-  <div class="reasons-grid">
-    <div class="reason"><h3>Evidencija nastaje u radu</h3><p>Manje naknadnog unosa i manje grešaka u knjizi polja.</p></div>
-    <div class="reason"><h3>Parcela postaje centar pregleda</h3><p>Sve što je rađeno vidi se tamo gde pripada — na parceli.</p></div>
-    <div class="reason"><h3>Lager i potrošnja su povezani</h3><p>Preparati i đubriva više nisu odvojena tema od rada na njivi.</p></div>
-    <div class="reason"><h3>Troškovi su vidljivi tokom sezone</h3><p>Ne tek na kraju, kada je kasno za korekcije.</p></div>
-    <div class="reason"><h3>Bilans je jasan</h3><p>Proizvodnja, troškovi i rezultat vide se kroz jedan sistem.</p></div>
-  </div>
-</div></section>
-
-<!-- POVEZAN SA OTKUP -->
-<section class="section section--forest"><div class="container">
-  <div class="section__label">Povezan sistem</div>
-  <h2 class="section__title">Kooperant vidi više kada su Gazdinstvo i Otkup povezani.</h2>
-  <div class="koop">
-    <div class="koop__content">
-      <p class="koop__intro">Kada je AgriX Gazdinstvo povezano sa AgriX Otkup, kooperant na svom telefonu vidi karticu zaduženja i razduženja, proizvodnju, istoriju rada, preuzetu agrohemiju, aktuelne informacije i stanje povezano sa firmom.</p>
-      <ul class="koop__features">
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span class="koop__feature-text">Karticu sa zaduženjima i razduženjima</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v4M17 2v4"/><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 8v11a2 2 0 002 2h14a2 2 0 002-2V8"/><path d="M10 12l2 2 4-4"/></svg></span><span class="koop__feature-text">Preuzimanje agrohemije od firme</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="16" r="5"/><circle cx="16" cy="17" r="4.5"/><path d="M12 2c-1 4-3.5 6.5-3 9"/><path d="M14 3c.5 4 1.5 7 2 10"/><path d="M10 2c2-0.5 4.5 0 5 1.5"/></svg></span><span class="koop__feature-text">Predaju robe sa količinama i cenama</span></li>
-        <li class="koop__feature"><span class="koop__feature-icon koop__feature-icon--gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="koop__feature-text">Aktuelnu cenu otkupa po robi</span></li>
-      </ul>
-      <div class="koop__divider"></div>
-      <p class="koop__note">To donosi više transparentnosti i manje potrebe za pozivima i proverama.</p>
-      <a href="otkup.html" class="btn koop__cta">Pogledaj AgriX Otkup <span class="btn__arrow">→</span></a>
-    </div>
-    <div class="koop__device-col"><div class="koop__scene">
-      <div class="koop__glow"></div>
-      <div class="koop__callout koop__callout--kartica"><span class="koop__callout-label">Real-time</span>Kartica kooperanta</div>
-      <div class="koop__phone"><div class="koop__notch"></div><div class="koop__screen"><img src="img/KarticaKooperanta.PNG" alt="Kartica kooperanta — zaduženje, razduženje, saldo" loading="lazy"></div></div>
-      <div class="koop__callout koop__callout--saldo"><span class="koop__callout-label">Automatski</span>Saldo u realnom vremenu</div>
-      <div class="koop__callout koop__callout--trans"><span class="koop__callout-label">Hronološki</span>Istorija transakcija</div>
-    </div></div>
-  </div>
-</div></section>
-
-<!-- KOME JE NAMENJEN -->
-<section class="section"><div class="container">
-  <div class="section__label">Za koga je</div>
-  <h2 class="section__title" style="max-width:580px">Kome je namenjen AgriX Gazdinstvo.</h2>
-  <p style="font-size:1rem;color:var(--text-secondary);line-height:1.8;max-width:680px;margin-top:1.5rem">Za proizvođače, organizatore proizvodnje, hladnjače i firme koje rade sa mrežom kooperanata i žele tačniju evidenciju, bolju kontrolu inputa i jasniji pregled rezultata proizvodnje.</p>
-</div></section>
-
-<div class="security-inline-note">
-  🔐 <strong>Vaši podaci. Vaša kontrola.</strong>
-  Svaka firma radi u odvojenom i zaštićenom okruženju.
-  <a href="bezbednost.html">Više o bezbednosti →</a>
-</div>
-  
-<!-- PRICING -->
-<section class="section section--surface" id="paketi"><div class="container">
-  <div class="section__label" style="justify-content:center">Paketi</div>
-  <h2 class="section__title" style="text-align:center">Izaberite paket za svoj model vođenja proizvodnje.</h2>
-  <p style="text-align:center;font-size:0.95rem;color:var(--text-secondary);max-width:760px;margin:0 auto 0;line-height:1.7">AgriX Gazdinstvo je dostupno kroz dva paketa: Basic za evidenciju proizvodnje i Pro za punu kontrolu nad proizvodnjom. Cene su godišnje, u evrima i bez PDV-a.</p>
-
-  <div class="pricing-grid" style="grid-template-columns:repeat(2,minmax(260px,400px));justify-content:center;max-width:none;margin-left:auto;margin-right:auto;gap:1.25rem;">
-    <div class="plan plan--basic">
-      <div class="plan__badge">Basic</div>
-      <div class="plan__color plan__color--gold"></div>
-      <h3>Basic</h3>
-      <div class="plan__for">Za manja gazdinstva i korisnike kojima treba osnovna evidencija</div>
-      <div class="plan__limit">Proizvođač kupuje direktno</div>
-      <div class="plan__price">19 €<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> godišnje</span><span style="display:block;font-family:var(--font-body);font-size:0.82rem;font-weight:500;color:var(--text-secondary);margin-top:0.4rem">Preko hladnjače ili savetnika: 10 € godišnje</span></div>
-      <ul class="plan__features">
-        <li>Osnovna evidencija proizvodnje i rada po parceli</li>
-        <li>Ručni unos podataka i aktivnosti</li>
-        <li>Bez meteo podataka</li>
-        <li>Bez karence</li>
-        <li>Bez bilansa proizvodnje</li>
-        <li>Bez QR unosa</li>
-      </ul>
-      <a href="#kontakt" class="plan__cta">Zatražite ponudu</a>
-    </div>
-
-    <div class="plan plan--featured">
-      <div class="plan__badge">Pro</div>
-      <div class="plan__color plan__color--green"></div>
-      <h3>Pro</h3>
-      <div class="plan__for">Za firme i proizvođače koji žele punu kontrolu nad proizvodnjom</div>
-      <div class="plan__limit">Proizvođač kupuje direktno · uključuje Basic</div>
-      <div class="plan__price">39 €<span style="font-size:0.7em;font-weight:400;color:var(--text-muted)"> godišnje</span><span style="display:block;font-family:var(--font-body);font-size:0.82rem;font-weight:500;color:var(--text-secondary);margin-top:0.4rem">Preko hladnjače ili savetnika: 20 € godišnje</span></div>
-      <ul class="plan__features">
-        <li>Knjiga polja i evidencija tretmana</li>
-        <li>Parcele, istorija rada i preporučena doza</li>
-        <li>Karenca, lager preparata i potrošnja po parceli</li>
-        <li>Troškovi proizvodnje i bilans sezone</li>
-        <li>Meteo podaci i pregled uslova rada</li>
-        <li>QR unos i napredniji operativni tok rada</li>
-      </ul>
-      <a href="#kontakt" class="plan__cta">Zakažite prezentaciju</a>
+    <div class="faq reveal">
+      <details open>
+        <summary>Na kom telefonu radi AgriX Gazdinstvo?</summary>
+        <p>Na Android telefonu i iPhone-u, kroz pretraživač. Aplikacija se dodaje na početni ekran telefona, bez instalacije iz prodavnice aplikacija.</p>
+      </details>
+      <details>
+        <summary>Odakle stižu kartica, predaje i cene?</summary>
+        <p>Iz centrale otkupljivača koji radi u AgriX Otkupu. Kartica na telefonu ima iste redove kao kartica koju centrala štampa. Kad kartica nije učitana, telefon prikazuje crticu, a ne nulu.</p>
+      </details>
+      <details>
+        <summary>Šta ako tretman nije upisan istog dana?</summary>
+        <p>Rad se može upisati do tri dana unazad, a uz zapis ostaje i vreme upisa. Karenca se računa od dana tretmana, ne od dana kada je upisan.</p>
+      </details>
+      <details>
+        <summary>Ko plaća naloge kooperanata?</summary>
+        <p>Proizvođač koji kupuje sam plaća 19 € za Basic ili 39 € za Pro godišnje. Kad naloge otvara hladnjača ili savetnik, cena je 10 € ili 20 €, a prvih 50 Basic naloga partner dobija bez naknade.</p>
+      </details>
+      <details>
+        <summary>Da li je AgriX Gazdinstvo deo AgriX Otkupa?</summary>
+        <p>Ne. Gazdinstvo je poseban proizvod i ugovara se posebno. Uz AgriX Otkup dobija vezu sa centralom: karticu prema firmi, predaje, isplate i cene otkupnog mesta.</p>
+      </details>
     </div>
   </div>
+</section>
 
-  <p style="text-align:center;font-size:0.84rem;color:var(--text-muted);max-width:760px;margin:1.25rem auto 0;line-height:1.7">Plaća se samo godišnja pretplata. Novi korisnik dobija <strong>30 dana Basic-a besplatno</strong>, bez kartice i bez automatske naplate; uz plaćen Basic, Pro se jednom može probati 30 dana. Niža cena važi za naloge preko hladnjače ili savetnika, a prvih 50 Basic naloga partner dobija bez naknade. Proizvođač ima jedan Pro nalog: ko ga prvi aktivira, taj ga plaća.</p>
-</div></section>
-
-<!-- CTA -->
-<section class="cta-final" id="kontakt"><div class="container"><div class="cta-final__inner">
-  <h2 class="section__title" style="text-align:center">Pogledajte kako AgriX Gazdinstvo funkcioniše<br>u vašem modelu rada.</h2>
-  <p class="section__desc">Pokazaćemo vam kako AgriX Gazdinstvo povezuje knjigu polja, tretmane, karencu, lager, troškove i rezultat sezone u jednom operativnom sistemu za vođenje proizvodnje.</p>
-  <div class="cta-final__actions">
-    <a href="mailto:office@agrix.rs" class="btn btn--primary">Zakažite prezentaciju <span class="btn__arrow">→</span></a>
-    <a href="mailto:dusan@agrix.rs" class="btn btn--secondary">Kontaktirajte nas</a>
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2 class="display h3">Pogledajte knjigu polja na primeru vaših <em>kooperanata</em>.</h2>
+        <p>Na demonstraciji prolazimo isti put kao na ovoj strani: tretman, karenca, otkup, isplata i rezultat parcele.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="index.html#kontakt" class="btn btn--gold">Zakažite demonstraciju</a>
+        <a href="otkup.html" class="btn btn--ghost">Pogledajte AgriX Otkup</a>
+      </div>
+    </div>
   </div>
-  <div class="cta-final__phone">
-    <span class="cta-final__phone-label">Ili pozovite direktno</span>
-    <a href="tel:+381692892162" class="cta-final__phone-link">+381 69 289 21 62</a>
-  </div>
-  <div class="cta-final__contact">
-    <a href="https://www.agrix.rs">www.agrix.rs</a>
-    <a href="mailto:info@agrix.rs">info@agrix.rs</a>
-    <a href="mailto:dusan@agrix.rs">Dušan Miladinović</a>
-  </div>
-</div></div></section>
+</section>
 
-<!-- SEO BLOK -->
-<div class="seo-block"><div class="seo-block__inner">
-  <h2>Softver za vođenje gazdinstva i digitalnu knjigu polja</h2>
-  <p>AgriX Gazdinstvo je softver za vođenje gazdinstva namenjen proizvođačima, hladnjačama i firmama koje rade sa kooperantima. Sistem povezuje knjigu polja, evidenciju tretmana, lager preparata, troškove proizvodnje, parcele sa meteo podacima i bilans sezone u jednom operativnom toku. Evidencija nastaje u radu, a ne naknadno — što znači manje grešaka, precizniju evidenciju i jasniji pregled rezultata proizvodnje po parceli i za celo gazdinstvo.</p>
-</div></div>
+</main>
 
-<!-- FOOTER -->
 <footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand-col">
-      <span class="footer__brand">Agri<span class="green">X</span></span>
-      <div class="footer__products">
-        <span>AgriX Otkup</span>
-        <span>AgriX Gazdinstvo</span>
-        <span>AgriX GGAP</span>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Agri<span>X</span></div>
+        <p class="footer__tag">Softver za otkup voća i hladnjače: centrala, otkupna mesta, prevoz i kooperanti u jednom toku.</p>
+      </div>
+      <div>
+        <h4>Proizvod</h4>
+        <ul><li><a href="otkup.html">AgriX Otkup</a></li><li><a href="desktop.html">AgriX Desktop</a></li><li><a href="mobile.html">AgriX Mobile</a></li><li><a href="gazdinstvo.html" aria-current="page">AgriX Gazdinstvo</a></li><li><a href="otkup.html#moduli">Dodatni moduli</a></li><li><a href="otkup.html#tok">Kako radi</a></li><li><a href="ggap.html">GGAP pilot</a></li><li><a href="bezbednost.html">Bezbednost</a></li></ul>
+      </div>
+      <div>
+        <h4>Firma</h4>
+        <ul><li><a href="o-nama.html">O nama</a></li><li><a href="otkup.html#uvodjenje">Uvođenje</a></li><li><a href="index.html#kontakt">Kontakt</a></li><li><a href="tel:+381692892162">+381 69 289 21 62</a></li><li><a href="mailto:office@agrix.rs">office@agrix.rs</a></li></ul>
+      </div>
+      <div>
+        <h4>Pravno</h4>
+        <ul><li><a href="privatnost.html">Politika privatnosti</a></li><li><a href="cookies.html">Politika kolačića</a></li><li><a href="uslovi.html">Uslovi korišćenja</a></li></ul>
       </div>
     </div>
-
-    <div class="footer__meta">
-      © 2026 · Digitalna infrastruktura za savremenu poljoprivredu
-    </div>
-
-    <div class="footer__legal">
-      <a href="privatnost.html">Politika privatnosti</a>
-      <a href="cookies.html">Politika kolačića</a>
-      <a href="uslovi.html">Uslovi korišćenja</a>
-    </div>
+    <div class="footer__bottom"><span>© <span id="year">2026</span> AgriX</span><span>agrix.rs</span></div>
   </div>
 </footer>
 
-<script>
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.benefit, .reason, .role-card, .plan, .vstep').forEach(el => observer.observe(el));
-
-const nav = document.getElementById('nav');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-window.addEventListener('scroll', () => {
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) {
-      e.preventDefault();
-      window.scrollTo({
-        top: t.getBoundingClientRect().top + window.pageYOffset - 80,
-        behavior: 'smooth'
-      });
-
-      if (navLinks && navLinks.classList.contains('open')) {
-        navLinks.classList.remove('open');
-        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-      }
-    }
-  });
-});
-
-document.querySelectorAll('.detail-card__toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const card = btn.closest('.detail-card');
-    const isOpen = card.classList.contains('open');
-
-    document.querySelectorAll('.detail-card.open').forEach(c => {
-      c.classList.remove('open');
-      c.querySelector('.detail-card__toggle').setAttribute('aria-expanded', 'false');
-    });
-
-    if (!isOpen) {
-      card.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (nav && !nav.contains(e.target)) {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-}
-</script>
+<script src="js/agrix-icons.js"></script>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>

@@ -214,7 +214,7 @@
       '<div class="lb__bar"><div class="lb__meta"><span class="lb__count"></span>' +
       '<h2 class="lb__title" id="lbTitle"></h2><p class="lb__cap"></p><p class="lb__legend" hidden></p></div>' +
       '<button type="button" class="lb__btn lb__close" aria-label="Zatvori">' + (IC.x || '&times;') + '</button></div>' +
-      '<div class="lb__stage"><span class="lb__spin" aria-hidden="true"></span><img class="lb__img" alt="" draggable="false"><div class="lb__marks" aria-hidden="true"></div></div>' +
+      '<div class="lb__stage"><span class="lb__spin" aria-hidden="true"></span><img class="lb__img" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div class="lb__marks" aria-hidden="true"></div></div>' +
       '<button type="button" class="lb__btn lb__nav lb__prev" aria-label="Prethodni dokument">' + chev('M15 5l-7 7 7 7') + '</button>' +
       '<button type="button" class="lb__btn lb__nav lb__next" aria-label="Sledeći dokument">' + chev('M9 5l7 7-7 7') + '</button>' +
       '<p class="lb__foot"></p>';

@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=1">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=1">
+<link rel="stylesheet" href="../css/pwa-app.css?v=2">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="koop-pregled"><div class="pwa has-koop-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
@@ -17,7 +17,7 @@
     <div class="header-left">
         <div class="header-brand">
             <img id="headerBrandLogo" src="../img/AgriX-Gazdinstvo-Logo-Final.png" alt="AgriX Gazdinstvo" class="header-brand-logo">
-            <span class="header-sub" id="headerInfo">Kooperant: Milan Petrović</span>
+            <span class="header-sub" id="headerInfo">Kooperant: Vesna Đorđević</span>
         </div>
     </div>
     <div class="header-actions">
@@ -39,37 +39,70 @@
                 <div class="home-hero-top">
                     <div>
                         <div class="home-eyebrow">Pregled gazdinstva</div>
-                        <h1 class="home-title" id="homeName">Milan Petrović</h1>
+                        <h1 class="home-title" id="homeName">Vesna Đorđević</h1>
                         <div class="home-subline">
                             Kooperant:
-                            <span id="homeKoopId">KOOP-0142</span>
+                            <span id="homeKoopId">KOOP-00141</span>
                         </div>
                     </div>
                     <button type="button" class="home-add-btn" data-action="open-home-quick-actions">Akcije</button>
                 </div>
             </div>
-            <div class="home-kpi-grid">
-                <div class="home-kpi-card">
-                    <div class="home-kpi-label">Današnji radovi</div>
-                    <div class="home-kpi-value" id="homeKpiRadovi">0</div>
-                </div>
-                <div class="home-kpi-card">
-                    <div class="home-kpi-label">Aktivna upozorenja</div>
-                    <div class="home-kpi-value is-warning" id="homeKpiAlerts">1</div>
-                </div>
-                <div class="home-kpi-card">
-                    <div class="home-kpi-label">Saldo</div>
-                    <div class="home-kpi-value" id="homeKpiSaldo">188.200</div>
-                </div>
-            </div>
             <div class="home-grid">
+                <div class="home-card home-card--novac">
+                    <div class="home-card-head">
+                        <div>
+                            <div class="home-card-title">Novac</div>
+                            <div class="home-card-subtitle">Stanje sa otkupljivačem</div>
+                        </div>
+                        <button type="button" class="home-card-link" data-route="tab" data-tab="kartica">Kartica</button>
+                    </div>
+                    <div class="home-novac-saldo">
+                        <span class="home-novac-znacenje" id="homeKarticaSaldoZnacenje">Izmireno</span>
+                        <strong class="home-novac-iznos" id="homeKarticaSaldo">0</strong>
+                    </div>
+                    <div class="home-novac-isplata" id="homeNovacIsplata">Poslednja isplata: 20.07.2026., 60.680 RSD</div>
+                    <div class="home-kartica-summary">
+                        <div class="home-kartica-row">
+                            <span>Vrednost robe ove godine</span>
+                            <strong id="homeKarticaZad">60.680</strong>
+                        </div>
+                        <div class="home-kartica-row">
+                            <span>Primljeno ove godine</span>
+                            <strong id="homeKarticaRaz">60.680</strong>
+                        </div>
+                    </div>
+                </div>
                 <div class="home-card">
                     <div class="home-card-head">
                         <div>
-                            <div class="home-card-title">Upozorenja</div>
+                            <div class="home-card-title">Moje predaje</div>
+                            <div class="home-card-subtitle">Ove godine</div>
+                        </div>
+                        <button type="button" class="home-card-link" data-route="tab" data-tab="knjigapolja">Sve</button>
+                    </div>
+                    <div id="homePredaje" class="home-blok">
+        <div class="home-kartica-row"><span>Predaja</span><strong>1</strong></div>
+        <div class="home-kartica-row"><span>Ukupno</span><strong>148 kg</strong></div>
+        <div class="home-blok-poslednja">Poslednja: 14.07.2026., Malina Vilamet, 148 kg</div>
+    </div>
+                </div>
+                <div class="home-card">
+                    <div class="home-card-head">
+                        <div>
+                            <div class="home-card-title">Smem li da berem?</div>
+                            <div class="home-card-subtitle">Karenca po parceli, iz upisanih tretmana</div>
+                        </div>
+                        <button type="button" class="home-card-link" data-route="tab" data-tab="agromere">Radovi</button>
+                    </div>
+                    <div id="homeBerba" class="home-blok"><div class="home-berba-red is-karenca"><span>312/2 — Malina</span><strong>Karenca do 24.07.2026. (još 2 dana)</strong></div></div>
+                </div>
+                <div class="home-card">
+                    <div class="home-card-head">
+                        <div>
+                            <div class="home-card-title">Upozorenja </div>
                             <div class="home-card-subtitle">Meteo, sync i otvorene stavke</div>
                         </div>
-                        <button type="button" class="home-card-link" data-action="home-show-alerts">Sve</button>
                     </div>
                     <div id="homeAlertsList" class="home-list">
                 <button class="home-alert-item is-ok" data-action="pregled-alert-click" data-index="0" type="button">
@@ -89,78 +122,17 @@
                         <div class="home-alert-text">Svi podaci su sinhronizovani.</div>
                 </div>
             </button>
-                <button class="home-alert-item is-danger" data-action="pregled-alert-click" data-index="2" type="button">
-                    <div class="home-alert-icon">⛔</div>
-                    <div>
-                        <div class="home-alert-title">Otkup</div>
-                        <div class="home-alert-text">Otkup trenutno nije aktivan.</div>
-                </div>
-            </button>
         </div>
                 </div>
                 <div class="home-card">
                     <div class="home-card-head">
                         <div>
-                            <div class="home-card-title">Brze akcije</div>
-                            <div class="home-card-subtitle">Najčešće radnje</div>
+                            <div class="home-card-title">Današnje cene</div>
+                            <div class="home-card-subtitle" id="homeCeneStatus">Cenovnik vaše stanice</div>
                         </div>
+                        <button type="button" class="home-card-link" data-route="tab" data-tab="koopinfo">Otkup info</button>
                     </div>
-                    <div class="home-actions-grid">
-                        <button type="button" class="home-action-btn" data-action="home-go-new-rad">Novi rad</button>
-                        <button type="button" class="home-action-btn" data-action="home-go-new-trosak">Novi trošak</button>
-                        <button type="button" class="home-action-btn" data-action="home-go-scan-racun">Slikaj račun</button>
-                        <button type="button" class="home-action-btn" data-route="tab" data-tab="knjigapolja">Knjiga polja</button>
-                    </div>
-                </div>
-                <div class="home-card">
-                    <div class="home-card-head">
-                        <div>
-                            <div class="home-card-title">Mini bilans</div>
-                            <div class="home-card-subtitle">Sažetak tekuće sezone</div>
-                        </div>
-                        <button type="button" class="home-card-link" data-route="tab" data-tab="knjigapolja">Otvori</button>
-                    </div>
-                    <div class="home-bilans-grid">
-                        <div class="home-bilans-item">
-                            <span>Proizvodnja</span>
-                            <strong id="homeBilansProizvodnja">315.000</strong>
-                        </div>
-                        <div class="home-bilans-item">
-                            <span>Troškovi</span>
-                            <strong id="homeBilansTroskovi">24.000</strong>
-                        </div>
-                        <div class="home-bilans-item">
-                            <span>Agrohemija</span>
-                            <strong id="homeBilansAgro">3.920</strong>
-                        </div>
-                        <div class="home-bilans-item">
-                            <span>Rezultat</span>
-                            <strong id="homeBilansRezultat">287.080</strong>
-                        </div>
-                    </div>
-                </div>
-                <div class="home-card">
-                    <div class="home-card-head">
-                        <div>
-                            <div class="home-card-title">Sažetak kartice</div>
-                            <div class="home-card-subtitle">Poslednje stanje sa otkupljivačem</div>
-                        </div>
-                        <button type="button" class="home-card-link" data-route="tab" data-tab="kartica">Kartica</button>
-                    </div>
-                    <div class="home-kartica-summary">
-                        <div class="home-kartica-row">
-                            <span>Zaduženje</span>
-                            <strong id="homeKarticaZad">126.800</strong>
-                        </div>
-                        <div class="home-kartica-row">
-                            <span>Razduženje</span>
-                            <strong id="homeKarticaRaz">315.000</strong>
-                        </div>
-                        <div class="home-kartica-row home-kartica-row--saldo">
-                            <span>Saldo</span>
-                            <strong id="homeKarticaSaldo">188.200</strong>
-                        </div>
-                    </div>
+                    <div id="homeCene" class="home-blok"><div class="home-kartica-row"><span>Malina Vilamet (I)</span><strong>410 RSD/kg</strong></div><div class="home-kartica-row"><span>Malina Vilamet (II)</span><strong>300 RSD/kg</strong></div><div class="home-kartica-row"><span>Malina Polka (I)</span><strong>390 RSD/kg</strong></div><div class="home-kartica-row"><span>Malina Vilamet (I)</span><strong>420 RSD/kg</strong></div><div class="home-kartica-row"><span>Malina Vilamet (II)</span><strong>300 RSD/kg</strong></div><div class="home-kartica-row"><span>Malina Polka (I)</span><strong>400 RSD/kg</strong></div><div class="home-blok-napomena">Još 1 u Otkup info.</div></div>
                 </div>
             </div>
         </div>
@@ -188,7 +160,8 @@
         <span class="bottom-nav-label">Više</span>
     </button>
 </div>
+<div class="toast" id="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
 </div></div>
-<script src="../js/pwa-screen.js?v=1"></script>
+<script src="../js/pwa-screen.js?v=2"></script>
 </body>
 </html>
