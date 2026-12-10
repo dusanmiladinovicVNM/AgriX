@@ -212,9 +212,9 @@
     root.setAttribute('aria-labelledby', 'lbTitle');
     root.innerHTML =
       '<div class="lb__bar"><div class="lb__meta"><span class="lb__count"></span>' +
-      '<h2 class="lb__title" id="lbTitle"></h2><p class="lb__cap"></p></div>' +
+      '<h2 class="lb__title" id="lbTitle"></h2><p class="lb__cap"></p><p class="lb__legend" hidden></p></div>' +
       '<button type="button" class="lb__btn lb__close" aria-label="Zatvori">' + (IC.x || '&times;') + '</button></div>' +
-      '<div class="lb__stage"><span class="lb__spin" aria-hidden="true"></span><img class="lb__img" alt="" draggable="false"></div>' +
+      '<div class="lb__stage"><span class="lb__spin" aria-hidden="true"></span><img class="lb__img" alt="" draggable="false"><div class="lb__marks" aria-hidden="true"></div></div>' +
       '<button type="button" class="lb__btn lb__nav lb__prev" aria-label="Prethodni dokument">' + chev('M15 5l-7 7 7 7') + '</button>' +
       '<button type="button" class="lb__btn lb__nav lb__next" aria-label="Sledeći dokument">' + chev('M9 5l7 7-7 7') + '</button>' +
       '<p class="lb__foot"></p>';
@@ -222,6 +222,11 @@
 
     var q = function (c) { return root.querySelector(c); };
     var stage = q('.lb__stage'), img = q('.lb__img');
+    var marks = q('.lb__marks'), legend = q('.lb__legend');
+    /* oznake brojeva: link nosi data-lb-mark="kljuc:x,y,w,h|..." (delovi slike),
+       a #lbOznake na strani daje za kljuc [broj, opis, boja] za legendu */
+    var OZ = {};
+    try { var ozEl = document.getElementById('lbOznake'); if (ozEl) OZ = JSON.parse(ozEl.textContent); } catch (e) { OZ = {}; }
     var bClose = q('.lb__close'), bPrev = q('.lb__prev'), bNext = q('.lb__next');
     var narrow = window.matchMedia('(max-width: 760px)');
     var coarse = window.matchMedia('(pointer: coarse)');
@@ -237,6 +242,8 @@
     var apply = function (anim) {
       img.style.transition = anim ? 'transform .25s ease, opacity .2s' : 'opacity .2s';
       img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+      marks.style.transition = img.style.transition;
+      marks.style.transform = img.style.transform;
       root.classList.toggle('is-zoom', s > 1.01);
     };
     var layout = function (keep) {
@@ -246,6 +253,7 @@
       var r = Math.min((W - 2 * px) / img.naturalWidth, (H - 2 * py) / img.naturalHeight, 1);
       w0 = img.naturalWidth * r; h0 = img.naturalHeight * r;
       img.style.width = w0 + 'px'; img.style.height = h0 + 'px';
+      marks.style.width = w0 + 'px'; marks.style.height = h0 + 'px';
       if (!keep) s = 1;
       clamp(); apply(false);
     };
@@ -272,15 +280,43 @@
       q('.lb__title').textContent = title;
       q('.lb__cap').textContent = a.getAttribute('data-lb-cap') || '';
       img.alt = title ? 'Primer: ' + title : '';
+      var seen = [];
+      marks.innerHTML = '';
+      (a.getAttribute('data-lb-mark') || '').split('|').forEach(function (m) {
+        var p = m.split(':'), v = p.length === 2 ? p[1].split(',').map(Number) : [];
+        if (v.length !== 4) return;
+        var el = document.createElement('span');
+        el.className = 'lb__mark';
+        el.style.left = v[0] * 100 + '%'; el.style.top = v[1] * 100 + '%';
+        el.style.width = v[2] * 100 + '%'; el.style.height = v[3] * 100 + '%';
+        if (OZ[p[0]]) el.style.setProperty('--c', OZ[p[0]][2]);
+        marks.appendChild(el);
+        if (seen.indexOf(p[0]) < 0) seen.push(p[0]);
+      });
+      legend.innerHTML = '';
+      seen.forEach(function (k) {
+        var o = OZ[k];
+        if (!o) return;
+        var c = document.createElement('span'), b = document.createElement('b');
+        c.className = 'lb__chip';
+        c.style.setProperty('--c', o[2]);
+        b.textContent = o[0];
+        c.appendChild(b);
+        c.appendChild(document.createTextNode(' ' + o[1]));
+        legend.appendChild(c);
+      });
+      legend.hidden = !legend.firstChild;
       var done = function () {
         if (img.getAttribute('src') !== src) return;
         layout(false);
         img.style.opacity = '1';
+        marks.style.opacity = '1';
         root.classList.remove('is-loading');
         if (group.length > 1) { preload(idx + 1); preload(idx - 1); }
       };
       root.classList.add('is-loading');
       img.style.opacity = '0';
+      marks.style.opacity = '0';
       img.onload = done;
       img.src = src;
       if (img.complete && img.naturalWidth) done();

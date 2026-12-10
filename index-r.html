@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/agrix.css?v=7">
+<link rel="stylesheet" href="css/agrix.css?v=8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
@@ -90,11 +90,12 @@
       <h2 class="display h2">Svaki korak polazi od <em>prethodnog</em>.</h2>
       <p class="lead">Otkupni list postaje osnova otpremnice, otpremnica ulazi u zbirnu, zbirna u prijemnicu i fakturu, a uplata se vezuje za dokument na koji se odnosi. Centrala ne usaglašava brojke telefonom.</p>
     </div>
-    <p class="eco__note reveal"><span class="i" data-ag-icon="doc"></span>Kartice su pravi dokumenti koje program štampa, za izmišljenu firmu i kooperante. Klik otvara ceo dokument.</p>
+    <p class="eco__note reveal"><span class="i" data-ag-icon="doc"></span>Kartice su pravi dokumenti koje program štampa, za izmišljenu firmu i kooperante. Klik otvara ceo dokument, a u njemu su obojeni brojevi koji prelaze iz dokumenta u dokument.</p>
+    <script type="application/json" id="lbOznake">{"otk": ["1/140726-8", "otkupni list", "#e3a008"], "otp": ["1/140726-3", "otpremnica", "#16a34a"], "zbr": ["1/140726-4", "zbirna", "#2563eb"], "prj": ["PR-1042", "prijemnica", "#ea580c"], "fak": ["13/2026", "faktura", "#9333ea"], "pal": ["91/2026", "paleta", "#0891b2"], "rev": ["R-0712-1", "revers", "#92400e"], "koop": ["Vesna Đorđević", "šifra KOOP-00141", "#db2777"]}</script>
     <div class="eco__map eco__map--dok reveal">
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/kartica.png" data-lb="tok" aria-label="01 Kooperant: otvori primer kartice kooperanta" data-lb-title="Kartica kooperanta" data-lb-cap="Sve što je kooperant primio, predao i naplatio, na jednom mestu: revers gajbica, otkupni list i isplata virmanom, sa saldom novca i ambalaže.">
-          <img class="eco__thumb" src="img/dok/kartica-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/kartica.png?v=2" data-lb="tok" data-lb-mark="rev:0.1237,0.4447,0.0625,0.0316|otk:0.1237,0.5225,0.0794,0.0377|koop:0.1225,0.2697,0.1869,0.0352" aria-label="01 Kooperant: otvori primer kartice kooperanta" data-lb-title="Kartica kooperanta" data-lb-cap="Sve što je kooperant primio, predao i naplatio, na jednom mestu: revers gajbica, otkupni list i isplata virmanom 20.07. po nalogu iz specifikacije, sa saldom novca i ambalaže.">
+          <img class="eco__thumb" src="img/dok/kartica-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="qr"></span></span><span class="eco__step">01</span></span>
             <h3 class="eco__name">Kooperant</h3>
@@ -104,8 +105,8 @@
         </a>
       </article>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/otkupni-list.png" data-lb="tok" aria-label="02 Otkupni list: otvori primer otkupnog lista" data-lb-title="Otkupni list 1/140726-8" data-lb-cap="Štampa se na otkupnom mestu, u dva primerka. Cena sa PDV nadoknadom, iznos za isplatu i saldo gajbica računaju se sami.">
-          <img class="eco__thumb" src="img/dok/otkupni-list-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/otkupni-list.png?v=2" data-lb="tok" data-lb-mark="otk:0.5406,0.2296,0.1406,0.0559|koop:0.0244,0.3462,0.1394,0.0361" aria-label="02 Otkupni list: otvori primer otkupnog lista" data-lb-title="Otkupni list 1/140726-8" data-lb-cap="Štampa se na otkupnom mestu, u dva primerka. Cena sa PDV nadoknadom, iznos za isplatu i saldo gajbica računaju se sami.">
+          <img class="eco__thumb" src="img/dok/otkupni-list-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="doc"></span></span><span class="eco__step">02</span></span>
             <h3 class="eco__name">Otkupni list</h3>
@@ -115,8 +116,8 @@
         </a>
       </article>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/otpremnica.png" data-lb="tok" aria-label="03 Otpremnica i prevoz: otvori primer otpremnice" data-lb-title="Otpremnica 1/140726-3" data-lb-cap="Nastaje iz otkupnih listova tog dana. Kilogrami, gajbe i vrednost se ne prepisuju.">
-          <img class="eco__thumb" src="img/dok/otpremnica-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/otpremnica.png?v=2" data-lb="tok" data-lb-mark="otp:0.54,0.2296,0.14,0.0559" aria-label="03 Otpremnica i prevoz: otvori primer otpremnice" data-lb-title="Otpremnica 1/140726-3" data-lb-cap="Nastaje iz otkupnih listova koji idu istim prevozom, pa se kilogrami, gajbe i vrednost ne prepisuju. Štampa se na obrascu otkupnog lista, zato uz robu nosi i zbirni obračun tih listova: osnovicu, PDV nadoknadu i ukupan iznos.">
+          <img class="eco__thumb" src="img/dok/otpremnica-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="truck"></span></span><span class="eco__step">03</span></span>
             <h3 class="eco__name">Otpremnica i prevoz</h3>
@@ -126,8 +127,8 @@
         </a>
       </article>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/prijemnica.png" data-lb="tok" aria-label="04 Zbirna i prijemnica: otvori primere, dva dokumenta" data-lb-title="Prijemnica PR-1042" data-lb-cap="Prijem u hladnjači po zbirnoj 1/140726-4: 640 kg i 214 gajbica, sa cenom i vrednošću za fakturu.">
-          <img class="eco__thumb" src="img/dok/prijemnica-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/prijemnica.png?v=2" data-lb="tok" data-lb-mark="prj:0.5487,0.3001,0.1025,0.0547|zbr:0.5675,0.4236,0.09,0.0491" aria-label="04 Zbirna i prijemnica: otvori primere, dva dokumenta" data-lb-title="Prijemnica PR-1042" data-lb-cap="Prijem u hladnjači po zbirnoj 1/140726-4: 640 kg i 214 gajbica, sa cenom i vrednošću za fakturu.">
+          <img class="eco__thumb" src="img/dok/prijemnica-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="factory"></span></span><span class="eco__step">04</span></span>
             <h3 class="eco__name">Zbirna i prijemnica</h3>
@@ -135,15 +136,15 @@
             <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Prijemnica · Manjak po zbirnoj</span>
           </span>
         </a>
-        <a hidden href="img/dok/manjak-zbirne.png" data-lb="tok" data-lb-thumb="img/dok/manjak-zbirne-m.jpg" data-lb-title="Manjak po zbirnoj · vozač Nenad Stanković" data-lb-cap="Za svaku zbirnu vozača: koliko je kilograma krenulo, koliko je primljeno kod kupca i koliki je manjak.">Manjak po zbirnoj</a>
+        <a hidden href="img/dok/manjak-zbirne.png?v=2" data-lb="tok" data-lb-mark="zbr:0.0351,0.6447,0.1293,0.0639" data-lb-thumb="img/dok/manjak-zbirne-m.jpg?v=2" data-lb-title="Manjak po zbirnoj · vozač Nenad Stanković" data-lb-cap="Za svaku zbirnu vozača: koliko je kilograma krenulo, koliko je primljeno kod kupca i koliki je manjak.">Manjak po zbirnoj</a>
       </article>
       <div class="eco__core">
         <div class="eco__core-mark">Agri<span>X</span></div>
         <div class="eco__core-tag">jedan zapis<br>od otkupa do izvoda</div>
       </div>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/revers.png" data-lb="tok" aria-label="05 Ambalaža i palete: otvori primere, dva dokumenta" data-lb-title="Revers R-0712-1" data-lb-cap="Izdavanje praznih gajbica kooperantu pre berbe. Saldo ambalaže dalje prati svaki otkupni list.">
-          <img class="eco__thumb" src="img/dok/revers-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/revers.png?v=2" data-lb="tok" data-lb-mark="rev:0.5181,0.2324,0.1069,0.0465|koop:0.1225,0.3456,0.1363,0.0369" aria-label="05 Ambalaža i palete: otvori primere, dva dokumenta" data-lb-title="Revers R-0712-1" data-lb-cap="Izdavanje praznih gajbica kooperantu pre berbe. Saldo ambalaže dalje prati svaki otkupni list.">
+          <img class="eco__thumb" src="img/dok/revers-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="package"></span></span><span class="eco__step">05</span></span>
             <h3 class="eco__name">Ambalaža i palete</h3>
@@ -151,11 +152,11 @@
             <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Revers · Paletni list</span>
           </span>
         </a>
-        <a hidden href="img/dok/paletni-list.png" data-lb="tok" data-lb-thumb="img/dok/paletni-list-m.jpg" data-lb-title="Paletni list 91/2026" data-lb-cap="Paleta nosi neto, ambalažu i bruto, i spisak otkupnih listova iz kojih roba može da potiče.">Paletni list</a>
+        <a hidden href="img/dok/paletni-list.png?v=2" data-lb="tok" data-lb-mark="pal:0.1868,0.2829,0.0827,0.0351|otk:0.3729,0.6775,0.1087,0.0333|koop:0.1881,0.6811,0.1194,0.0261" data-lb-thumb="img/dok/paletni-list-m.jpg?v=2" data-lb-title="Paletni list 91/2026" data-lb-cap="Paleta nosi neto, ambalažu i bruto, i spisak otkupnih listova iz kojih roba može da potiče. Kooperant je ovde označen šifrom: KOOP-00141 je Vesna Đorđević.">Paletni list</a>
       </article>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/faktura.png" data-lb="tok" aria-label="06 Faktura: otvori primer fakture" data-lb-title="Faktura 13/2026" data-lb-cap="Faktura nastaje iz prijemnice koja čeka fakturisanje, a ne iz prepisanih brojeva.">
-          <img class="eco__thumb" src="img/dok/faktura-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/faktura.png?v=2" data-lb="tok" data-lb-mark="fak:0.0938,0.4172,0.0775,0.0503|prj:0.0945,0.694,0.0749,0.0384" aria-label="06 Faktura: otvori primer fakture" data-lb-title="Faktura 13/2026" data-lb-cap="Faktura nastaje iz prijemnice koja čeka fakturisanje, a ne iz prepisanih brojeva. Ovo je interni primerak; e-faktura sa osnovicom, PDV-om i datumom prometa ide iz programa na SEF.">
+          <img class="eco__thumb" src="img/dok/faktura-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="print"></span></span><span class="eco__step">06</span></span>
             <h3 class="eco__name">Faktura</h3>
@@ -165,8 +166,8 @@
         </a>
       </article>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/specifikacija-isplata.png" data-lb="tok" aria-label="07 Izvod i isplate: otvori primere, tri dokumenta" data-lb-title="Specifikacija isplata kooperantima" data-lb-cap="Pregled pre plaćanja: po svakom otkupnom listu ukupno, već isplaćeno, otvoreno i iznos za nalog.">
-          <img class="eco__thumb" src="img/dok/specifikacija-isplata-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/specifikacija-isplata.png?v=2" data-lb="tok" data-lb-mark="otk:0.1469,0.58,0.0775,0.0689|koop:0.2369,0.5822,0.1025,0.06" aria-label="07 Izvod i isplate: otvori primere, tri dokumenta" data-lb-title="Specifikacija isplata kooperantima" data-lb-cap="Pregled pre plaćanja, 20.07.: po svakom otkupnom listu ukupno, već isplaćeno, otvoreno i iznos za nalog. Virman od istog dana vidi se na kartici kooperanta.">
+          <img class="eco__thumb" src="img/dok/specifikacija-isplata-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="bank"></span></span><span class="eco__step">07</span></span>
             <h3 class="eco__name">Izvod i isplate</h3>
@@ -174,12 +175,12 @@
             <span class="eco__docs"><span class="i" data-ag-icon="expand"></span>Isplata · Doplata · Nalozi</span>
           </span>
         </a>
-        <a hidden href="img/dok/specifikacija-doplate.png" data-lb="tok" data-lb-thumb="img/dok/specifikacija-doplate-m.jpg" data-lb-title="Specifikacija doplate 1/050826-001" data-lb-cap="Doplata posle sezone, po kilogramu za svaki otkupni blok kooperanta, sa PDV nadoknadom i iznosom za isplatu. Knjiži se na karticu kooperanta.">Specifikacija doplate</a>
-        <a hidden href="img/dok/nalozi-banka.png" data-lb="tok" data-lb-thumb="img/dok/nalozi-banka-m.jpg" data-lb-title="Nalozi za banku (CSV)" data-lb-cap="Fajl za uvoz u elektronsko bankarstvo: račun, iznos i poziv na broj otkupnog lista za svakog kooperanta. Ovde otvoren u Excelu.">Nalozi za banku</a>
+        <a hidden href="img/dok/specifikacija-doplate.png?v=2" data-lb="tok" data-lb-mark="otk:0.18,0.4312,0.0669,0.036|koop:0.0813,0.2537,0.0912,0.032" data-lb-thumb="img/dok/specifikacija-doplate-m.jpg?v=2" data-lb-title="Specifikacija doplate 1/050826-001" data-lb-cap="Doplata posle sezone, po kilogramu za svaki otkupni blok kooperanta, sa PDV nadoknadom i iznosom za isplatu. Knjiži se na karticu kooperanta.">Specifikacija doplate</a>
+        <a hidden href="img/dok/nalozi-banka.png?v=2" data-lb="tok" data-lb-mark="otk:0.6188,0.5,0.0544,0.0938|otk:0.8256,0.5,0.055,0.0938|koop:0.3556,0.5039,0.0731,0.0781" data-lb-thumb="img/dok/nalozi-banka-m.jpg?v=2" data-lb-title="Nalozi za banku (CSV)" data-lb-cap="Fajl za uvoz u elektronsko bankarstvo, napravljen iz iste specifikacije: račun, iznos i poziv na broj otkupnog lista za svakog kooperanta. Ovde otvoren u Excelu.">Nalozi za banku</a>
       </article>
       <article class="eco__node eco__node--dok">
-        <a class="eco__doc" href="img/dok/sledljivost.png" data-lb="tok" aria-label="08 Pregled i sledljivost: otvori primer sledljivosti" data-lb-title="Sledljivost otkupnog lista 1/140726-8" data-lb-cap="Od jednog otkupnog lista do otpremnice, zbirne, prijemnice, fakture i palete, sa parcelom porekla.">
-          <img class="eco__thumb" src="img/dok/sledljivost-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__doc" href="img/dok/sledljivost.png?v=2" data-lb="tok" data-lb-mark="otk:0.5537,0.1526,0.0719,0.0322|otk:0.1481,0.2825,0.0788,0.0358|otk:0.1481,0.4291,0.0775,0.0286|otp:0.1481,0.4648,0.0775,0.0286|zbr:0.1481,0.4982,0.0781,0.0358|prj:0.1481,0.5364,0.0563,0.0286|fak:0.1481,0.5733,0.0575,0.0274|pal:0.1475,0.6091,0.0206,0.0274|koop:0.2913,0.4291,0.0838,0.0286|koop:0.6275,0.2861,0.0856,0.0286|koop:0.0225,0.7521,0.0844,0.0274" aria-label="08 Pregled i sledljivost: otvori primer sledljivosti" data-lb-title="Sledljivost otkupnog lista 1/140726-8" data-lb-cap="Od jednog otkupnog lista do otpremnice, zbirne, prijemnice, fakture i palete, sa parcelom porekla. Kooperant je i ovde šifra KOOP-00141.">
+          <img class="eco__thumb" src="img/dok/sledljivost-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__body">
             <span class="eco__head"><span class="eco__icon"><span class="i" data-ag-icon="trace"></span></span><span class="eco__step">08</span></span>
             <h3 class="eco__name">Pregled i sledljivost</h3>
@@ -196,35 +197,35 @@
       </div>
       <span class="eco__izv-label">Zbirni</span>
       <div class="eco__izv-row">
-        <a class="eco__izv-item" href="img/dok/izv-zbirni-om.png" data-lb="izv" data-lb-title="Zbirni izveštaj · otkupna mesta" data-lb-cap="Sva otkupna mesta u periodu: kilogrami, vrednost i prosečna cena po mestu." aria-label="Zbirni izveštaj · otkupna mesta: otvori primer">
-          <img src="img/dok/izv-zbirni-om-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-zbirni-om.png?v=2" data-lb="izv" data-lb-title="Zbirni izveštaj · otkupna mesta" data-lb-cap="Sva otkupna mesta u periodu: kilogrami, vrednost i prosečna cena po mestu." aria-label="Zbirni izveštaj · otkupna mesta: otvori primer">
+          <img src="img/dok/izv-zbirni-om-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="home"></span><span class="eco__izv-name">Po otkupnim mestima</span></span>
         </a>
-        <a class="eco__izv-item" href="img/dok/izv-zbirni-vozac.png" data-lb="izv" data-lb-title="Zbirni izveštaj · vozači" data-lb-cap="Svi vozači: gajbice koje su izašle i vratile se, i manjak između zbirne i prijemnice." aria-label="Zbirni izveštaj · vozači: otvori primer">
-          <img src="img/dok/izv-zbirni-vozac-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-zbirni-vozac.png?v=2" data-lb="izv" data-lb-title="Zbirni izveštaj · vozači" data-lb-cap="Svi vozači: gajbice koje su izašle i vratile se, i manjak između zbirne i prijemnice." aria-label="Zbirni izveštaj · vozači: otvori primer">
+          <img src="img/dok/izv-zbirni-vozac-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="truck"></span><span class="eco__izv-name">Po vozačima</span></span>
         </a>
-        <a class="eco__izv-item" href="img/dok/izv-zbirni-kupac.png" data-lb="izv" data-lb-title="Zbirni izveštaj · kupci" data-lb-cap="Svi kupci: primljeni kilogrami, vrednost i prosečna cena po kupcu." aria-label="Zbirni izveštaj · kupci: otvori primer">
-          <img src="img/dok/izv-zbirni-kupac-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-zbirni-kupac.png?v=2" data-lb="izv" data-lb-title="Zbirni izveštaj · kupci" data-lb-cap="Svi kupci: primljeni kilogrami, vrednost i prosečna cena po kupcu." aria-label="Zbirni izveštaj · kupci: otvori primer">
+          <img src="img/dok/izv-zbirni-kupac-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="factory"></span><span class="eco__izv-name">Po kupcima</span></span>
         </a>
       </div>
       <span class="eco__izv-label">Pojedinačni</span>
       <div class="eco__izv-row">
-        <a class="eco__izv-item" href="img/dok/izv-saldo-om.png" data-lb="izv" data-lb-title="Saldo · OM Zapad" data-lb-cap="Jedno otkupno mesto: po kooperantu kilogrami, vrednost, isplaćeno, saldo, ambalaža i doplata." aria-label="Saldo · OM Zapad: otvori primer">
-          <img src="img/dok/izv-saldo-om-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-saldo-om.png?v=2" data-lb="izv" data-lb-title="Saldo · OM Zapad" data-lb-cap="Jedno otkupno mesto: po kooperantu kilogrami, vrednost, isplaćeno, saldo, ambalaža i doplata." aria-label="Saldo · OM Zapad: otvori primer">
+          <img src="img/dok/izv-saldo-om-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="home"></span><span class="eco__izv-name">Otkupno mesto · saldo</span></span>
         </a>
-        <a class="eco__izv-item" href="img/dok/izv-ambalaza-vozac.png" data-lb="izv" data-lb-title="Ambalaža · vozač Nenad Stanković" data-lb-cap="Jedan vozač: gajbice preuzete na otkupnim mestima i predate kupcu, po dokumentu." aria-label="Ambalaža · vozač Nenad Stanković: otvori primer">
-          <img src="img/dok/izv-ambalaza-vozac-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-ambalaza-vozac.png?v=2" data-lb="izv" data-lb-title="Ambalaža · vozač Nenad Stanković" data-lb-cap="Jedan vozač: gajbice preuzete na otkupnim mestima i predate kupcu, po dokumentu." aria-label="Ambalaža · vozač Nenad Stanković: otvori primer">
+          <img src="img/dok/izv-ambalaza-vozac-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="truck"></span><span class="eco__izv-name">Vozač · ambalaža</span></span>
         </a>
-        <a class="eco__izv-item" href="img/dok/izv-roba-kupac.png" data-lb="izv" data-lb-title="Otkupljena roba · Hladnjača Sever d.o.o." data-lb-cap="Jedan kupac: prijemnice po zbirnim, sa kilogramima, cenom i vrednošću." aria-label="Otkupljena roba · Hladnjača Sever d.o.o.: otvori primer">
-          <img src="img/dok/izv-roba-kupac-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-roba-kupac.png?v=2" data-lb="izv" data-lb-title="Otkupljena roba · Hladnjača Sever d.o.o." data-lb-cap="Jedan kupac: prijemnice po zbirnim, sa kilogramima, cenom i vrednošću." aria-label="Otkupljena roba · Hladnjača Sever d.o.o.: otvori primer">
+          <img src="img/dok/izv-roba-kupac-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="factory"></span><span class="eco__izv-name">Kupac · roba</span></span>
         </a>
-        <a class="eco__izv-item" href="img/dok/izv-kartica-kooperant.png" data-lb="izv" data-lb-title="Kartica · Vesna Đorđević" data-lb-cap="Jedan kooperant kao izveštaj: revers, otkup, isplata i doplata, sa saldom novca i ambalaže." aria-label="Kartica · Vesna Đorđević: otvori primer">
-          <img src="img/dok/izv-kartica-kooperant-m.jpg" width="640" height="480" alt="" loading="lazy" decoding="async">
+        <a class="eco__izv-item" href="img/dok/izv-kartica-kooperant.png?v=2" data-lb="izv" data-lb-title="Kartica · Vesna Đorđević" data-lb-cap="Jedan kooperant kao izveštaj: revers, otkup, isplata i doplata, sa saldom novca i ambalaže." aria-label="Kartica · Vesna Đorđević: otvori primer">
+          <img src="img/dok/izv-kartica-kooperant-m.jpg?v=2" width="640" height="480" alt="" loading="lazy" decoding="async">
           <span class="eco__izv-meta"><span class="i" data-ag-icon="user"></span><span class="eco__izv-name">Kooperant · kartica</span></span>
         </a>
       </div>
@@ -612,6 +613,6 @@
 </footer>
 
 <script src="js/agrix-icons.js"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
 </body>
 </html>
