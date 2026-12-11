@@ -21,7 +21,7 @@
 <link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/agrix.css?v=12">
+<link rel="stylesheet" href="css/agrix.css?v=13">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH29X0DRCG"></script>
 <script>
@@ -256,7 +256,7 @@
         </ol>
       </div>
       <div class="cta-split__col reveal">
-        <form id="leadForm" novalidate>
+        <form id="leadForm" data-upit data-vrsta="Demonstracija" novalidate>
           <div class="form__grid">
             <div class="form__field"><label class="form__label" for="ime">Ime i prezime</label><input class="form__input" id="ime" name="ime" type="text" autocomplete="name" required></div>
             <div class="form__field"><label class="form__label" for="firma">Firma</label><input class="form__input" id="firma" name="firma" type="text" autocomplete="organization" required></div>
@@ -295,19 +295,22 @@
                 <label><input type="checkbox" name="interes" value="AgriX Gazdinstvo"><span>Gazdinstvo</span></label>
               </div>
             </fieldset>
-            <div class="form__field form__field--full"><label class="form__label" for="problem">Glavni problem danas</label><textarea class="form__textarea" id="problem" name="problem" placeholder="Šta vam danas najviše oduzima vreme ili pravi greške?"></textarea></div>
+            <div class="form__field form__field--full"><label class="form__label" for="problem">Glavni problem danas</label><textarea class="form__textarea" id="problem" name="poruka" placeholder="Šta vam danas najviše oduzima vreme ili pravi greške?"></textarea></div>
             <div class="form__field form__field--full"><label class="form__label" for="cilj">Želim</label>
-              <select class="form__select" id="cilj" name="cilj">
+              <select class="form__select" id="cilj" name="vrsta">
                 <option>Demonstracija</option>
                 <option>Ponuda</option>
               </select>
             </div>
           </div>
+          <div class="sr-only" aria-hidden="true"><label for="website">Ne popunjavajte ovo polje</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="form__actions">
             <button type="submit" class="btn btn--primary">Pošaljite upit <span class="i" data-ag-icon="arrow"></span></button>
-            <p class="form__note">Dugme otvara pripremljen email u vašem programu za poštu. Ništa se ne šalje bez vas.</p>
+            <p class="form__note">Upit stiže na office@agrix.rs. Podatke koristimo samo da odgovorimo na upit (<a href="privatnost.html">Politika privatnosti</a>).</p>
           </div>
         </form>
+        <div class="note" data-upit-ok hidden tabindex="-1" role="status"><span class="i" data-ag-icon="check"></span><p><strong>Upit je primljen.</strong> Javljamo se radnim danima, telefonom ili na email koji ste ostavili.</p></div>
+        <div class="note" data-upit-greska hidden role="alert"><span class="i" data-ag-icon="info"></span><p><strong>Upit nije poslat.</strong> <a data-upit-mejl href="mailto:office@agrix.rs">Pošaljite ga mejlom</a>, sa već pripremljenim tekstom, ili pozovite <a href="tel:+381692892162">+381 69 289 21 62</a>.</p></div>
       </div>
     </div>
   </div>
@@ -340,6 +343,6 @@
 </footer>
 
 <script src="js/agrix-icons.js"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 </body>
 </html>

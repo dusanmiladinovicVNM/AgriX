@@ -145,39 +145,100 @@
     });
   });
 
-  /* upitna forma: otvara pripremljen email (bez backend-a) */
-  var form = document.getElementById('leadForm');
-  if (form) {
+  /* upitne forme [data-upit]: upit ide na server sajta (_gas/kontakt-forma.gs),
+     koji ga upise u tabelu i posalje na office@agrix.rs. Dok adresa servera
+     nije upisana, ili kad server ne odgovori, posetilac dobija pripremljen
+     email. Imena polja su kljucevi koje server ocekuje (ime, firma, email,
+     telefon, mesto, tip, stanice, roba, softver, interes, poruka, vrsta);
+     "website" je skriveno polje za botove. */
+  var KONTAKT_URL = '';
+  var KONTAKT_MAIL = 'office@agrix.rs';
+  var EMAIL_OK = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/;
+
+  function upitPolja(form) {
+    var polja = [], vidjeno = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      var ime = el.name;
+      if (!ime || ime === 'website' || vidjeno[ime] || el.type === 'submit') return;
+      vidjeno[ime] = true;
+      var natpis, vrednost;
+      if (el.type === 'checkbox') {
+        vrednost = Array.prototype.map.call(form.querySelectorAll('input[name="' + ime + '"]:checked'), function (c) { return c.value; }).join(', ');
+        var grupa = el.closest('fieldset');
+        natpis = grupa && grupa.querySelector('legend');
+      } else {
+        vrednost = (el.value || '').trim();
+        natpis = el.id && form.querySelector('label[for="' + el.id + '"]');
+      }
+      polja.push({ ime: ime, natpis: natpis ? natpis.textContent.trim() : ime, vrednost: vrednost });
+    });
+    return polja;
+  }
+
+  function upitMejl(polja, vrsta) {
+    var firma = '';
+    var redovi = ['Želim: ' + vrsta, ''];
+    polja.forEach(function (p) {
+      if (p.ime === 'firma') firma = p.vrednost;
+      if (p.ime !== 'vrsta' && p.vrednost) redovi.push(p.natpis + ': ' + p.vrednost);
+    });
+    return 'mailto:' + KONTAKT_MAIL +
+      '?subject=' + encodeURIComponent('AgriX - ' + vrsta + (firma ? ' - ' + firma : '')) +
+      '&body=' + encodeURIComponent(redovi.join('\n'));
+  }
+
+  document.querySelectorAll('form[data-upit]').forEach(function (form) {
+    var okvir = form.parentNode;
+    var potvrda = okvir.querySelector('[data-upit-ok]');
+    var greska = okvir.querySelector('[data-upit-greska]');
+    var dugme = form.querySelector('[type="submit"]');
+    var natpisDugmeta = dugme.innerHTML;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var missing = ['ime', 'firma', 'email'].filter(function (id) { return !v(id); });
-      if (missing.length) {
-        var first = document.getElementById(missing[0]);
-        if (first) { first.focus(); first.setAttribute('aria-invalid', 'true'); }
-        return;
-      }
-      var interes = Array.prototype.map.call(form.querySelectorAll('input[name="interes"]:checked'), function (c) { return c.value; }).join(', ');
-      var firma = v('firma');
-      var cilj = v('cilj') || 'Demonstracija';
-      var subject = encodeURIComponent('AgriX - ' + cilj + (firma ? ' - ' + firma : ''));
-      var body = encodeURIComponent(
-        'Želim: ' + cilj + '\n\n' +
-        'Ime i prezime: ' + v('ime') + '\n' +
-        'Firma: ' + firma + '\n' +
-        'Email: ' + v('email') + '\n' +
-        'Telefon: ' + v('telefon') + '\n\n' +
-        'Tip firme: ' + (v('tip') || '-') + '\n' +
-        'Broj otkupnih stanica: ' + (v('stanice') || '-') + '\n' +
-        'Vrste robe: ' + (v('roba') || '-') + '\n' +
-        'Postojeći softver: ' + (v('softver') || '-') + '\n' +
-        'Zanima me: ' + (interes || '-') + '\n\n' +
-        'Glavni problem danas:\n' + v('problem')
-      );
-      window.location.href = 'mailto:office@agrix.rs?subject=' + subject + '&body=' + body;
+      var nedostaje = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) {
+        var v = (el.value || '').trim();
+        return !v || (el.type === 'email' && !EMAIL_OK.test(v));
+      });
+      nedostaje.forEach(function (el) { el.setAttribute('aria-invalid', 'true'); });
+      if (nedostaje.length) { nedostaje[0].focus(); return; }
+
+      var polja = upitPolja(form);
+      var podaci = {};
+      polja.forEach(function (p) { podaci[p.ime] = p.vrednost; });
+      podaci.vrsta = podaci.vrsta || form.getAttribute('data-vrsta') || 'Upit';
+      var mejl = upitMejl(polja, podaci.vrsta);
+      if (!KONTAKT_URL) { window.location.href = mejl; return; }
+
+      podaci.strana = location.pathname;
+      podaci.website = form.elements.website ? form.elements.website.value : '';
+      greska.hidden = true;
+      dugme.disabled = true;
+      dugme.textContent = 'Šaljem…';
+      var prekid = window.AbortController ? new AbortController() : null;
+      var rok = setTimeout(function () { if (prekid) prekid.abort(); }, 20000);
+      // text/plain (podrazumevano za string) ne trazi CORS preflight
+      fetch(KONTAKT_URL, { method: 'POST', body: JSON.stringify(podaci), signal: prekid ? prekid.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (o) {
+          if (!o || !o.ok) throw new Error((o && o.code) || 'odgovor');
+          form.hidden = true;
+          potvrda.hidden = false;
+          potvrda.focus();
+          if (window.gtag) window.gtag('event', 'generate_lead', { form_name: podaci.vrsta });
+        })
+        .catch(function () {
+          greska.querySelector('[data-upit-mejl]').href = mejl;
+          greska.hidden = false;
+        })
+        .then(function () {
+          clearTimeout(rok);
+          dugme.disabled = false;
+          dugme.innerHTML = natpisDugmeta;
+        });
     });
     form.addEventListener('input', function (e) { if (e.target.value) e.target.removeAttribute('aria-invalid'); });
-  }
+  });
 
   /* video toka rada: okvir se ucitava tek na klik (bez tereta pri otvaranju strane) */
   document.querySelectorAll('[data-video]').forEach(function (btn) {

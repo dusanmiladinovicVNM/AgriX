@@ -546,6 +546,7 @@ kbd.k { display: inline-block; font: 700 .7rem var(--font-body); color: var(--fo
 .note { margin-top: 2rem; display: flex; gap: .9rem; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.3rem; font-size: .9rem; color: var(--text-secondary); line-height: 1.65; }
 .note .i { --is: 20px; color: var(--gold); margin-top: 2px; }
 .note strong { color: var(--forest); }
+.note[hidden] { display: none; }
 
 /* ── fit / anti-fit ────────────────────────────────────────────────── */
 .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
