@@ -25,7 +25,7 @@ OUT = 'app-r'
 PAGES = ['video-mobile-r.html']
 FONTS = ('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600'
          '&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap')
-VER = '2'
+VER = '3'
 
 # Aplikacija pise datum otkupnog lista kroz toLocaleDateString('sr-RS'), koji
 # daje cirilicu, dok je sve ostalo latinica. Na sajtu se prikazuje latinicom.
@@ -39,6 +39,12 @@ MESECI_CIR = ['јануар', 'фебруар', 'март', 'април', 'ма�
 VARIJANTE = {
     'otkup-koop': ('otkup-puna', 380),
     'otkup-roba': ('otkup-puna', 780),
+}
+
+# Prozor koji se u aplikaciji pomera sam (ne cela strana): ime -> (id, scrollTop).
+# Otkupni list je duzi od ekrana, a potpis kooperanta je na dnu.
+UNUTRA = {
+    'otkup-potpis': ('otkupniListModal', 9999),
 }
 
 
@@ -58,12 +64,19 @@ def body_html(cap, img_prefix):
 
 
 def device(cap, img_prefix, extra_cls=''):
+    body = body_html(cap, img_prefix)
+    if cap['name'] in UNUTRA:
+        el, top = UNUTRA[cap['name']]
+        mark = 'id="%s"' % el
+        if body.count(mark) != 1:
+            raise SystemExit('%s: nema jednog %s' % (cap['name'], mark))
+        body = body.replace(mark, '%s data-inner-scroll="%d"' % (mark, top))
     attrs = dict(cap.get('body') or {})
     cls = ('pwa ' + attrs.pop('class', '')).strip()
     a = ''.join(' %s="%s"' % (k, html.escape(v, quote=True)) for k, v in attrs.items())
     scroll = cap.get('scroll', cap.get('scrollY', 0))
     return ('<div class="pwa-dev%s" data-app="%s"><div class="%s"%s data-scroll="%d">\n%s\n</div></div>'
-            % ((' ' + extra_cls) if extra_cls else '', cap['name'], cls, a, scroll, body_html(cap, img_prefix)))
+            % ((' ' + extra_cls) if extra_cls else '', cap['name'], cls, a, scroll, body))
 
 
 def page(cap):

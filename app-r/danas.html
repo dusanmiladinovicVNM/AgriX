@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=2">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
+<link rel="stylesheet" href="../css/pwa-app.css?v=3">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=3">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="danas"><div class="pwa has-otkup-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
@@ -17,11 +17,11 @@
     <div class="header-left">
         <div class="header-brand">
             <img id="headerBrandLogo" src="../img/AgriX-Otkup-Logo-Final.png" alt="AgriX Otkup" class="header-brand-logo">
-            <span class="header-sub" id="headerInfo">Otkupac: OM Brdo</span>
+            <span class="header-sub" id="headerInfo">Otkupac: OM Zapad</span>
         </div>
     </div>
     <div class="header-actions">
-        <span class="sync-badge sync-pending" id="syncBadge">ČEKA: 7</span>
+        <span class="sync-badge sync-pending" id="syncBadge">ČEKA: 4</span>
         <button data-action="show-qr-profile" class="header-btn" type="button" aria-label="Prikaži moj QR">
             <span data-ag-icon="qr" class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg></span>
         </button>
@@ -35,7 +35,7 @@
 <div class="tab-content active" id="tab-pregled">
     <div class="app-hd">
         <div class="app-hd__row">
-            <div class="app-hd__role" id="pregledRoleEyebrow">PREGLED · OM BRDO</div>
+            <div class="app-hd__role" id="pregledRoleEyebrow">PREGLED · OM ZAPAD</div>
         </div>
         <div class="app-hd__title"><em>Danas</em></div>
         <div class="app-hd__sub">Pregled unosa, vozača i sync statusa</div>
@@ -43,19 +43,19 @@
     <div class="app-body">
         <div class="pregled-stats-grid">
             <div class="otprema-summary-card">
-                <div class="otprema-summary-value" id="statPregledCount">7</div>
+                <div class="otprema-summary-value" id="statPregledCount">4</div>
                 <div class="otprema-summary-label">Otkupa</div>
             </div>
             <div class="otprema-summary-card">
-                <div class="otprema-summary-value" id="statPregledKg">1.104</div>
+                <div class="otprema-summary-value" id="statPregledKg">642</div>
                 <div class="otprema-summary-label">Ukupno kg</div>
             </div>
             <div class="otprema-summary-card">
-                <div class="otprema-summary-value" id="statPregledVrednost">463.680</div>
+                <div class="otprema-summary-value" id="statPregledVrednost">263.220</div>
                 <div class="otprema-summary-label">Vrednost RSD</div>
             </div>
             <div class="otprema-summary-card">
-                <div class="otprema-summary-value" id="statPregledKoop">7</div>
+                <div class="otprema-summary-value" id="statPregledKoop">4</div>
                 <div class="otprema-summary-label">Kooperanata</div>
             </div>
         </div>
@@ -82,61 +82,14 @@
         <section class="danas-section">
             <div class="danas-section-head">
                 <div class="danas-section-title">Lokalni otkupi — čeka prijem</div>
-                <div class="danas-section-count">7</div>
+                <div class="danas-section-count">4</div>
             </div>
             <div class="danas-cards">
-        <button type="button" class="danas-card" data-record-key="srv:OTK-77BBD59BE3A746328F4B385B3B704216">
-            <div class="danas-card-top">
-                <div>
-                    <div class="danas-card-koop">Milan Petrović</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-20</div>
-                </div>
-                <div class="danas-card-date">14.07.2026.</div>
-            </div>
-            <div class="danas-card-main">
-                <div class="danas-card-line">
-                    Malina
-                     / Vilamet
-                    <span class="danas-card-class">Kl. I</span>
-                </div>
-                <div class="danas-card-line danas-card-line--muted">
-                    186 kg × 420 RSD
-                     • Parcela PAR-0311
-                </div>
-            </div>
-            <div class="danas-card-bottom">
-                <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">78.120 RSD</strong>
-            </div>
-        </button>
-        <button type="button" class="danas-card" data-record-key="srv:OTK-CE57FD393D224B3D8B2AE627DA4A5A46">
-            <div class="danas-card-top">
-                <div>
-                    <div class="danas-card-koop">Goran Milić</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-19</div>
-                </div>
-                <div class="danas-card-date">14.07.2026.</div>
-            </div>
-            <div class="danas-card-main">
-                <div class="danas-card-line">
-                    Malina
-                     / Vilamet
-                    <span class="danas-card-class">Kl. I</span>
-                </div>
-                <div class="danas-card-line danas-card-line--muted">
-                    77 kg × 420 RSD
-                </div>
-            </div>
-            <div class="danas-card-bottom">
-                <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">32.340 RSD</strong>
-            </div>
-        </button>
-        <button type="button" class="danas-card" data-record-key="srv:OTK-FA8D1B7B90D245F582A257CE5A3CB08E">
+        <button type="button" class="danas-card" data-record-key="srv:OTK-B234246231144B5C95BF7B99A5A4E6F6">
             <div class="danas-card-top">
                 <div>
                     <div class="danas-card-koop">Ivana Stanković</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-18</div>
+                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-11</div>
                 </div>
                 <div class="danas-card-date">14.07.2026.</div>
             </div>
@@ -147,19 +100,20 @@
                     <span class="danas-card-class">Kl. I</span>
                 </div>
                 <div class="danas-card-line danas-card-line--muted">
-                    132 kg × 420 RSD
+                    96 kg × 410 RSD
+                     • Parcela PAR-00144
                 </div>
             </div>
             <div class="danas-card-bottom">
                 <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">55.440 RSD</strong>
+                <strong class="danas-card-value">39.360 RSD</strong>
             </div>
         </button>
-        <button type="button" class="danas-card" data-record-key="srv:OTK-C0E19E21888647E08E1EC9C5ABA83426">
+        <button type="button" class="danas-card" data-record-key="srv:OTK-ABFB9D54D226404B991C81A81AFD3759">
             <div class="danas-card-top">
                 <div>
-                    <div class="danas-card-koop">Zoran Jovanović</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-17</div>
+                    <div class="danas-card-koop">Goran Milić</div>
+                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-10</div>
                 </div>
                 <div class="danas-card-date">14.07.2026.</div>
             </div>
@@ -170,19 +124,20 @@
                     <span class="danas-card-class">Kl. I</span>
                 </div>
                 <div class="danas-card-line danas-card-line--muted">
-                    241 kg × 420 RSD
+                    212 kg × 410 RSD
+                     • Parcela PAR-00143
                 </div>
             </div>
             <div class="danas-card-bottom">
                 <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">101.220 RSD</strong>
+                <strong class="danas-card-value">86.920 RSD</strong>
             </div>
         </button>
-        <button type="button" class="danas-card" data-record-key="srv:OTK-0CEC1C81706B467BB8A3F3DE0B8C58FB">
+        <button type="button" class="danas-card" data-record-key="srv:OTK-9B765F85720D44D3BD5963D7A1738578">
             <div class="danas-card-top">
                 <div>
-                    <div class="danas-card-koop">Snežana Marković</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-16</div>
+                    <div class="danas-card-koop">Milan Petrović</div>
+                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-9</div>
                 </div>
                 <div class="danas-card-date">14.07.2026.</div>
             </div>
@@ -193,19 +148,20 @@
                     <span class="danas-card-class">Kl. I</span>
                 </div>
                 <div class="danas-card-line danas-card-line--muted">
-                    98 kg × 420 RSD
+                    186 kg × 410 RSD
+                     • Parcela PAR-00142
                 </div>
             </div>
             <div class="danas-card-bottom">
                 <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">41.160 RSD</strong>
+                <strong class="danas-card-value">76.260 RSD</strong>
             </div>
         </button>
-        <button type="button" class="danas-card" data-record-key="srv:OTK-142453D72F3B4D458140723E96B403DD">
+        <button type="button" class="danas-card" data-record-key="srv:OTK-18AD412A3CB949C894C5FE3E58C2A7F1">
             <div class="danas-card-top">
                 <div>
-                    <div class="danas-card-koop">Dragan Ilić</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-15</div>
+                    <div class="danas-card-koop">Vesna Đorđević</div>
+                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-8</div>
                 </div>
                 <div class="danas-card-date">14.07.2026.</div>
             </div>
@@ -216,36 +172,13 @@
                     <span class="danas-card-class">Kl. I</span>
                 </div>
                 <div class="danas-card-line danas-card-line--muted">
-                    156 kg × 420 RSD
+                    148 kg × 410 RSD
+                     • Parcela PAR-00141
                 </div>
             </div>
             <div class="danas-card-bottom">
                 <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">65.520 RSD</strong>
-            </div>
-        </button>
-        <button type="button" class="danas-card" data-record-key="srv:OTK-05630E3FACA3469584932E7BA1E9C2EC">
-            <div class="danas-card-top">
-                <div>
-                    <div class="danas-card-koop">Jelena Nikolić</div>
-                    <div class="danas-card-line danas-card-line--muted">OTK 1/140726-14</div>
-                </div>
-                <div class="danas-card-date">14.07.2026.</div>
-            </div>
-            <div class="danas-card-main">
-                <div class="danas-card-line">
-                    Malina
-                     / Vilamet
-                    <span class="danas-card-class">Kl. I</span>
-                </div>
-                <div class="danas-card-line danas-card-line--muted">
-                    214 kg × 420 RSD
-                     • Parcela PAR-0205
-                </div>
-            </div>
-            <div class="danas-card-bottom">
-                <span class="danas-badge danas-badge--warning">Lokalno — čeka slanje</span>
-                <strong class="danas-card-value">89.880 RSD</strong>
+                <strong class="danas-card-value">60.680 RSD</strong>
             </div>
         </button>
             </div>
@@ -272,6 +205,6 @@
     </button>
 </div>
 </div></div>
-<script src="../js/pwa-screen.js?v=2"></script>
+<script src="../js/pwa-screen.js?v=3"></script>
 </body>
 </html>

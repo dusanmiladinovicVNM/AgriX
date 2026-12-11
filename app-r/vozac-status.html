@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=2">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
+<link rel="stylesheet" href="../css/pwa-app.css?v=3">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=3">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="vozac-status"><div class="pwa has-vozac-bottom-nav vfab-visible" data-version="1.0.0-C001" data-scroll="0">
@@ -41,14 +41,14 @@
             <div>
                 <div class="vhero__sub">Vozač</div>
                 <div class="vhero__name" id="vozacHeroName">Nenad Stanković</div>
-                <div class="vhero__id" id="vozacHeroId">ID: VOZ-03</div>
+                <div class="vhero__id" id="vozacHeroId">ID: VZ-PRM-1</div>
             </div>
             <div class="vhero__logo">X</div>
         </div>
         <div class="vstatus">
             <div class="vstatus__lbl">Moj status — vidi dispečer i hladnjača</div>
             <div class="vstatus__seg" id="vozacStatusSeg">
-                <button class="vseg" data-action="vozac-set-status" data-status="slobodan" type="button">
+                <button class="vseg is-active" data-action="vozac-set-status" data-status="slobodan" type="button">
                     <div class="vseg__dot"></div>
                     <div class="vseg__n">Slobodan</div>
                 </button>
@@ -56,7 +56,7 @@
                     <div class="vseg__dot"></div>
                     <div class="vseg__n">Na utovaru</div>
                 </button>
-                <button class="vseg is-active" data-action="vozac-set-status" data-status="put" type="button">
+                <button class="vseg" data-action="vozac-set-status" data-status="put" type="button">
                     <div class="vseg__dot"></div>
                     <div class="vseg__n">U putu</div>
                 </button>
@@ -80,15 +80,15 @@
         <div id="transportList"><div class="tr tr--load">
             <div class="tr__top">
                 <div>
-                    <div class="tr__dest">3/140726-3</div>
-                    <div class="tr__dest">Hladnjača Sever</div>
+                    <div class="tr__dest">1/140726-4</div>
+                    <div class="tr__dest">Hladnjača Sever d.o.o.</div>
                     <div class="tr__from">Malina Vilamet</div>
                 </div>
                 <div class="tr__time">14.07.2026.</div>
             </div>
             <div class="tr__main">
-                <div class="tr__kg">1.916<span class="u"> kg</span></div>
-                <div class="tr__det">Malina Vilamet · Amb: <strong>639</strong></div>
+                <div class="tr__kg">642<span class="u"> kg</span></div>
+                <div class="tr__det">Malina Vilamet · Amb: <strong>214</strong></div>
             </div>
             <div class="tr__bot">
                 <span class="tr__bdg tr__bdg--pending">Lokalno · čeka slanje</span>
@@ -115,6 +115,6 @@
     </button>
 </div>
 </div></div>
-<script src="../js/pwa-screen.js?v=2"></script>
+<script src="../js/pwa-screen.js?v=3"></script>
 </body>
 </html>

@@ -124,7 +124,7 @@
     /* priprema snimaka: dugme nosi broj zasebno, da vrednost moze da se broji */
     var puna = root.querySelector('[data-vx-doc="puna"]').contentDocument;
     var lbl = puna.getElementById('btnSaveOtkupLabel');
-    if (lbl) lbl.innerHTML = 'Sačuvaj · <span class="vx-val">78.120</span> RSD';
+    if (lbl) lbl.innerHTML = 'Sačuvaj · <span class="vx-val">60.680</span> RSD';
 
     var m2 = D.m2, h = {};
     /* 01 smena */
@@ -135,14 +135,13 @@
     h['start>>.scan-cta'] = focus(D.m1 + 0.55, D.m1 + 1.3);
     h['iframe[data-vx-doc="puna"]'] = at(1.3);
     h['puna>>.pwa'] = scroll('0:0 2.6:0 3.3:380 ' + (m2 + 1.5) + ':380 ' + (m2 + 2.2) + ':780');
-    h['puna>>#fldParcela'] = type('1247/3 - Malina (PAR-0311)', 4.05, 0.05);
+    h['puna>>#fldParcela'] = type('312/2 - Malina (PAR-00141)', 4.05, 0.05);
     /* 03 roba: vrsta, sorta i cena su vec upisani; kucaju se kg i gajbe */
     h['puna>>#fldVrsta'] = hl(m2 + 0.2, m2 + 1.4); h['puna>>#fldSorta'] = hl(m2 + 0.2, m2 + 1.4);
     h['puna>>#fldCena'] = hl(m2 + 2.3, m2 + 3.2);
-    h['puna>>#fldKolicina'] = type('186', m2 + 2.5, 0.45);
-    h['puna>>#fldAmbalaza'] = type('62', m2 + 3.3, 0.25);
-    h['puna>>#fldAmbIzdata'] = type('60', m2 + 3.85, 0.25);
-    h['puna>>.vx-val'] = { 'data-count': '0:78120', 'data-at': m2 + 2.95, 'data-dur': 0.6 };
+    h['puna>>#fldKolicina'] = type('148', m2 + 2.5, 0.45);
+    h['puna>>#fldAmbalaza'] = type('50', m2 + 3.3, 0.25);
+    h['puna>>.vx-val'] = { 'data-count': '0:60680', 'data-at': m2 + 2.95, 'data-dur': 0.6 };
     h['puna>>#btnSaveOtkup'] = focus(m2 + 5.2, m2 + 6.2);
     /* 04 otkupni list i potpis */
     h['potpis>>#sigKooperantOL img'] = { 'data-vx-wipe': '', 'data-at': 1.1, 'data-dur': 1.4 };
@@ -176,7 +175,7 @@
       { id: 'intro', dur: D.intro },
       { id: 'm1', dur: D.m1, chapter: 'Otkupac', acts: [{ at: 1.2, tap: 'smena>>#issuingShiftOpen' }] },
       { id: 'm2', dur: D.m2, chapter: 'Otkupac', acts: [{ at: 0.55, tap: 'start>>.scan-cta' }, { at: 3.9, tap: 'puna>>#fldParcela' }] },
-      { id: 'm3', dur: D.m3, chapter: 'Otkupac', acts: [{ at: 2.4, tap: 'puna>>#fldKolicina' }, { at: 3.2, tap: 'puna>>#fldAmbalaza' }, { at: 3.75, tap: 'puna>>#fldAmbIzdata' }, { at: 5.2, tap: 'puna>>#btnSaveOtkup' }] },
+      { id: 'm3', dur: D.m3, chapter: 'Otkupac', acts: [{ at: 2.4, tap: 'puna>>#fldKolicina' }, { at: 3.2, tap: 'puna>>#fldAmbalaza' }, { at: 5.2, tap: 'puna>>#btnSaveOtkup' }] },
       { id: 'm4', dur: D.m4, chapter: 'Otkupac', acts: [{ at: 3.4, tap: 'potpis>>[data-action="otkupni-confirm"]' }] },
       { id: 'm5', dur: D.m5, chapter: 'Otkupac' },
       { id: 'm6', dur: D.m6, chapter: 'Otkupac', acts: [{ at: 1.1, tap: 'otprema>>[data-action="start-otprema-vozac-qr-scan"]' }, { at: 3.6, tap: 'blokovi>>[data-action="confirm-otprema-assign"]' }] },

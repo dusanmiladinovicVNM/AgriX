@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=2">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
+<link rel="stylesheet" href="../css/pwa-app.css?v=3">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=3">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="vozac-zbirna"><div class="pwa has-vozac-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
@@ -49,21 +49,21 @@
         <div class="vbody pb-body">
             <div class="form-group mb-14">
                 <label class="eyebrow eyebrow--sm">Kupac / Hladnjača</label>
-                <select id="fldZbirnaKupac" class="form-control"><option value="">-- Izaberi kupca --</option><option value="KUP-01" selected="">Hladnjača Sever</option></select>
+                <select id="fldZbirnaKupac" class="form-control"><option value="">-- Izaberi kupca --</option><option value="KUP-PRM-1" selected="">Hladnjača Sever d.o.o.</option><option value="KUP-PRM-2">Hladnjača Jug d.o.o.</option></select>
             </div>
             <div id="zbirnaOtkupiSummary"><div class="vsum">
-            <div class="vsum__total">1.916<span class="u"> kg</span></div>
+            <div class="vsum__total">642<span class="u"> kg</span></div>
             <div class="vsum__detail">
                 Klasa I
-                · Amb: 639
+                · Amb: 214
             </div>
-            <div class="vsum__sub">2 otpremnice · 2 stanice</div>
+            <div class="vsum__sub">1 otpremnica · 1 stanica</div>
         </div></div>
             <div class="sec-lbl">
                 <span class="sec-lbl__t">Otkupi na kamionu</span>
-                <span class="sec-lbl__c" id="zbirnaOtkupiCount">2</span>
+                <span class="sec-lbl__c" id="zbirnaOtkupiCount">1</span>
             </div>
-            <div id="zbirnaOtkupiList"><label class="vblk"><input type="checkbox" checked=""><span>1/140726-5 · 14.07.2026. · OM Brdo (OM-1) · Malina · Vilamet · Plastična gajbica · 1.104 kg</span></label><label class="vblk"><input type="checkbox" checked=""><span>2/140726-3 · 14.07.2026. · OM Zapad (OM-2) · Malina · Vilamet · Plastična gajbica · 812 kg</span></label></div>
+            <div id="zbirnaOtkupiList"><label class="vblk"><input type="checkbox" checked=""><span>1/140726-3 · 14.07.2026. · OM Zapad (ST-PRM-1) · Malina · Vilamet · Gajbica · 642 kg</span></label></div>
         </div>
         <div class="wz-actions">
             <button class="wz-btn wz-btn--sec" data-action="cancel-zbirna" type="button">Otkaži</button>
@@ -86,6 +86,6 @@
     </button>
 </div>
 </div></div>
-<script src="../js/pwa-screen.js?v=2"></script>
+<script src="../js/pwa-screen.js?v=3"></script>
 </body>
 </html>

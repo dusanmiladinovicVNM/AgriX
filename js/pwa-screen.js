@@ -4,6 +4,9 @@
     [].forEach.call(document.querySelectorAll('.pwa[data-scroll]'), function (el) {
       el.scrollTop = parseFloat(el.getAttribute('data-scroll')) || 0;
     });
+    [].forEach.call(document.querySelectorAll('[data-inner-scroll]'), function (el) {
+      el.scrollTop = parseFloat(el.getAttribute('data-inner-scroll')) || 0;
+    });
   }
   apply();
   window.addEventListener('load', apply);

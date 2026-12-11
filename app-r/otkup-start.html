@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pwa-app.css?v=2">
-<link rel="stylesheet" href="../css/pwa-screen.css?v=2">
+<link rel="stylesheet" href="../css/pwa-app.css?v=3">
+<link rel="stylesheet" href="../css/pwa-screen.css?v=3">
 </head>
 <body class="pwa-host">
 <div class="pwa-dev" data-app="otkup-start"><div class="pwa has-otkup-bottom-nav" data-version="1.0.0-C001" data-scroll="0">
@@ -17,7 +17,7 @@
     <div class="header-left">
         <div class="header-brand">
             <img id="headerBrandLogo" src="../img/AgriX-Otkup-Logo-Final.png" alt="AgriX Otkup" class="header-brand-logo">
-            <span class="header-sub" id="headerInfo">Otkupac: OM Brdo</span>
+            <span class="header-sub" id="headerInfo">Otkupac: OM Zapad</span>
         </div>
     </div>
     <div class="header-actions">
@@ -35,7 +35,7 @@
 <div class="tab-content active" id="tab-otkup" data-otkup-ui-bound="1">
     <div class="app-hd">
         <div class="app-hd__row">
-            <div class="app-hd__role" id="otkupRoleEyebrow">OTKUP · OM BRDO</div>
+            <div class="app-hd__role" id="otkupRoleEyebrow">OTKUP · OM ZAPAD</div>
         </div>
         <div class="app-hd__title">Novi <em>otkup</em></div>
         <div class="app-hd__sub" id="otkupHeaderDate">utorak, 14. jul 2026.</div>
@@ -68,7 +68,7 @@
                 </button>
                 <div class="field mt-12">
                     <label for="fldKooperantManual" class="field__label">Ručni izbor</label>
-                    <select id="fldKooperantManual" class="field__select"><option value="" selected="">-- Izaberi --</option><option value="KOOP-0142">Milan Petrović (KOOP-0142)</option><option value="KOOP-0087">Jelena Nikolić (KOOP-0087)</option><option value="KOOP-0215">Dragan Ilić (KOOP-0215)</option><option value="KOOP-0063">Snežana Marković (KOOP-0063)</option><option value="KOOP-0178">Zoran Jovanović (KOOP-0178)</option><option value="KOOP-0121">Ivana Stanković (KOOP-0121)</option><option value="KOOP-0094">Goran Milić (KOOP-0094)</option></select>
+                    <select id="fldKooperantManual" class="field__select"><option value="" selected="">-- Izaberi --</option><option value="KOOP-00141">Vesna Đorđević (KOOP-00141)</option><option value="KOOP-00142">Milan Petrović (KOOP-00142)</option><option value="KOOP-00143">Goran Milić (KOOP-00143)</option><option value="KOOP-00144">Ivana Stanković (KOOP-00144)</option><option value="KOOP-00145">Dejan Marković (KOOP-00145)</option></select>
                 </div>
             </div>
         </div>
@@ -95,11 +95,11 @@
             <div class="card">
                 <div class="field">
                     <label for="fldVrsta" class="field__label">Vrsta voća</label>
-                    <select id="fldVrsta" class="field__select"><option value="">-- Izaberi --</option><option value="Malina" selected="">Malina</option><option value="Kupina">Kupina</option><option value="Višnja">Višnja</option></select>
+                    <select id="fldVrsta" class="field__select"><option value="">-- Izaberi --</option><option value="Malina" selected="">Malina</option></select>
                 </div>
                 <div class="field" id="sortaGroup">
                     <label for="fldSorta" class="field__label">Sorta</label>
-                    <select id="fldSorta" class="field__select"><option value="">-- Izaberi --</option><option value="Vilamet" selected="">Vilamet</option><option value="Polka">Polka</option></select>
+                    <select id="fldSorta" class="field__select"><option value="">-- Izaberi --</option><option value="Vilamet" selected="">Vilamet</option></select>
                 </div>
                 <div class="field mb-0" id="fieldKlasa">
                     <div class="field__label">Klasa</div>
@@ -133,7 +133,7 @@
                 <div class="field__row">
                     <div class="field">
                         <label for="fldCena" class="field__label" id="lblCena">Cena RSD/kg</label>
-                        <input type="number" id="fldCena" class="field__input" inputmode="decimal" placeholder="0,00" value="420">
+                        <input type="number" id="fldCena" class="field__input" inputmode="decimal" placeholder="0,00" value="410">
                     </div>
                     <div class="field">
                         <label for="fldAmbalaza" class="field__label" id="lblAmbalaza">Komada</label>
@@ -146,8 +146,8 @@
                 </div>
                 <div class="field mb-0">
                     <div class="field__label">Tip ambalaže</div>
-                    <div class="pkg-picker" id="tipAmbalazePicker"><button type="button" class="pkg-pick is-sel" data-tip="Plastična gajbica"><div class="pkg-pick__v">Plastična gajbica</div></button><button type="button" class="pkg-pick" data-tip="Drvena gajbica"><div class="pkg-pick__v">Drvena gajbica</div></button></div>
-                    <div class="field__hint" id="tipAmbalazeHint">Podrazumevano za Malina Vilamet: Plastična gajbica. Trenutno izabrano: Plastična gajbica.</div>
+                    <div class="pkg-picker" id="tipAmbalazePicker"><button type="button" class="pkg-pick is-sel" data-tip="Gajbica"><div class="pkg-pick__v">Gajbica</div></button></div>
+                    <div class="field__hint" id="tipAmbalazeHint">Podrazumevano za Malina Vilamet: Gajbica. Trenutno izabrano: Gajbica.</div>
                 </div>
             </div>
         </div>
@@ -191,6 +191,6 @@
     </button>
 </div>
 </div></div>
-<script src="../js/pwa-screen.js?v=2"></script>
+<script src="../js/pwa-screen.js?v=3"></script>
 </body>
 </html>
