@@ -387,6 +387,80 @@
   </div>
 </section>
 
+<!-- ═══ ULOGE ═══ -->
+<section class="section" id="uloge">
+  <div class="container">
+    <div class="roles" data-roles>
+      <div>
+        <div class="section__head reveal">
+          <span class="eyebrow">Ko radi u AgriX-u</span>
+          <h2 class="display h2">Svako vidi <em>svoj</em> deo posla.</h2>
+          <p class="lead">Ekrani su podeljeni po ulogama i pravima. Otkupac ne vidi fakture, kooperant vidi samo svoje stanje, a centrala vidi sve.</p>
+        </div>
+        <div class="roles__tabs" role="tablist" aria-label="Uloge">
+          <button class="roles__tab" role="tab" data-role="otkupac" aria-selected="true" aria-controls="rp-otkupac" id="rt-otkupac"><span class="i" data-ag-icon="cart"></span>Otkupac</button>
+          <button class="roles__tab" role="tab" data-role="vozac" aria-selected="false" tabindex="-1" aria-controls="rp-vozac" id="rt-vozac"><span class="i" data-ag-icon="truck"></span>Vozač</button>
+          <button class="roles__tab" role="tab" data-role="uprava" aria-selected="false" tabindex="-1" aria-controls="rp-uprava" id="rt-uprava"><span class="i" data-ag-icon="chart"></span>Uprava</button>
+          <button class="roles__tab" role="tab" data-role="kooperant" aria-selected="false" tabindex="-1" aria-controls="rp-kooperant" id="rt-kooperant"><span class="i" data-ag-icon="sprout"></span>Kooperant</button>
+        </div>
+
+        <div class="role-panel" data-role="otkupac" role="tabpanel" id="rp-otkupac" aria-labelledby="rt-otkupac">
+          <span class="tag tag--mobile">Mobile Otkupac · Mobile paket</span>
+          <h3>Otkup na mestu gde roba <em>stiže</em>.</h3>
+          <p>Otkupac skenira QR karticu kooperanta, unosi robu, klasu i ambalažu i štampa otkupni list. Kad nema signala, otkup se čuva na telefonu i šalje čim se veza vrati.</p>
+          <ul class="checks">
+            <li><span class="i" data-ag-icon="check"></span>QR kartica kooperanta umesto kucanja imena</li>
+            <li><span class="i" data-ag-icon="check"></span>Pregled dana: šta je otkupljeno i šta čeka otpremu</li>
+            <li><span class="i" data-ag-icon="check"></span>Otpremnica za vozača sa istog telefona</li>
+          </ul>
+        </div>
+        <div class="role-panel" data-role="vozac" role="tabpanel" id="rp-vozac" aria-labelledby="rt-vozac" hidden>
+          <span class="tag tag--mobile">Mobile Vozač · Mobile paket</span>
+          <h3>Prevoz koji centrala <em>vidi</em>.</h3>
+          <p>Vozač vidi svoje planove, preuzima robu sa otkupnog mesta i dodirom javlja status. Dispečer i hladnjača znaju gde je roba bez telefonskog poziva.</p>
+          <ul class="checks">
+            <li><span class="i" data-ag-icon="check"></span>Status: slobodan, na utovaru, u putu, istovar</li>
+            <li><span class="i" data-ag-icon="check"></span>Preuzimanje otpremnice od otkupca</li>
+            <li><span class="i" data-ag-icon="check"></span>Zbirne i izvršeni transporti na jednom mestu</li>
+          </ul>
+        </div>
+        <div class="role-panel" data-role="uprava" role="tabpanel" id="rp-uprava" aria-labelledby="rt-uprava" hidden>
+          <span class="tag tag--mobile">Mobile MGMT · Mobile paket</span>
+          <h3>Uprava vidi sezonu <em>dok traje</em>.</h3>
+          <p>Otkup danas, za sedam dana i za sezonu, aktivni kooperanti i prosečna cena, po kupcu, stanici i kooperantu, i otkupi sa terena dok nastaju.</p>
+          <ul class="checks">
+            <li><span class="i" data-ag-icon="check"></span>Pregled otkupa po danu i otkupnom mestu</li>
+            <li><span class="i" data-ag-icon="check"></span>Kooperanti, kupci, fakture i magacin</li>
+            <li><span class="i" data-ag-icon="check"></span>Otkup uživo, a dispečer uz modul Dispatch</li>
+          </ul>
+        </div>
+        <div class="role-panel" data-role="kooperant" role="tabpanel" id="rp-kooperant" aria-labelledby="rt-kooperant" hidden>
+          <span class="tag tag--posebno">AgriX Gazdinstvo · poseban proizvod</span>
+          <h3>Kooperant zna svoje <em>stanje</em>.</h3>
+          <p>Kooperant ima svoj nalog u aplikaciji AgriX Gazdinstvo, povezan sa vašim otkupom. Vidi karticu prema firmi — predatu robu, izdatu agrohemiju, isplate i saldo — i vodi svoje parcele i radove.</p>
+          <ul class="checks">
+            <li><span class="i" data-ag-icon="check"></span>Kartica i saldo bez poziva centrali</li>
+            <li><span class="i" data-ag-icon="check"></span>Parcele na mapi i radovi po parceli</li>
+            <li><span class="i" data-ag-icon="check"></span>Lični QR kod za brži otkup</li>
+          </ul>
+          <p class="small"><a class="link-arrow" href="gazdinstvo.html">O aplikaciji AgriX Gazdinstvo <span class="i" data-ag-icon="arrow"></span></a></p>
+        </div>
+      </div>
+
+      <div class="roles__device">
+        <div class="phone phone--lg">
+          <div class="phone__screen roles__screens" data-fit="380">
+            <iframe data-screen="otkupac" class="is-on" src="app-r/danas.html" title="Mobile Otkupac — pregled dana" scrolling="no" tabindex="-1"></iframe>
+            <iframe data-screen="vozac" src="app-r/vozac-status.html" title="Mobile Vozač — status i planovi" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+            <iframe data-screen="uprava" src="app-r/mgmt-dash.html" title="Mobile MGMT — pregled sezone" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+            <iframe data-screen="kooperant" src="app-r/koop-kartica.html" title="AgriX Gazdinstvo — kartica kooperanta" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ DODATNI MODULI ═══ -->
 <section class="section section--warm" id="moduli">
   <div class="container">
