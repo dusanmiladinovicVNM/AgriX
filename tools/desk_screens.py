@@ -21,7 +21,7 @@ import re
 
 OUT = 'app-r/desk.html'
 PAGES = ['video-desktop-r.html']
-VER = '2'
+VER = '3'
 DATUM = '14.07.2026'
 FONTS = ('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap')
 
@@ -137,8 +137,8 @@ NAV_MAIN = [
     ('OPERACIJE', [('dok', 'Unos dokumenata', 'note', '7'), ('palete', 'Palete', 'library', ''),
                    ('storno', 'Storno', 'undo', ''), ('oporavak', 'Oporavak', 'refresh', ''),
                    ('agro', 'Agrohemija', 'leaf', '')]),
-    ('FINANSIJE', [('fakt', 'Fakturisanje', 'card', ''), ('uvoz', 'Uvoz izvoda', 'pdf', '6'),
-                   ('nalozi', 'Platni nalozi', 'list', '12'), ('doplata', 'Doplata kooperantima', 'calc', ''),
+    ('FINANSIJE', [('fakt', 'Fakturisanje', 'card', ''), ('uvoz', 'Uvoz izvoda', 'pdf', '5'),
+                   ('nalozi', 'Platni nalozi', 'list', '4'), ('doplata', 'Doplata kooperantima', 'calc', ''),
                    ('analiza', 'Analiza poslovanja', 'area', '')]),
     ('ANALITIKA', [('izv', 'Izveštaji', 'report', ''), ('sled', 'Sledljivost', 'link', '')]),
 ]
@@ -268,8 +268,9 @@ DOCS = [('f1', 'Otkupni list', 'otkupi od kooperanata', 'F1'), ('f2', 'Otpremnic
         ('f3', 'Zbirna otpremnica', 'otpremnice čekaju zbirnu', 'F3'), ('f4', 'Prijemnice', 'ulazi kupaca danas', 'F4'),
         ('f5', 'Isplate', 'gotovina i izvodi, ka kooperantu i OM', 'F5'), ('f6', 'Kupci - uplate', 'gotovina i izvodi, od kupca', 'F6'),
         ('f7', 'Reversi ambalaže', 'izdato i vraćeno, u komadima', 'F7')]
-LAST = [('11:42', 'm', '1/140726-20', '186 kg', 'Mobilni'), ('11:31', '', '2/140726-7', '164 kg', 'Desktop'),
-        ('11:05', 'm', '1/140726-19', '77 kg', 'Mobilni'), ('10:48', 'm', '1/140726-18', '132 kg', 'Mobilni')]
+LAST = [('12:06', '', '2/140726-2', '238 kg', 'Desktop'), ('12:02', '', '2/140726', '164 kg', 'Desktop'),
+        ('10:05', 'm', '1/140726-11', '96 kg', 'Mobilni'), ('09:31', 'm', '1/140726-10', '212 kg', 'Mobilni'),
+        ('08:47', 'm', '1/140726-9', '186 kg', 'Mobilni')]
 
 
 def right_panel(sel, seg='Sve', extra_last=None, hook=None):
@@ -299,79 +300,78 @@ OTK_COLS = [('BROJ', 104, 'nb'), ('DATUM ▾', 62, 'd'), ('PARTNER', 0, 'p'), ('
 
 def otk_row(br, partner, kg, amb, cena, status='Poslato', kind=''):
     return [br, '14.07.', e(partner), 'Malina', 'Vilamet', 'I', '{:,}'.format(kg).replace(',', '.'), str(amb),
-            'Plastična gajbica', ('{:,.2f}'.format(kg * cena)).replace(',', 'X').replace('.', ',').replace('X', '.'),
+            'Gajbica', ('{:,.2f}'.format(kg * cena)).replace(',', 'X').replace('.', ',').replace('X', '.'),
             'Neplaćeno', pill(status, kind)]
 
 
 def f1():
-    kp = kpis([('Danas otkupljeno', '<span%s>2.116</span> kg' % h('k1'), '<span%s>10</span> dokumenata danas' % h('k1-n'), '#1A5E2A'),
-               ('OM saldo', '94.200 RSD', 'u korist otkupnog mesta', '#A0522D'),
-               ('Bez otpremnice', '<span%s>4</span>' % h('k3'), 'blokova čeka otpremnicu', '#C8891B'),
+    kp = kpis([('Danas otkupljeno', '<span%s>1.165</span> kg' % h('k1'), '<span%s>7</span> dokumenata danas' % h('k1-n'), '#1A5E2A'),
+               ('OM saldo', '0 RSD', 'u korist otkupnog mesta', '#A0522D'),
+               ('Bez otpremnice', '<span%s>3</span>' % h('k3'), 'blokova čeka otpremnicu', '#C8891B'),
                ('Nacrti otpremnica', '0', 'još nisu izdati', '#C8A84B')])
     t = title('note', 'Otkupni list', 'Otkup robe od kooperanta na otkupnom mestu', 'F1')
     otp = ('<div class="axd-otp"><b>AKTIVNA OTPREMNICA</b><span>Nema izabrane otpremnice — izaberi je u listi Otpremnice</span></div>')
-    koops = ['Vesna Đorđević (KOOP-0251)', 'Ljiljana Popović (KOOP-0233)', 'Nebojša Lazić (KOOP-0247)', 'Rade Mitić (KOOP-0260)']
+    koops = ['Jelena Nikolić (KOOP-00148)', 'Snežana Lazić (KOOP-00146)', 'Zoran Pavlović (KOOP-00147)']
     form = '<div class="axd-form">' + group('OSNOVNI PODACI', [[
         field('VRSTA', 'Malina', 'cmb', flex=1),
         field('SORTA', 'Vilamet', 'cmb', flex=1.15),
-        field('OTKUPNO MESTO', 'OM Zapad', 'cmb', flex=1.15),
-        field('VOZAČ', 'Nenad Stanković', 'cmb', flex=1),
-        field('KOOPERANT', 'Vesna Đorđević', 'cmb', hook='f1-koop', flex=1.7, pop=koops, hit=koops[0]),
+        field('OTKUPNO MESTO', 'OM Istok', 'cmb', flex=1.15),
+        field('VOZAČ', '', 'cmb', flex=1),
+        field('KOOPERANT', 'Jelena Nikolić', 'cmb', hook='f1-koop', flex=1.7, pop=koops, hit=koops[0]),
     ]], 'Ctrl+K') + group('DOKUMENT', [[
         field('DATUM', DATUM),
-        field('BROJ OTKUPNOG LISTA', '2/140726-8', hook='f1-broj'),
+        field('BROJ OTKUPNOG LISTA', '2/140726-3', hook='f1-broj'),
         field('BROJ ZBIRNE', '', 'cmb'),
-        field('PARCELA', '312/2 — Malina', 'cmb', hook='f1-par', pop=['312/2 — Malina', '318 — Kupina'], hit='312/2 — Malina'),
+        field('PARCELA', '219/5 — Malina', 'cmb', hook='f1-par', pop=['219/5 — Malina'], hit='219/5 — Malina'),
     ]]) + group('ROBA I CENA', [[
-        field('KOLIČINA I KLASA', '148', 'num', 'kg', hook='f1-kg'),
+        field('KOLIČINA I KLASA', '121', 'num', 'kg', hook='f1-kg'),
         field('KOLIČINA II KLASA', '', 'num', 'kg', off=True),
         cena_field('410', 'f1-cena'),
     ]]) + group('AMBALAŽA', [[
-        field('KOL. AMBALAŽE', '50', 'num', 'kom', hook='f1-amb'),
-        field('TIP AMBALAŽE', 'Plastična gajbica', 'cmb'),
-        field('IZDATA AMBALAŽA', '50', 'num', 'kom', hook='f1-izd', copy=True),
+        field('KOL. AMBALAŽE', '40', 'num', 'kom', hook='f1-amb'),
+        field('TIP AMBALAŽE', 'Gajbica', 'cmb'),
+        field('IZDATA AMBALAŽA', '0', 'num', 'kom', hook='f1-izd', copy=True),
     ]]) + '</div>'
-    act = ('<div class="axd-act"><div class="axd-val">VREDNOST<b%s>60.680,00</b>RSD</div>'
+    act = ('<div class="axd-act"><div class="axd-val">VREDNOST<b%s>49.610,00</b>RSD</div>'
            '<span class="axd-btn axd-btn--pri" style="margin-left:auto;width:262px"%s>%s<span>Sačuvaj otkupni list</span></span>'
            '<span class="axd-btn" style="width:176px">%s<span>Sačuvaj i štampaj</span></span>'
            '<span class="axd-btn axd-btn--txt" style="width:110px;justify-content:center">Otkaži</span></div>' % (
                h('f1-vred'), h('f1-save'), ic('save'), ic('print')))
-    rows = [(otk_row('2/140726-8', 'Vesna Đorđević', 148, 50, 410, 'Sačuvan', 'sav'), {'cls': 'is-new', 'h': 'f1-new'}),
-            otk_row('1/140726-20', 'Milan Petrović', 186, 62, 420),
-            otk_row('1/140726-19', 'Goran Milić', 77, 26, 420),
-            otk_row('2/140726-7', 'Ljiljana Popović', 164, 55, 410),
-            otk_row('1/140726-18', 'Ivana Stanković', 132, 44, 420)]
+    rows = [(otk_row('2/140726-3', 'Jelena Nikolić', 121, 40, 410, 'Sačuvan', 'sav'), {'cls': 'is-new', 'h': 'f1-new'}),
+            otk_row('2/140726-2', 'Zoran Pavlović', 238, 79, 410),
+            otk_row('2/140726', 'Snežana Lazić', 164, 55, 410),
+            otk_row('1/140726-11', 'Ivana Stanković', 96, 32, 410),
+            otk_row('1/140726-10', 'Goran Milić', 212, 70, 410)]
     lst = listblock('Postojeći otkupni listovi', ['Svi listovi', 'Otpremnice', 'Blokovi otpremnice', 'Bez otpremnice', 'Kooperanti'],
-                    'Svi listovi', [('Danas', 'is-on'), 'Ova nedelja', 'Sve', 'Bez zbirne 4', ('Otkazane 0', 'is-warn')],
+                    'Svi listovi', [('Danas', 'is-on'), 'Ova nedelja', 'Sve', 'Bez zbirne 3', ('Otkazane 0', 'is-warn')],
                     ['Tok', 'Ispravi', 'Storniraj', 'Štampaj list'], OTK_COLS, rows,
-                    foot(10, '<span>Ukupno <b>2.116</b> kg</span><span>Vrednost <b>882.360,00</b> RSD</span>'))
-    center = otp + form + act + lst + toast('Otkupni list 2/140726-8 je sačuvan', 'f1-toast')
+                    foot(7, '<span>Ukupno <b>1.165</b> kg</span><span>Vrednost <b>477.650,00</b> RSD</span>'))
+    center = otp + form + act + lst + toast('Otkupni list 2/140726-3 je sačuvan', 'f1-toast')
     return window('f1', 'dok', center, kp, t,
-                  right_panel('f1', extra_last=('f1-last', '12:10<i></i>2/140726-8<em>148 kg</em>'), hook='f1-sync'))
+                  right_panel('f1', extra_last=('f1-last', '12:10<i></i>2/140726-3<em>121 kg</em>'), hook='f1-sync'))
 
 
 def f2():
-    kp = kpis([('Bez zbirne', '2', 'izdatih otpremnica', '#1A5E2A'), ('Nacrti otpremnica', '0', 'još nisu izdati', '#C8A84B'),
+    kp = kpis([('Bez zbirne', '0', 'izdatih otpremnica', '#1A5E2A'), ('Nacrti otpremnica', '0', 'još nisu izdati', '#C8A84B'),
                ('Nacrti zbirnih', '0', 'još nisu izdati', '#C8891B')])
     t = title('note', 'Otpremnica', 'Evidencija izlaza robe iz otkupnog mesta', 'F2')
-    otp = ('<div class="axd-otp"><b>AKTIVNA OTPREMNICA</b><span>1/140726-5 · OM Brdo · Nenad Stanković · 1.104 kg · izdata na telefonu</span></div>')
+    otp = ('<div class="axd-otp"><b>AKTIVNA OTPREMNICA</b><span>1/140726-3 · OM Zapad · Nenad Stanković · 642 kg · izdata na telefonu</span></div>')
     form = '<div class="axd-form">' + group('OSNOVNI PODACI', [[
         field('VRSTA', 'Malina', 'cmb'), field('SORTA', 'Vilamet', 'cmb', flex=1.15),
-        field('OTKUPNO MESTO', 'OM Brdo', 'cmb', flex=1.15), field('VOZAČ', 'Nenad Stanković', 'cmb'),
-        field('KUPAC', 'Hladnjača Sever', 'cmb', flex=1.7)]], 'Ctrl+K') + group('DOKUMENT', [[
-            field('DATUM', DATUM), field('BROJ OTPREMNICE', '1/140726-5'), field('BROJ ZBIRNE', '3/140726-3', 'cmb')]]) + '</div>'
-    act = ('<div class="axd-act"><div class="axd-val">KOLIČINA<b>1.104</b>kg</div>'
+        field('OTKUPNO MESTO', 'OM Zapad', 'cmb', flex=1.15), field('VOZAČ', 'Nenad Stanković', 'cmb'),
+        field('KUPAC', 'Hladnjača Sever d.o.o.', 'cmb', flex=1.7)]], 'Ctrl+K') + group('DOKUMENT', [[
+            field('DATUM', DATUM), field('BROJ OTPREMNICE', '1/140726-3'), field('BROJ ZBIRNE', '1/140726-4', 'cmb')]]) + '</div>'
+    act = ('<div class="axd-act"><div class="axd-val">KOLIČINA<b>642</b>kg</div>'
            '<span class="axd-btn axd-btn--pri" style="margin-left:auto;width:262px">%s<span>Sačuvaj otpremnicu</span></span>'
            '<span class="axd-btn" style="width:176px">%s<span>Sačuvaj i štampaj</span></span>'
            '<span class="axd-btn axd-btn--txt" style="width:110px;justify-content:center">Otkaži</span></div>' % (ic('save'), ic('print')))
     cols = [('BROJ', 110, 'nb'), ('DATUM ▾', 62, 'd'), ('PARTNER', 0, 'p'), ('VRSTA', 70, ''), ('SORTA', 72, ''),
             ('KLASA', 46, ''), ('KG', 64, 'nb r'), ('KOL. AMB.', 70, 'n r'), ('TIP AMBALAŽE', 118, ''), ('IZVOR', 84, ''), ('STATUS', 76, '')]
-    rows = [(['1/140726-5', '14.07.', 'OM Brdo', 'Malina', 'Vilamet', 'I', '1.104', '368', 'Plastična gajbica', pill('Mobilni', 'mob'), pill('Poslato')], {'h': 'f2-r1'}),
-            (['2/140726-3', '14.07.', 'OM Zapad', 'Malina', 'Vilamet', 'I', '812', '271', 'Plastična gajbica', pill('Desktop', 'sav'), pill('Poslato')], {'h': 'f2-r2'}),
-            ['1/130726-4', '13.07.', 'OM Brdo', 'Malina', 'Vilamet', 'I', '1.318', '440', 'Plastična gajbica', pill('Mobilni', 'mob'), pill('U zbirnoj', 'ok')]]
+    rows = [(['1/140726-3', '14.07.', 'OM Zapad', 'Malina', 'Vilamet', 'I', '642', '214', 'Gajbica', pill('Mobilni', 'mob'), pill('U zbirnoj', 'ok')], {'h': 'f2-r1'}),
+            (['2/140726-4', '14.07.', 'OM Istok', 'Malina', 'Vilamet', 'I', '523', '174', 'Gajbica', pill('Desktop', 'sav'), pill('U zbirnoj', 'ok')], {'h': 'f2-r2'})]
     lst = listblock('Postojeće otpremnice', ['Svi listovi', 'Zbirne', 'U sastavu', 'Bez zbirne'], 'Svi listovi',
-                    [('Danas', 'is-on'), 'Ova nedelja', 'Sve', 'Bez zbirne 2', ('Otkazane 0', 'is-warn')], ['Tok'], cols, rows,
-                    foot(3, '<span>Ukupno <b>3.234</b> kg</span>'))
+                    [('Danas', 'is-on'), 'Ova nedelja', 'Sve', 'Bez zbirne 0', ('Otkazane 0', 'is-warn')], ['Tok'], cols, rows,
+                    foot(2, '<span>Ukupno <b>1.165</b> kg</span>'))
     return window('f2', 'dok', otp + form + act + lst, kp, t, right_panel('f2', 'Mobilni'))
 
 
@@ -381,137 +381,134 @@ def f3():
     form = '<div class="axd-form">' + group('OSNOVNI PODACI', [[
         field('VRSTA', 'Malina', 'cmb'), field('SORTA', 'Vilamet', 'cmb', flex=1.15),
         field('OTKUPNO MESTO', '', 'cmb', flex=1.15), field('VOZAČ', 'Nenad Stanković', 'cmb'),
-        field('KUPAC', 'Hladnjača Sever', 'cmb', flex=1.7)]], 'Ctrl+K') + group('DOKUMENT', [[
-            field('DATUM', DATUM), field('BROJ ZBIRNE', '3/140726-3'), field('HLADNJAČA', 'Hladnjača Sever', 'cmb'),
-            field('POGON', 'Pogon 1')]]) + '</div>'
-    act = ('<div class="axd-act"><div class="axd-val">KOLIČINA<b>1.916</b>kg</div>'
+        field('KUPAC', 'Hladnjača Sever d.o.o.', 'cmb', flex=1.7)]], 'Ctrl+K') + group('DOKUMENT', [[
+            field('DATUM', DATUM), field('BROJ ZBIRNE', '1/140726-4'), field('HLADNJAČA', '', 'cmb'),
+            field('POGON', '')]]) + '</div>'
+    act = ('<div class="axd-act"><div class="axd-val">KOLIČINA<b>642</b>kg</div>'
            '<span class="axd-btn axd-btn--pri" style="margin-left:auto;width:262px">%s<span>Sačuvaj zbirnu</span></span>'
            '<span class="axd-btn" style="width:176px">%s<span>Sačuvaj i štampaj</span></span>'
            '<span class="axd-btn axd-btn--txt" style="width:110px;justify-content:center">Otkaži</span></div>' % (ic('save'), ic('print')))
     cols = [('BROJ', 110, 'nb'), ('DATUM ▾', 62, 'd'), ('PARTNER', 0, 'p'), ('VRSTA', 70, ''), ('SORTA', 72, ''),
             ('KLASA', 46, ''), ('KG', 64, 'nb r'), ('KOL. AMB.', 70, 'n r'), ('OTPREMNICE', 150, 'n'), ('IZVOR', 84, ''), ('STATUS', 76, '')]
-    rows = [(['3/140726-3', '14.07.', 'Hladnjača Sever', 'Malina', 'Vilamet', 'I', '1.916', '639', '1/140726-5, 2/140726-3', pill('Mobilni', 'mob'), pill('Sačuvana', 'sav')], {'h': 'f3-r1'}),
-            ['3/130726-2', '13.07.', 'Hladnjača Sever', 'Malina', 'Vilamet', 'I', '2.410', '803', '1/130726-4, 2/130726-2', pill('Mobilni', 'mob'), pill('Primljena', 'ok')]]
+    rows = [(['1/140726-4', '14.07.', 'Hladnjača Sever d.o.o.', 'Malina', 'Vilamet', 'I', '642', '214', '1/140726-3', pill('Mobilni', 'mob'), pill('Sačuvana', 'sav')], {'h': 'f3-r1'}),
+            ['2/140726-5', '14.07.', 'Hladnjača Jug d.o.o.', 'Malina', 'Vilamet', 'I', '523', '174', '2/140726-4', pill('Desktop', 'sav'), pill('Sačuvana', 'sav')]]
     lst = listblock('Postojeće zbirne', ['Svi listovi'], 'Svi listovi', [('Danas', 'is-on'), 'Ova nedelja', 'Sve', ('Otkazane 0', 'is-warn')],
-                    ['Tok'], cols, rows, foot(2, '<span>Ukupno <b>4.326</b> kg</span>'))
+                    ['Tok'], cols, rows, foot(2, '<span>Ukupno <b>1.165</b> kg</span>'))
     return window('f3', 'dok', form + act + lst, kp, t, right_panel('f3', 'Mobilni'))
 
 
 def fakt():
-    kp = kpis([('Za fakturisanje', '3', 'prijemnice', '#1A5E2A'), ('U korpi', '<span%s>2</span>' % h('fk-korpa'), 'prijemnice', '#C8A84B'),
-               ('Iznos korpe', '<span%s>1.347.080,00</span>' % h('fk-iznos'), 'RSD bez PDV', '#C8891B'),
-               ('Neplaćeno', '1', 'otvorenih faktura', '#A0522D')])
+    kp = kpis([('Za fakturisanje', '2', 'prijemnice', '#1A5E2A'), ('U korpi', '<span%s>1</span>' % h('fk-korpa'), 'prijemnica', '#C8A84B'),
+               ('Iznos korpe', '<span%s>300.800,00</span>' % h('fk-iznos'), 'RSD bez PDV', '#C8891B'),
+               ('Neplaćeno', '0', 'otvorenih faktura', '#A0522D')])
     t = title('card', 'Fakturisanje', 'Prijemnice kupca u fakturu, naplata i elektronske fakture', hook=None)
     zone = '<div class="axd-form" style="padding-bottom:12px">' + group('FAKTURA', [[
-        field('KUPAC', 'Hladnjača Sever', 'cmb', flex=1.6), field('DATUM FAKTURE', DATUM),
-        field('BROJ FAKTURE', '12/2026', hook='fk-broj'), field('ROK PLAĆANJA', '13.08.2026')]]) + '</div>'
-    act = ('<div class="axd-act" style="padding-top:0"><div class="axd-val">IZNOS<b%s>1.347.080,00</b>RSD</div>'
+        field('KUPAC', 'Hladnjača Sever d.o.o.', 'cmb', flex=1.6), field('DATUM FAKTURE', '15.07.2026'),
+        field('BROJ FAKTURE', '13/2026', hook='fk-broj'), field('ROK PLAĆANJA', '14.08.2026')]]) + '</div>'
+    act = ('<div class="axd-act" style="padding-top:0"><div class="axd-val">IZNOS<b%s>300.800,00</b>RSD</div>'
            '<span class="axd-btn axd-btn--pri" style="margin-left:auto;width:262px"%s>%s<span>Izradi fakturu</span></span>'
            '<span class="axd-btn" style="width:176px">%s<span>Štampaj</span></span>'
            '<span class="axd-btn axd-btn--txt" style="width:140px;justify-content:center">Isprazni korpu</span></div>' % (
                h('fk-vred'), h('fk-izradi'), ic('save'), ic('print')))
     cols = [('BROJ', 104, 'nb'), ('✓', 34, ''), ('BROJ ZBIRNE', 108, 'n'), ('DATUM ▾', 70, 'd'), ('KLASA', 50, ''),
             ('KOLIČINA', 90, 'nb r'), ('CENA', 80, 'n r'), ('VREDNOST', 120, 'nb r'), ('FAKTURA', 0, 'ok')]
-    rows = [(['1/130726-4', '<span class="axd-chk is-on"%s></span>' % h('fk-c1'), '3/130726-2', '13.07.', 'I', '2.396 kg', '560,00', '1.341.760,00',
-              '<span data-vo%s>12/2026</span>' % h('fk-f1')], {'h': 'fk-r1'}),
-            (['1/130726-5', '<span class="axd-chk is-on"%s></span>' % h('fk-c2'), '3/130726-2', '13.07.', 'II', '14 kg', '380,00', '5.320,00',
-              '<span data-vo%s>12/2026</span>' % h('fk-f2')], {'h': 'fk-r2'}),
-            ['1/140726-1', '<span class="axd-chk"></span>', '3/140726-3', '14.07.', 'I', '1.902 kg', '560,00', '1.065.120,00', '']]
+    rows = [(['PR-1042', '<span class="axd-chk is-on"%s></span>' % h('fk-c1'), '1/140726-4', '14.07.', 'I', '640 kg', '470,00', '300.800,00',
+              '<span data-vo%s>13/2026</span>' % h('fk-f1')], {'h': 'fk-r1'}),
+            ['PR-2207', '<span class="axd-chk"></span>', '2/140726-5', '14.07.', 'I', '521 kg', '465,00', '242.265,00', '']]
     lst = listblock('Prijemnice kupca', ['Sveža roba', 'Gotova roba', 'Utovari', 'Fakture', 'SEF'], 'Sveža roba',
-                    [('Sve', 'is-on'), 'Hladnjača Sever'],
+                    [('Sve', 'is-on'), 'Hladnjača Sever', 'Hladnjača Jug'],
                     [('Dodaj u fakturu', 'soft', 'fk-dodaj'), ('Ukloni iz fakture', 'dis')], cols, rows,
-                    foot(3, '<span>Ukupno <b>4.312</b> kg</span><span>Vrednost <b>2.412.200,00</b> RSD</span>'))
-    return window('fakt', 'fakt', zone + act + lst + toast('Faktura 12/2026 je izrađena', 'fk-toast'), kp, t)
+                    foot(2, '<span>Ukupno <b>1.161</b> kg</span><span>Vrednost <b>543.065,00</b> RSD</span>'))
+    return window('fakt', 'fakt', zone + act + lst + toast('Faktura 13/2026 je izrađena', 'fk-toast'), kp, t)
 
 
 def uvoz():
-    kp = kpis([('Uplate', '1', 'stavka · 1.240.000,00', '#1A5E2A'), ('Isplate', '4', 'stavke · 356.240,00', '#A0522D'),
+    kp = kpis([('Uplate', '0', 'stavki · 0,00', '#1A5E2A'), ('Isplate', '5', 'stavki · 263.740,00', '#A0522D'),
                ('Mapirano', '<span%s>4</span>' % h('bu-map'), 'od 5 stavki', '#C8A84B'),
                ('Otvoreno', '<span%s>1</span>' % h('bu-otv'), 'čeka proveru', '#C8891B')])
     t = title('pdf', 'Uvoz izvoda', 'Stavke izvoda u novac: automatsko i ručno mapiranje')
     zone = '<div class="axd-form" style="padding-bottom:12px">' + group('IZVOD', [[
-        field('RAČUN', 'Tekući račun firme', 'cmb', flex=1.4), field('IZVOD', 'Izvod 42 · ' + DATUM),
-        field('POČETNO STANJE', '2.118.400,00', 'num', 'RSD'), field('ZAVRŠNO STANJE', '3.002.160,00', 'num', 'RSD')]]) + '</div>'
-    cols = [('IZVOD', 70, 'nb'), ('DATUM', 64, 'd'), ('PARTNER', 0, 'p'), ('POZIV NA BROJ', 126, 'n'), ('UPLATA', 116, 'nb r'),
+        field('RAČUN', 'Tekući račun firme', 'cmb', flex=1.4), field('IZVOD', 'IZV-0720 · 20.07.2026'),
+        field('POČETNO STANJE', '1.418.400,00', 'num', 'RSD'), field('ZAVRŠNO STANJE', '1.154.660,00', 'num', 'RSD')]]) + '</div>'
+    cols = [('IZVOD', 86, 'nb'), ('DATUM', 64, 'd'), ('PARTNER', 0, 'p'), ('POZIV NA BROJ', 126, 'n'), ('UPLATA', 116, 'nb r'),
             ('ISPLATA', 104, 'nb r'), ('STATUS', 96, ''), ('PREDLOG', 200, '')]
 
     def st(i, final):
         return ('<span class="axd-sw"><span class="axd-v" data-old%s>%s</span><span class="axd-v"%s>%s</span></span>' % (
             h('bu-s%d-a' % i), pill('Otvoreno', 'warn'), h('bu-s%d-b' % i), final))
-    rows = [(['42', '14.07.', 'Hladnjača Sever', '97 12-2026', '1.240.000,00', '—', st(1, pill('Mapirano', 'ok')), 'Faktura 11/2026'], {'h': 'bu-r1'}),
-            (['42', '14.07.', 'Milan Petrović', '97 0142-0726', '—', '120.000,00', st(2, pill('Mapirano', 'ok')), 'Isplata kooperantu'], {'h': 'bu-r2'}),
-            (['42', '14.07.', 'Jelena Nikolić', '97 0087-0726', '—', '85.000,00', st(3, pill('Mapirano', 'ok')), 'Isplata kooperantu'], {'h': 'bu-r3'}),
-            (['42', '14.07.', 'OM Zapad', '97 OM2-0726', '—', '150.000,00', st(4, pill('Mapirano', 'ok')), 'Avans otkupnom mestu'], {'h': 'bu-r4'}),
-            (['42', '14.07.', 'Provizija banke', '', '—', '1.240,00', pill('Otvoreno', 'warn'), '<span style="color:#6E7A66">bez predloga · ručno</span>'], {'h': 'bu-r5'})]
+    rows = [(['IZV-0720', '20.07.', 'Vesna Đorđević', '1/140726-8', '—', '60.680,00', st(1, pill('Mapirano', 'ok')), 'Isplata kooperantu · 1/140726-8'], {'h': 'bu-r1'}),
+            (['IZV-0720', '20.07.', 'Milan Petrović', '1/140726-9', '—', '76.260,00', st(2, pill('Mapirano', 'ok')), 'Isplata kooperantu · 1/140726-9'], {'h': 'bu-r2'}),
+            (['IZV-0720', '20.07.', 'Goran Milić', '1/140726-10', '—', '86.920,00', st(3, pill('Mapirano', 'ok')), 'Isplata kooperantu · 1/140726-10'], {'h': 'bu-r3'}),
+            (['IZV-0720', '20.07.', 'Ivana Stanković', '1/140726-11', '—', '39.360,00', st(4, pill('Mapirano', 'ok')), 'Isplata kooperantu · 1/140726-11'], {'h': 'bu-r4'}),
+            (['IZV-0720', '20.07.', 'Provizija banke', '', '—', '520,00', pill('Otvoreno', 'warn'), '<span style="color:#6E7A66">bez predloga · ručno</span>'], {'h': 'bu-r5'})]
     lst = listblock('Stavke izvoda za mapiranje', ['Stavke', 'Izvodi'], 'Stavke', [('Sve', 'is-on'), 'Otvorene 1', 'Mapirane 4'],
                     [('Automatski sve', 'pri', 'bu-auto'), ('Automatski red', ''), ('Ručno mapiraj', ''), ('Preskoči', '')], cols, rows,
-                    foot(5, '<span>Uplate <b>1.240.000,00</b></span><span>Isplate <b>356.240,00</b></span>'))
+                    foot(5, '<span>Uplate <b>0,00</b></span><span>Isplate <b>263.740,00</b></span>'))
     return window('uvoz', 'uvoz', zone + lst + toast('Mapirano 4 od 5 stavki · 1 čeka proveru', 'bu-toast'), kp, t)
 
 
 def nalozi():
-    kp = kpis([('Otvoreno RSD', '233.140,00', 'blokova: 4', '#A0522D'), ('U nalozima', '<span%s>3</span>' % h('bn-u'), 'za prenos', '#1A5E2A'),
-               ('Bez računa', '1', 'kooperant bez tekućeg računa', '#C8891B'), ('Avans pool', '150.000,00', 'OM Zapad', '#C8A84B')])
+    kp = kpis([('Otvoreno RSD', '263.220,00', 'blokova: 4', '#A0522D'), ('U nalozima', '<span%s>4</span>' % h('bn-u'), 'za prenos', '#1A5E2A'),
+               ('Bez računa', '0', 'kooperant bez tekućeg računa', '#C8891B'), ('Avans pool', '0,00', 'otkupna mesta', '#C8A84B')])
     t = title('list', 'Platni nalozi', 'Otvoreni blokovi u naloge za prenos: CSV za e-banking i specifikacija')
     cols = [('BROJ', 104, 'nb'), ('✓', 34, ''), ('DATUM ▾', 64, 'd'), ('PARTNER', 0, 'p'), ('OM', 84, ''), ('UKUPNO', 100, 'n r'),
             ('ISPLAĆENO', 92, 'n r'), ('OTVORENO', 100, 'nb r'), ('ISPLATITI', 100, 'nb r'), ('RAČUN', 160, 'n')]
 
     def chk(i):
         return '<span class="axd-chk is-on"%s></span>' % h('bn-c%d' % i)
-    rows = [(['1/140726-20', chk(1), '14.07.', 'Milan Petrović', 'OM Brdo', '78.120,00', '0,00', '78.120,00', '78.120,00', '160-5100000142-11'], {'h': 'bn-r1'}),
-            (['1/140726-19', chk(2), '14.07.', 'Goran Milić', 'OM Brdo', '32.340,00', '0,00', '32.340,00', '32.340,00', '205-9010000094-36'], {'h': 'bn-r2'}),
-            (['2/140726-7', chk(3), '14.07.', 'Ljiljana Popović', 'OM Zapad', '67.240,00', '0,00', '67.240,00', '67.240,00', '170-3300000233-52'], {'h': 'bn-r3'}),
-            (['1/140726-18', '<span class="axd-chk"></span>', '14.07.', 'Ivana Stanković', 'OM Brdo', '55.440,00', '0,00', '55.440,00', '55.440,00',
-              pill('bez računa', 'warn')], {})]
-    lst = listblock('Otvoreni blokovi za isplatu', ['Za isplatu'], 'Za isplatu', [('Sve', 'is-on'), 'Sa računom 3', ('Bez računa 1', 'is-warn')],
+    rows = [(['1/140726-8', chk(1), '14.07.', 'Vesna Đorđević', 'OM Zapad', '60.680,00', '0,00', '60.680,00', '60.680,00', '999-0000000000101-11'], {'h': 'bn-r1'}),
+            (['1/140726-9', chk(2), '14.07.', 'Milan Petrović', 'OM Zapad', '76.260,00', '0,00', '76.260,00', '76.260,00', '999-0000000000202-22'], {'h': 'bn-r2'}),
+            (['1/140726-10', chk(3), '14.07.', 'Goran Milić', 'OM Zapad', '86.920,00', '0,00', '86.920,00', '86.920,00', '999-0000000000303-33'], {'h': 'bn-r3'}),
+            (['1/140726-11', chk(4), '14.07.', 'Ivana Stanković', 'OM Zapad', '39.360,00', '0,00', '39.360,00', '39.360,00', '999-0000000000404-44'], {'h': 'bn-r4'})]
+    lst = listblock('Otvoreni blokovi za isplatu', ['Za isplatu'], 'Za isplatu', [('Sve', 'is-on'), 'Sa računom 4', ('Bez računa 0', 'is-warn')],
                     [('U naloge', 'pri', 'bn-unalog'), ('Izbaci', ''), ('Iznos…', ''), ('Generiši naloge', 'gold', 'bn-gen'), ('PDF specifikacija', '')],
-                    cols, rows, foot(4, '<span>Isplatiti <b>233.140,00</b> RSD</span>'))
-    return window('nalozi', 'nalozi', lst + toast('Nalozi za e-banking: 3 · 177.700,00 RSD', 'bn-toast'), kp, t)
+                    cols, rows, foot(4, '<span>Isplatiti <b>263.220,00</b> RSD</span>'))
+    return window('nalozi', 'nalozi', lst + toast('Nalozi za e-banking: 4 · 263.220,00 RSD', 'bn-toast'), kp, t)
 
 
 def sled():
-    kp = kpis([('Otkupa', '7', 'otkupnih listova u lancu', '#1A5E2A'), ('Do prijema', '7', 'stigli do kupca', '#C8A84B'),
-               ('Fakturisano', '7', 'faktura 12/2026', '#C8891B'), ('Veza nepoznata', '0', 'nema prekida lanca', '#A0522D')])
-    t = title('link', 'Sledljivost <span style="font-size:15px;color:#6E7A66">— 1/140726-20</span>',
+    kp = kpis([('Otkupa', '1', 'otkupni list u lancu', '#1A5E2A'), ('Do prijema', '1', 'stigao do kupca', '#C8A84B'),
+               ('Fakturisano', '1', 'faktura 13/2026', '#C8891B'), ('Veza nepoznata', '0', 'nema prekida lanca', '#A0522D')])
+    t = title('link', 'Sledljivost <span style="font-size:15px;color:#6E7A66">— 1/140726-8</span>',
               'Tok robe po ID-u: otkupni list, otpremnica, zbirna, prijemnica, paleta, prerada, faktura')
     cols = [('NIVO', 50, 'n'), ('TIP DOK.', 130, ''), ('BROJ', 118, 'nb'), ('DATUM', 70, 'd'), ('STATUS', 100, ''), ('KLASA', 50, ''),
             ('KG', 80, 'nb r'), ('OZNAKA', 0, ''), ('KOOPERANT', 150, '')]
-    rows = [(['1', 'Otkupni list', '1/140726-20', '14.07.', pill('Poslato'), 'I', '186', 'Parcela 1247/3 · Malina Vilamet', 'Milan Petrović'], {'h': 'sl-r1'}),
-            (['2', 'Otpremnica', '1/140726-5', '14.07.', pill('U zbirnoj', 'ok'), 'I', '1.104', 'OM Brdo · Nenad Stanković · 7 blokova', ''], {'h': 'sl-r2'}),
-            (['3', 'Zbirna', '3/140726-3', '14.07.', pill('Primljena', 'ok'), 'I', '1.916', 'Hladnjača Sever · 2 otpremnice', ''], {'h': 'sl-r3'}),
-            (['4', 'Prijemnica', '1/140726-1', '14.07.', pill('Fakturisana', 'ok'), 'I', '1.902', 'Kalo 14 kg · prijem kupca', ''], {'h': 'sl-r4'}),
-            (['5', 'Faktura', '12/2026', '14.07.', pill('Poslata SEF', 'ok'), '', '1.902', 'Hladnjača Sever · 1.065.120,00 RSD', ''], {'h': 'sl-r5'})]
+    rows = [(['1', 'Otkupni list', '1/140726-8', '14.07.', pill('Poslato'), 'I', '148', 'Parcela 312/2 · Malina Vilamet', 'Vesna Đorđević'], {'h': 'sl-r1'}),
+            (['2', 'Otpremnica', '1/140726-3', '14.07.', pill('U zbirnoj', 'ok'), 'I', '642', 'OM Zapad · Nenad Stanković · 4 bloka', ''], {'h': 'sl-r2'}),
+            (['3', 'Zbirna', '1/140726-4', '14.07.', pill('Primljena', 'ok'), 'I', '642', 'Hladnjača Sever d.o.o. · 1 otpremnica', ''], {'h': 'sl-r3'}),
+            (['4', 'Prijemnica', 'PR-1042', '14.07.', pill('Fakturisano', 'ok'), 'I', '640', 'Kalo 2 kg · prijem kupca', ''], {'h': 'sl-r4'}),
+            (['5', 'Faktura', '13/2026', '15.07.', pill('Neplaćeno', 'warn'), '', '640', 'Hladnjača Sever d.o.o. · 300.800,00 RSD', ''], {'h': 'sl-r5'}),
+            (['6', 'Paleta', '91', '14.07.', pill('Zatvorena', 'ok'), 'I', '640', 'EUR paleta · iz prijemnice PR-1042', ''], {'h': 'sl-r6'})]
     lst = listblock('Tok dokumenta', ['Lanac', 'Tok', 'Dokumenti', 'Parcele', 'Istorija'], 'Tok', [], [('Tok', ''), ('Lanac (PDF)', ''), ('Štampaj listu', '')],
-                    cols, rows, foot(5), srch_h=('sl-srch', '1/140726-20'))
+                    cols, rows, foot(6), srch_h=('sl-srch', '1/140726-8'))
     return window('sled', 'sled', lst, kp, t)
 
 
 def izv():
-    kp = kpis([('Saldo (kraj perioda)', '188.200,00', 'RSD · u korist kooperanta', '#1A5E2A'), ('Kod otkupca', '0,00', 'gotovina na OM', '#C8A84B'),
-               ('Saldo amb. (gajbe)', '−2', 'komada kod kooperanta', '#C8891B'), ('Agro (nerasp.)', '6.800,00', 'RSD', '#A0522D')])
+    kp = kpis([('Saldo (kraj perioda)', '2.960,00', 'RSD · u korist kooperanta', '#1A5E2A'), ('Kod otkupca', '0,00', 'gotovina na OM', '#C8A84B'),
+               ('Saldo amb. (gajbe)', '10', 'komada kod kooperanta', '#C8891B'), ('Agro (nerasp.)', '0,00', 'RSD', '#A0522D')])
     t = title('report', 'Izveštaji', 'Pregledi za knjigovođu, banku i vlasnika — po entitetu i periodu')
     zone = '<div class="axd-form" style="padding-bottom:12px">' + group('IZVEŠTAJ', [[
-        field('TIP', 'Kooperant', 'cmb'), field('ENTITET', 'Milan Petrović (KOOP-0142)', 'cmb', flex=1.8),
-        field('OD', '01.05.2026'), field('DO', DATUM)]]) + '</div>'
-    cols = [('DATUM', 84, 'd'), ('DOKUMENT', 140, 'nb'), ('OPIS', 0, ''), ('ZADUŽENJE', 120, 'n r'), ('RAZDUŽENJE', 120, 'n r'), ('SALDO', 120, 'nb r')]
-    rows = [['20.05.', 'AGR 1/200526-4', 'Agrohemija: folijarno đubrivo, 5 l', '6.800,00', '—', '−6.800,00'],
-            ['25.06.', 'OTK 1/250626-11', 'Otkup Malina Vilamet, 168 kg', '—', '70.560,00', '63.760,00'],
-            ['02.07.', 'OTK 1/020726-9', 'Otkup Malina Vilamet, 204 kg', '—', '85.680,00', '149.440,00'],
-            ['05.07.', 'ISP 1/050726-2', 'Isplata na tekući račun', '120.000,00', '—', '29.440,00'],
-            ['09.07.', 'OTK 1/090726-15', 'Otkup Malina Vilamet, 192 kg', '—', '80.640,00', '110.080,00'],
-            (['14.07.', 'OTK 1/140726-20', 'Otkup Malina Vilamet, 186 kg', '—', '78.120,00', '188.200,00'], {'h': 'iz-last'})]
+        field('TIP', 'Kooperant', 'cmb'), field('ENTITET', 'Vesna Đorđević (KOOP-00141)', 'cmb', flex=1.8),
+        field('OD', '01.07.2026'), field('DO', '31.08.2026')]]) + '</div>'
+    cols = [('DATUM', 84, 'd'), ('DOKUMENT', 130, 'nb'), ('OPIS', 0, ''), ('ZADUŽENJE', 116, 'n r'), ('RAZDUŽENJE', 116, 'n r'),
+            ('SALDO', 116, 'nb r'), ('SALDO AMB.', 96, 'n r')]
+    rows = [['10.07.', 'R-0712-1', 'Ambalaža: Revers, Izdato (Gajbica x 60)', '', '', '0,00', '60'],
+            ['14.07.', '1/140726-8', 'Malina Vilamet I 148,00 kg / PAR-00141', '60.680,00', '', '60.680,00', '10'],
+            ['20.07.', 'IZV-0720', 'Virman Firma', '', '60.680,00', '0,00', '10'],
+            (['05.08.', '1/050826-001', 'Doplata Malina Vilamet I 148,00 kg x 20,00 din', '2.960,00', '', '2.960,00', '10'], {'h': 'iz-last'})]
     lst = listblock('Kartica kooperanta', ['Kartica', 'Roba', 'Saldo', 'Ambalaža', 'Otk. listovi', 'Rang', 'Pros. cena'], 'Kartica', [],
                     [('PDF', ''), ('Excel', ''), ('Štampaj', '')], cols, rows,
-                    foot(6, '<span>Zaduženje <b>126.800,00</b></span><span>Razduženje <b>315.000,00</b></span>'))
+                    foot(4, '<span>Zaduženje <b>63.640,00</b></span><span>Razduženje <b>60.680,00</b></span>'))
     return window('izv', 'izv', zone + lst, kp, t)
 
 
 def mcen():
     kp = ('<div class="axd-kpis axd-kpis--ctx axd-kpis--bare">'
           '<div class="axd-kpi"><div class="axd-kpi__k">Cenovnik</div><div class="axd-kpi__v" style="font-family:var(--f-ui)">'
-          '<span%s>6</span> zapisa</div><div class="axd-kpi__s">Prazna stanica = globalna cena. Cena važi od svog datuma do '
+          '<span%s>3</span> zapisa</div><div class="axd-kpi__s">Prazna stanica = globalna cena. Cena važi od svog datuma do '
           'sledeće; istog dana posebna pobeđuje globalnu. Dvoklik = nova cena za istu robu.</div></div>'
-          '<div class="axd-kpi"><div class="axd-kpi__k">Aktivnih</div><div class="axd-kpi__v"><span%s>6</span></div></div>'
+          '<div class="axd-kpi"><div class="axd-kpi__k">Aktivnih</div><div class="axd-kpi__v"><span%s>3</span></div></div>'
           '<div class="axd-kpi"><div class="axd-kpi__k">Neaktivnih</div><div class="axd-kpi__v">0</div></div>'
           '<span class="axd-btn axd-btn--pri" style="align-self:center;width:174px;justify-content:center"%s>+ Nova stavka</span>'
           '</div>' % (h('mc-n'), h('mc-a'), h('mc-nova')))
@@ -521,21 +518,17 @@ def mcen():
            '<span class="axd-btn axd-btn--soft" style="width:140px;justify-content:center">Odustani</span></div></div>' % (
                h('mc-form'),
                field('VRSTA VOĆA', 'Malina', 'cmb', hook='mc-vrsta'), field('SORTA VOĆA', 'Vilamet', 'cmb', hook='mc-sorta'),
-               field('KLASA', 'I', 'cmb', hook='mc-klasa'), field('STANICA', 'OM Zapad', 'cmb', hook='mc-st',
-                                                                 pop=['', 'OM Brdo', 'OM Zapad'], hit='OM Zapad'),
-               field('DATUM', '01.07.2026', hook='mc-dat'), field('CENA', '410,00', 'num', hook='mc-cena'), h('mc-sacuvaj')))
-    t = title('tag', 'Proizvodi i cene', 'Artikli, kulture, cenovnik i vrste gotovog proizvoda', right=DATUM + '.')
+               field('KLASA', 'I', 'cmb', hook='mc-klasa'), field('STANICA', '', 'cmb', hook='mc-st'),
+               field('DATUM', '16.07.2026', hook='mc-dat'), field('CENA', '420,00', 'num', hook='mc-cena'), h('mc-sacuvaj')))
+    t = title('tag', 'Proizvodi i cene', 'Artikli, kulture, cenovnik i vrste gotovog proizvoda', right='15.07.2026.')
     cols = [('ID', 110, 'n'), ('DATUM ▾', 110, 'd'), ('VRSTA VOĆA', 150, ''), ('SORTA VOĆA', 0, ''), ('KLASA', 90, ''),
             ('STANICA', 160, ''), ('CENA', 130, 'nb r')]
-    rows = [(['CEN-006', '01.07.2026', 'Malina', 'Vilamet', 'I', 'OM Zapad', '410,00'], {'cls': 'is-new', 'h': 'mc-new'}),
-            ['CEN-005', '01.07.2026', 'Malina', 'Vilamet', 'I', '<span style="color:#6E7A66">globalna</span>', '420,00'],
-            ['CEN-004', '01.07.2026', 'Malina', 'Vilamet', 'II', '<span style="color:#6E7A66">globalna</span>', '300,00'],
-            ['CEN-003', '01.07.2026', 'Malina', 'Polka', 'I', '<span style="color:#6E7A66">globalna</span>', '400,00'],
-            ['CEN-002', '20.06.2026', 'Kupina', 'Čačanska bestrna', 'I', '<span style="color:#6E7A66">globalna</span>', '180,00'],
-            ['CEN-001', '10.06.2026', 'Višnja', 'Erdi botermo', 'I', '<span style="color:#6E7A66">globalna</span>', '140,00']]
+    rows = [(['CEN-003', '16.07.2026', 'Malina', 'Vilamet', 'I', '<span style="color:#6E7A66">globalna</span>', '420,00'], {'cls': 'is-new', 'h': 'mc-new'}),
+            ['CEN-002', '01.06.2026', 'Malina', 'Vilamet', 'II', '<span style="color:#6E7A66">globalna</span>', '300,00'],
+            ['CEN-001', '01.06.2026', 'Malina', 'Vilamet', 'I', '<span style="color:#6E7A66">globalna</span>', '410,00']]
     lst = listblock('Cenovnik', ['Artikli', 'Kulture', 'Cenovnik', 'Vrsta got. proizvoda'], 'Cenovnik', [],
-                    ['Storniraj', 'Ispravi'], cols, rows, 'Prikazano 6<span class="c"></span><span class="pg">1</span>')
-    return window('mcen', 'mcen', nov + lst + toast('Cena 410,00 za OM Zapad važi od 01.07.2026.', 'mc-toast'), kp, t, mat=True)
+                    ['Storniraj', 'Ispravi'], cols, rows, 'Prikazano 3<span class="c"></span><span class="pg">1</span>')
+    return window('mcen', 'mcen', nov + lst + toast('Cena 420,00 važi od 16.07.2026. za sva otkupna mesta', 'mc-toast'), kp, t, mat=True)
 
 
 def mpod():
@@ -562,7 +555,7 @@ def mpod():
             '<span class="axd-btn axd-btn--pri" style="justify-content:center"%s>Sačuvaj</span>'
             '<span class="axd-btn">Nazad na listu</span></div><div class="axd-ptabs">%s</div>'
             '<div class="axd-f" style="margin-bottom:12px"><label>KLAUZULA (OTKUPNI LIST)</label>'
-            '<div class="axd-in" style="height:44px;align-items:flex-start;padding-top:8px">Roba je preuzeta u stanju i količini navedenoj na otkupnom listu.</div></div>'
+            '<div class="axd-in" style="height:44px;align-items:flex-start;padding-top:8px"></div></div>'
             '<div class="axd-pgrid"><div style="display:grid;gap:10px">%s</div><div style="display:grid;gap:10px">%s</div></div></div>' % (
                 h('pd-save'), ''.join('<span class="%s">%s</span>' % ('is-on' if x == 'Otkup / dokumenta' else '', e(x)) for x in tabs),
                 ''.join(left), ''.join(right)))
